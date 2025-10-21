@@ -22,7 +22,8 @@
   {
    "fieldname": "contact_email",
    "fieldtype": "Data",
-   "label": "Contact Email"
+   "label": "Contact Email",
+   "options": "Email"
   },
   {
    "fieldname": "contact_phone",
@@ -35,9 +36,59 @@
    "label": "Address"
   },
   {
-   "fieldname": "website_url",
+   "fieldname": "website",
    "fieldtype": "Data",
-   "label": "Website URL"
+   "label": "Website"
+  },
+  {
+   "fieldname": "hero_section",
+   "fieldtype": "Section Break",
+   "label": "Hero Section"
+  },
+  {
+   "fieldname": "hero_title",
+   "fieldtype": "Data",
+   "label": "Hero Title",
+   "default": "Welcome to Our Community"
+  },
+  {
+   "fieldname": "hero_subtitle",
+   "fieldtype": "Text",
+   "label": "Hero Subtitle",
+   "default": "Building a stronger community together"
+  },
+  {
+   "fieldname": "hero_background_image",
+   "fieldtype": "Attach Image",
+   "label": "Hero Background Image"
+  },
+  {
+   "fieldname": "countdown_section",
+   "fieldtype": "Section Break",
+   "label": "Countdown Section"
+  },
+  {
+   "fieldname": "countdown_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Countdown",
+   "default": 1
+  },
+  {
+   "fieldname": "countdown_title",
+   "fieldtype": "Data",
+   "label": "Countdown Title",
+   "default": "End of Year Carnival"
+  },
+  {
+   "fieldname": "countdown_date",
+   "fieldtype": "Datetime",
+   "label": "Countdown Date",
+   "default": "2024-12-31 23:59:59"
+  },
+  {
+   "fieldname": "countdown_description",
+   "fieldtype": "Text",
+   "label": "Countdown Description"
   },
   {
    "fieldname": "social_media_section",
@@ -63,16 +114,20 @@
    "fieldname": "linkedin_url",
    "fieldtype": "Data",
    "label": "LinkedIn URL"
+  },
+  {
+   "fieldname": "youtube_url",
+   "fieldtype": "Data",
+   "label": "YouTube URL"
   }
  ],
  "index_web_pages_for_search": 1,
- "is_single": 1,
+ "issingle": 1,
  "links": [],
  "modified": "2024-01-01 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "community_app",
  "name": "Community Settings",
- "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -86,9 +141,46 @@
    "role": "Administrator",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Guest",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Website User",
+   "share": 1,
+   "write": 1
   }
  ],
- "sort_field": "creation",
+ "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }

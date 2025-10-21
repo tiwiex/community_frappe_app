@@ -1,0 +1,301 @@
+{% extends 'templates/community_base.html' %}
+{% block title %}Events - Oluyole Estate Extension Youths Association{% endblock %}
+
+{% block content %}
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/assets/community_app/images/events-hero-bg.jpg');" data-stellar-background-ratio="0.5">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-end">
+      <div class="col-md-9 ftco-animate pb-5">
+       <p class="breadcrumbs mb-2"><span class="mr-2"><a href="/index">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Events <i class="ion-ios-arrow-forward"></i></span></p>
+       <h1 class="mb-0 bread">Community Events</h1>
+     </div>
+   </div>
+ </div>
+</section>
+
+<!-- Events Section -->
+<section class="ftco-section ftco-no-pt ftco-no-pb">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Community Events</span>
+                <h2>Upcoming & Past Events</h2>
+                <p>Join us for exciting community events and activities throughout the year.</p>
+            </div>
+        </div>
+        
+        <!-- Event Statistics -->
+        <div class="row mb-5">
+            <div class="col-md-4 text-center">
+                <div class="counter-wrap">
+                    <div class="block-18">
+                        <div class="text">
+                            <strong class="number" data-number="{{ total_events }}">{{ total_events }}</strong>
+                        </div>
+                        <div class="text">
+                            <span>Total Events</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="counter-wrap">
+                    <div class="block-18">
+                        <div class="text">
+                            <strong class="number" data-number="{{ upcoming_count }}">{{ upcoming_count }}</strong>
+                        </div>
+                        <div class="text">
+                            <span>Upcoming Events</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="counter-wrap">
+                    <div class="block-18">
+                        <div class="text">
+                            <strong class="number" data-number="{{ past_events }}">{{ past_events }}</strong>
+                        </div>
+                        <div class="text">
+                            <span>Past Events</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Filters -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="event-filters">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary active" data-filter="all">All Events</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="upcoming">Upcoming</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="past">Past</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events List -->
+        <div class="row">
+            {% for event in events %}
+            <div class="col-md-6 col-lg-4 mb-4 event-item" data-date="{{ event.event_date }}">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="badge badge-{{ 'success' if event.event_date >= frappe.utils.today() else 'secondary' }}">
+                            {{ 'Upcoming' if event.event_date >= frappe.utils.today() else 'Past' }}
+                        </span>
+                        <span class="badge badge-info">{{ event.event_type }}</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event.event_title }}</h5>
+                        <div class="event-details">
+                            <p class="mb-2">
+                                <i class="fa fa-calendar mr-2"></i>
+                                <strong>Date:</strong> {{ frappe.format_date(event.event_date) }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fa fa-clock-o mr-2"></i>
+                                <strong>Time:</strong> {{ event.start_time }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fa fa-map-marker mr-2"></i>
+                                <strong>Location:</strong> {{ event.location }}
+                            </p>
+                            {% if event.organizer_name %}
+                            <p class="mb-2">
+                                <i class="fa fa-user mr-2"></i>
+                                <strong>Organizer:</strong> {{ event.organizer_name }}
+                            </p>
+                            {% endif %}
+                            {% if event.organizer_phone %}
+                            <p class="mb-2">
+                                <i class="fa fa-phone mr-2"></i>
+                                <strong>Contact:</strong> {{ event.organizer_phone }}
+                            </p>
+                            {% endif %}
+                        </div>
+                        {% if event.event_description %}
+                        <p class="card-text">{{ event.event_description[:100] }}{% if event.event_description|length > 100 %}...{% endif %}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <a href="/events/{{ event.name }}" class="btn btn-primary btn-sm">
+                            <i class="fa fa-eye mr-1"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- No events message -->
+        {% if not events %}
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <div class="alert alert-info">
+                    <h4>No events found</h4>
+                    <p>There are no community events available at the moment.</p>
+                    <a href="/contact" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+{% if upcoming_events %}
+<section class="ftco-section ftco-no-pt ftco-no-pb bg-light">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Next Event</span>
+                <h2>Upcoming Community Event</h2>
+            </div>
+        </div>
+        
+        {% set next_event = upcoming_events[0] %}
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card upcoming-event-card">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">{{ next_event.event_title }}</h3>
+                        <div class="event-info">
+                            <p class="mb-2">
+                                <i class="fa fa-calendar mr-2"></i>
+                                <strong>Date:</strong> {{ frappe.format_date(next_event.event_date) }}
+                            </p>
+                            <p class="mb-2">
+                                <i class="fa fa-clock-o mr-2"></i>
+                                <strong>Time:</strong> {{ next_event.event_time }}
+                            </p>
+                            <p class="mb-3">
+                                <i class="fa fa-map-marker mr-2"></i>
+                                <strong>Location:</strong> {{ next_event.event_location }}
+                            </p>
+                        </div>
+                        <a href="/events/{{ next_event.name }}" class="btn btn-primary btn-lg">
+                            <i class="fa fa-calendar-check-o mr-2"></i> View Event Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block script %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Event filter functionality
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const eventItems = document.querySelectorAll('.event-item');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const filter = this.getAttribute('data-filter');
+            
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter events
+            eventItems.forEach(item => {
+                const date = item.getAttribute('data-date');
+                const today = new Date().toISOString().split('T')[0];
+                
+                let show = false;
+                
+                switch(filter) {
+                    case 'all':
+                        show = true;
+                        break;
+                    case 'upcoming':
+                        show = date >= today;
+                        break;
+                    case 'past':
+                        show = date < today;
+                        break;
+                }
+                
+                item.style.display = show ? 'block' : 'none';
+            });
+        });
+    });
+    
+    // Counter animation
+    const counters = document.querySelectorAll('.number');
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-number'));
+        const duration = 1000;
+        
+        let start = 0;
+        const increment = target / (duration / 16);
+        
+        const updateCounter = () => {
+            start += increment;
+            if (start < target) {
+                counter.textContent = Math.floor(start).toLocaleString();
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target.toLocaleString();
+            }
+        };
+        
+        updateCounter();
+    });
+});
+</script>
+
+<style>
+.event-filters {
+    margin-bottom: 2rem;
+}
+
+.event-filters .btn-group .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-item {
+    transition: all 0.3s ease;
+}
+
+.event-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.upcoming-event-card {
+    border: 2px solid #007bff;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.2);
+}
+
+.event-details p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.card-header .badge {
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .event-filters .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .event-filters .btn-group .btn {
+        flex: 1;
+        margin-right: 0.25rem;
+        margin-bottom: 0.5rem;
+    }
+}
+</style>
+{% endblock %}

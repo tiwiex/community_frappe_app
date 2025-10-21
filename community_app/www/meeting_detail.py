@@ -14,7 +14,7 @@ def get_context(context):
     
     # Get meeting details
     try:
-        meeting = frappe.get_doc("Community Minutes of Meeting", meeting_name)
+        meeting = frappe.get_doc("Community Minutes", meeting_name)
         context.meeting = meeting
         context.title = meeting.meeting_title
     except frappe.DoesNotExistError:
@@ -22,7 +22,7 @@ def get_context(context):
     
     # Get related meetings (same type)
     context.related_meetings = frappe.get_all(
-        "Community Minutes of Meeting",
+        "Community Minutes",
         fields=[
             "name", "meeting_title", "meeting_date", "meeting_type", "status"
         ],

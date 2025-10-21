@@ -1,200 +1,195 @@
 {% extends 'templates/community_base.html' %}
-{% block title %}Home - Oluyole Estate Extension Youths Association{% endblock %}
+
+{% block title %}{{ community_settings.community_name or "Community App" }}{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section bg-primary text-white py-5">
+<!-- Professional Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-8">
-                <h1 class="display-4 font-weight-bold mb-3">Welcome to Our Community</h1>
-                <h2 class="h3 mb-4">Oluyole Estate Extension Youths Association</h2>
-                <p class="lead mb-4">Building a stronger community together through unity, development, and youth empowerment.</p>
-                
-                <!-- Countdown Timer -->
-                <div class="countdown-container bg-dark p-4 rounded mb-4">
-                    <h4 class="text-center mb-3">End of Year Carnival</h4>
-                    <div class="row text-center">
-                        <div class="col-3">
-                            <div class="countdown-item bg-light text-dark p-3 rounded">
-                                <div class="countdown-number h2 mb-1" id="days">00</div>
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        {{ community_settings.hero_title or "Welcome to Our Community" }}
+                    </h1>
+                    <p class="hero-subtitle">
+                        {{ community_settings.hero_subtitle or "Building a stronger community together" }}
+                    </p>
+                    
+                    <!-- Professional Countdown Timer -->
+                    {% if community_settings and community_settings.countdown_enabled and community_settings.countdown_date %}
+                    <div class="countdown-section">
+                        <h3 class="countdown-title">
+                            {{ community_settings.countdown_title or "End of Year Carnival" }}
+                        </h3>
+                        <div class="countdown-timer">
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="days">00</div>
                                 <div class="countdown-label">Days</div>
                             </div>
-                        </div>
-                        <div class="col-3">
-                            <div class="countdown-item bg-light text-dark p-3 rounded">
-                                <div class="countdown-number h2 mb-1" id="hours">00</div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="hours">00</div>
                                 <div class="countdown-label">Hours</div>
                             </div>
-                        </div>
-                        <div class="col-3">
-                            <div class="countdown-item bg-light text-dark p-3 rounded">
-                                <div class="countdown-number h2 mb-1" id="minutes">00</div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="minutes">00</div>
                                 <div class="countdown-label">Minutes</div>
                             </div>
-                        </div>
-                        <div class="col-3">
-                            <div class="countdown-item bg-light text-dark p-3 rounded">
-                                <div class="countdown-number h2 mb-1" id="seconds">00</div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="seconds">00</div>
                                 <div class="countdown-label">Seconds</div>
                             </div>
                         </div>
+                        {% if community_settings.countdown_description %}
+                        <p class="countdown-description">
+                            {{ community_settings.countdown_description }}
+                        </p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="hero-buttons">
+                        <a href="/meetings" class="btn btn-primary btn-lg">
+                            <i class="fa fa-calendar mr-2"></i>View Meetings
+                        </a>
+                        <a href="/events" class="btn btn-outline-light btn-lg">
+                            <i class="fa fa-calendar-check-o mr-2"></i>Upcoming Events
+                        </a>
+                        <a href="/news" class="btn btn-outline-light btn-lg">
+                            <i class="fa fa-newspaper-o mr-2"></i>Latest News
+                        </a>
                     </div>
                 </div>
-                
-                <div class="d-flex flex-wrap">
-                    <a href="/about" class="btn btn-light btn-lg mr-3 mb-2">Learn More</a>
-                    <a href="/meetings" class="btn btn-outline-light btn-lg mb-2">Join Meeting</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Professional Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <h2 class="section-title">Our Community at a Glance</h2>
+        <div class="row">
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-users fa-3x"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabUser` WHERE enabled=1')[0][0] or 0 }}">0</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-calendar fa-3x"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes`')[0][0] or 0 }}">0</div>
+                    <div class="stat-label">Meetings Held</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-calendar-check-o fa-3x"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Event`')[0][0] or 0 }}">0</div>
+                    <div class="stat-label">Events Organized</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-newspaper-o fa-3x"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity News` WHERE status="Published"')[0][0] or 0 }}">0</div>
+                    <div class="stat-label">News Articles</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Professional News & Events Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h2 class="section-title">Latest News</h2>
+                <div class="row">
+                    {% for news in frappe.get_all("Community News", 
+                        fields=["name", "title", "published_date", "excerpt", "author", "featured_image"], 
+                        filters={"status": "Published"}, 
+                        order_by="published_date desc", 
+                        limit=3) %}
+                    <div class="col-md-6 mb-4">
+                        <div class="news-card">
+                            {% if news.featured_image %}
+                            <div class="news-image">
+                                <img src="{{ news.featured_image }}" alt="{{ news.title }}" class="img-fluid">
+                            </div>
+                            {% endif %}
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="news-date">{{ frappe.format_date(news.published_date) }}</span>
+                                    <span class="news-author">by {{ news.author }}</span>
+                                </div>
+                                <h5 class="news-title">
+                                    <a href="/news/{{ news.name }}">{{ news.title }}</a>
+                                </h5>
+                                <p class="news-excerpt">{{ news.excerpt[:100] }}{% if news.excerpt|length > 100 %}...{% endif %}</p>
+                                <a href="/news/{{ news.name }}" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="text-center mt-4">
+                    <a href="/news" class="btn btn-primary">View All News</a>
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="hero-image bg-light rounded p-5 text-center">
-                    <i class="fa fa-users fa-5x text-primary mb-3"></i>
-                    <h4>Community Strength</h4>
-                    <p class="text-muted">Together we build a better future</p>
+                <h2 class="section-title">Upcoming Events</h2>
+                {% for event in frappe.get_all("Community Event", 
+                    fields=["name", "event_title", "event_date", "start_time", "location"], 
+                    filters={"event_date": [">=", frappe.utils.today()]}, 
+                    order_by="event_date asc", 
+                    limit=3) %}
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">{{ event.event_date.strftime('%d') }}</span>
+                        <span class="month">{{ event.event_date.strftime('%b') }}</span>
+                    </div>
+                    <div class="event-info">
+                        <h6 class="event-title">{{ event.event_title }}</h6>
+                        <p class="event-details">
+                            <i class="fa fa-clock-o"></i>{{ event.start_time }}
+                            <br>
+                            <i class="fa fa-map-marker"></i>{{ event.location }}
+                        </p>
+                        <a href="/events/{{ event.name }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="text-center mt-3">
+                    <a href="/events" class="btn btn-outline-primary">View All Events</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Statistics Section -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <div class="row text-center">
-            <div class="col-md-3 mb-4">
-                <div class="stat-card bg-white p-4 rounded shadow">
-                    <i class="fa fa-users fa-3x text-primary mb-3"></i>
-                    <h3 class="stat-number">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabUser` WHERE enabled=1')[0][0] or 0 }}</h3>
-                    <p class="text-muted">Active Members</p>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="stat-card bg-white p-4 rounded shadow">
-                    <i class="fa fa-calendar fa-3x text-success mb-3"></i>
-                    <h3 class="stat-number">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Event`')[0][0] or 0 }}</h3>
-                    <p class="text-muted">Events Organized</p>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="stat-card bg-white p-4 rounded shadow">
-                    <i class="fa fa-newspaper-o fa-3x text-info mb-3"></i>
-                    <h3 class="stat-number">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity News`')[0][0] or 0 }}</h3>
-                    <p class="text-muted">News Articles</p>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="stat-card bg-white p-4 rounded shadow">
-                    <i class="fa fa-heart fa-3x text-danger mb-3"></i>
-                    <h3 class="stat-number">100</h3>
-                    <p class="text-muted">Projects Completed</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- About Section -->
-<section class="py-5">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <h2 class="mb-4">About Our Association</h2>
-                <p class="lead">We are building a stronger community together</p>
-                <p>Oluyole Estate Extension Youths Association is dedicated to fostering community development, youth empowerment, and social cohesion. We believe in the power of unity and collective action to create positive change in our neighborhood.</p>
-                <p>Through various initiatives, programs, and events, we work towards creating a vibrant, inclusive, and progressive community where every youth can thrive and contribute meaningfully to society.</p>
-                <a href="/about" class="btn btn-primary">Learn More About Us</a>
-            </div>
-            <div class="col-lg-6">
-                <div class="about-image bg-light rounded p-5 text-center">
-                    <i class="fa fa-handshake-o fa-5x text-primary mb-3"></i>
-                    <h4>Community Unity</h4>
-                    <p class="text-muted">Working together for a better tomorrow</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Activities Section -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-5">Our Activities</h2>
-        <div class="row">
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="activity-card bg-white p-4 rounded shadow h-100">
-                    <div class="text-center mb-3">
-                        <i class="fa fa-users fa-3x text-secondary"></i>
-                    </div>
-                    <h4 class="text-center mb-3">Community Meetings</h4>
-                    <p class="text-muted">Regular meetings to discuss community issues, plan activities, and make collective decisions for our neighborhood.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="activity-card bg-white p-4 rounded shadow h-100">
-                    <div class="text-center mb-3">
-                        <i class="fa fa-graduation-cap fa-3x text-success"></i>
-                    </div>
-                    <h4 class="text-center mb-3">Youth Development</h4>
-                    <p class="text-muted">Skills training, mentorship programs, and educational initiatives to empower our youth for a better future.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="activity-card bg-white p-4 rounded shadow h-100">
-                    <div class="text-center mb-3">
-                        <i class="fa fa-calendar fa-3x text-primary"></i>
-                    </div>
-                    <h4 class="text-center mb-3">Community Events</h4>
-                    <p class="text-muted">Cultural celebrations, sports tournaments, and social gatherings that bring our community together.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="activity-card bg-white p-4 rounded shadow h-100">
-                    <div class="text-center mb-3">
-                        <i class="fa fa-heart fa-3x text-danger"></i>
-                    </div>
-                    <h4 class="text-center mb-3">Social Impact</h4>
-                    <p class="text-muted">Community service projects, environmental initiatives, and social welfare programs for the greater good.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- News Section -->
-<section class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5">Latest News</h2>
-        <div class="row">
-            {% for news in frappe.get_all("Community News", fields=["name", "title", "content", "featured_image", "published_date"], filters={"status": "Published"}, order_by="published_date desc", limit=4) %}
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="news-card bg-white rounded shadow h-100">
-                    <div class="news-image bg-light p-4 text-center">
-                        <i class="fa fa-newspaper-o fa-3x text-primary"></i>
-                    </div>
-                    <div class="p-3">
-                        <small class="text-muted">{{ frappe.format_date(news.published_date) }}</small>
-                        <h5 class="mt-2">{{ news.title[:50] }}{% if news.title|length > 50 %}...{% endif %}</h5>
-                        <p class="text-muted small">{{ news.content[:100] }}{% if news.content|length > 100 %}...{% endif %}</p>
-                        <a href="/news/{{ news.name }}" class="btn btn-sm btn-outline-primary">Read More</a>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<!-- Call to Action -->
-<section class="py-5 bg-primary text-white">
+<!-- Professional Call to Action Section -->
+<section class="cta-section">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-8">
-                <h2 class="mb-3">Join Our Community Today</h2>
-                <p class="lead mb-0">Be part of a vibrant community working together for positive change and youth development.</p>
+                <h3>Join Our Community Today!</h3>
+                <p>Be part of something bigger. Connect with your neighbors, participate in events, and help build a stronger community.</p>
             </div>
-            <div class="col-lg-4 text-right">
-                <a href="/contact" class="btn btn-light btn-lg">Join Us Now</a>
+            <div class="col-lg-4 text-lg-right">
+                <a href="/contact" class="btn btn-light btn-lg">Get Involved</a>
             </div>
         </div>
     </div>
@@ -203,57 +198,545 @@
 
 {% block script %}
 <script>
-// Countdown Timer
-function updateCountdown() {
-    const now = new Date();
-    const currentYear = now.getFullYear();
-    const targetDate = new Date(currentYear, 11, 31, 23, 59, 59);
+document.addEventListener('DOMContentLoaded', function() {
+    // Countdown Timer
+    {% if community_settings and community_settings.countdown_enabled and community_settings.countdown_date %}
+    console.log('Countdown enabled:', {{ community_settings.countdown_enabled|lower }});
+    console.log('Countdown date:', '{{ community_settings.countdown_date }}');
     
-    if (now > targetDate) {
-        targetDate.setFullYear(currentYear + 1);
+    const countdownDate = new Date('{{ community_settings.countdown_date }}').getTime();
+    console.log('Parsed countdown date:', countdownDate);
+    
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = countdownDate - now;
+        
+        console.log('Time remaining:', distance);
+        
+        if (distance < 0) {
+            document.getElementById('days').innerHTML = '00';
+            document.getElementById('hours').innerHTML = '00';
+            document.getElementById('minutes').innerHTML = '00';
+            document.getElementById('seconds').innerHTML = '00';
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+        document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
     }
     
-    const timeLeft = targetDate - now;
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    {% else %}
+    console.log('Countdown not enabled or settings not found');
+    console.log('Settings:', {{ community_settings|tojson if community_settings else 'null' }});
+    {% endif %}
     
-    if (timeLeft > 0) {
-        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+    // Animate statistics
+    const statNumbers = document.querySelectorAll('.stat-number');
+    statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
         
-        document.getElementById('days').textContent = days.toString().padStart(2, '0');
-        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
-    } else {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
+        const updateStat = () => {
+            current += increment;
+            if (current < target) {
+                stat.textContent = Math.floor(current).toLocaleString();
+                requestAnimationFrame(updateStat);
+            } else {
+                stat.textContent = target.toLocaleString();
+            }
+        };
+        
+        updateStat();
+    });
+});
+</script>
+
+<style>
+/* Professional Hero Section - Inspired by Braga Festival */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="300" fill="url(%23a)"/><circle cx="800" cy="300" r="200" fill="url(%23a)"/><circle cx="400" cy="700" r="250" fill="url(%23a)"/></svg>') no-repeat center center;
+    background-size: cover;
+    opacity: 0.3;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+/* Professional Countdown Timer */
+.countdown-section {
+    margin: 3rem 0;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.countdown-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.countdown-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    min-width: 120px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.countdown-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.countdown-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.countdown-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.countdown-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 1rem;
+}
+
+/* Professional Hero Buttons */
+.hero-buttons {
+    margin-top: 3rem;
+    animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.hero-buttons .btn {
+    margin: 0.5rem;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-buttons .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hero-buttons .btn-primary {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    border: none;
+}
+
+.hero-buttons .btn-outline-light {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: white;
+}
+
+.hero-buttons .btn-outline-light:hover {
+    background: white;
+    color: #1e3c72;
+}
+
+/* Professional Statistics Section */
+.stats-section {
+    padding: 5rem 0;
+    background: #f8f9fa;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    margin-bottom: 1.5rem;
+}
+
+.stat-icon i {
+    color: #1e3c72;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover .stat-icon i {
+    transform: scale(1.1);
+    color: #ff6b6b;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Professional News Cards */
+.news-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.news-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.news-card:hover .news-image img {
+    transform: scale(1.05);
+}
+
+.news-content {
+    padding: 2rem;
+}
+
+.news-meta {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.news-date {
+    background: #1e3c72;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.news-title a {
+    color: #1e3c72;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.news-title a:hover {
+    color: #ff6b6b;
+}
+
+.news-excerpt {
+    color: #666;
+    margin: 1rem 0;
+    line-height: 1.6;
+}
+
+/* Professional Event Cards */
+.event-card {
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.event-date {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    min-width: 100px;
+    margin-right: 2rem;
+    box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+}
+
+.event-date .day {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.event-date .month {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.event-info {
+    flex: 1;
+}
+
+.event-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #1e3c72;
+    line-height: 1.3;
+}
+
+.event-details {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.event-details i {
+    color: #1e3c72;
+    margin-right: 0.5rem;
+}
+
+/* Professional Section Titles */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e3c72;
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    border-radius: 2px;
+}
+
+/* Professional Call to Action */
+.cta-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.cta-section h3 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.cta-section .btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.cta-section .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-setInterval(updateCountdown, 1000);
-updateCountdown();
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .countdown-timer {
+        gap: 1rem;
+    }
+    
+    .countdown-item {
+        min-width: 80px;
+        padding: 1.5rem 1rem;
+    }
+    
+    .countdown-number {
+        font-size: 2.5rem;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+    
+    .event-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .event-date {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+        align-self: center;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
 
-// Counter Animation
-const counters = document.querySelectorAll('.stat-number');
-counters.forEach(counter => {
-    const target = parseInt(counter.textContent);
-    let current = 0;
-    const increment = target / 50;
+@media (max-width: 576px) {
+    .hero-buttons .btn {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
     
-    const updateCounter = () => {
-        if (current < target) {
-            current += increment;
-            counter.textContent = Math.floor(current);
-            requestAnimationFrame(updateCounter);
-        } else {
-            counter.textContent = target;
-        }
-    };
+    .countdown-timer {
+        flex-direction: column;
+        align-items: center;
+    }
     
-    updateCounter();
-});
-</script>
+    .countdown-item {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+</style>
 {% endblock %}

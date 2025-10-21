@@ -8,7 +8,7 @@ from frappe import _
 def get_context(context):
     context.title = "Community Meetings"
     context.meetings = frappe.get_all(
-        "Community Minutes of Meeting",
+        "Community Minutes",
         fields=[
             "name", "meeting_title", "meeting_date", "meeting_time", 
             "meeting_location", "meeting_type", "status", "total_attendees", 
@@ -19,7 +19,7 @@ def get_context(context):
     
     # Get upcoming meetings
     context.upcoming_meetings = frappe.get_all(
-        "Community Minutes of Meeting",
+        "Community Minutes",
         fields=[
             "name", "meeting_title", "meeting_date", "meeting_time", 
             "meeting_location", "meeting_type"
@@ -30,9 +30,9 @@ def get_context(context):
     )
     
     # Get meeting statistics
-    context.total_meetings = frappe.db.count("Community Minutes of Meeting")
-    context.published_meetings = frappe.db.count("Community Minutes of Meeting", {"status": "Published"})
-    context.upcoming_count = frappe.db.count("Community Minutes of Meeting", {"meeting_date": [">=", frappe.utils.today()]})
+    context.total_meetings = frappe.db.count("Community Minutes")
+    context.published_meetings = frappe.db.count("Community Minutes", {"status": "Published"})
+    context.upcoming_count = frappe.db.count("Community Minutes", {"meeting_date": [">=", frappe.utils.today()]})
     context.open_action_items = frappe.db.count("Community Action Item", {"status": "Open"})
     
     # Get community settings

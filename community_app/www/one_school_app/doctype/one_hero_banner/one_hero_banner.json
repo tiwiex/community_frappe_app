@@ -1,0 +1,112 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "format:BANNER-{####}",
+  "creation": "2024-01-10 12:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "title",
+    "subtitle",
+    "image",
+    "button_section",
+    "primary_button_label",
+    "primary_button_link",
+    "show_video_button",
+    "video_link",
+    "display_order",
+    "is_active"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "label": "Title",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "subtitle",
+      "fieldtype": "Data",
+      "label": "Subtitle",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "image",
+      "fieldtype": "Attach Image",
+      "label": "Banner Image",
+      "reqd": 1
+    },
+    {
+      "fieldname": "button_section",
+      "fieldtype": "Section Break",
+      "label": "Button Configuration"
+    },
+    {
+      "fieldname": "primary_button_label",
+      "fieldtype": "Data",
+      "label": "Primary Button Label",
+      "default": "Become A Volunteer"
+    },
+    {
+      "fieldname": "primary_button_link",
+      "fieldtype": "Data",
+      "label": "Primary Button Link",
+      "default": "/be_a_volunteer"
+    },
+    {
+      "fieldname": "show_video_button",
+      "fieldtype": "Check",
+      "label": "Show Video Button",
+      "default": 1
+    },
+    {
+      "fieldname": "video_link",
+      "fieldtype": "Data",
+      "label": "Video Link",
+      "depends_on": "show_video_button"
+    },
+    {
+      "fieldname": "display_order",
+      "fieldtype": "Int",
+      "label": "Display Order",
+      "default": "1",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Is Active",
+      "default": 1,
+      "in_list_view": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2024-01-10 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "One School App",
+  "name": "One Hero Banner",
+  "name_case": "Title Case",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "display_order",
+  "sort_order": "ASC",
+  "states": [],
+  "track_changes": 1
+} 

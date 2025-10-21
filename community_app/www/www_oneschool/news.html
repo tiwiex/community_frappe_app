@@ -1,0 +1,44 @@
+{% extends "templates/one_base.html" %}
+
+{% block content %}
+<!-- Hero Section with Banner Image -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url('https://picsum.photos/1200/300?school'); height: 300px;" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs mb-2">
+                    <span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>News <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-0 bread">News</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News Articles Section -->
+<div class="container mt-5">
+    <div class="row">
+        {% for news in frappe.get_all("News", fields=["name", "title", "content", "featured_image", "published_date"], filters={"status": "Published"}, order_by="published_date desc") %}
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="row no-gutters">
+                    <div class="col-md-4">
+                        <img src="{{ news.featured_image if news.featured_image else 'https://picsum.photos/400/300?school&random=' ~ loop.index }}" class="card-img" alt="News Image" style="height: 200px; object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ news.title }}</h5>
+                            <p class="card-text">{{ news.content[:200] }}...</p>
+                            <p class="text-muted"><small>Published on: {{ frappe.format_date(news.published_date) }}</small></p>
+                            <a href="/news/{{ news.name }}" class="btn btn-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %} 

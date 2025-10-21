@@ -1,0 +1,178 @@
+{
+  "__doctype": "DocType",
+  "name": "School",
+  "doctype": "DocType",
+  "module": "One School App",
+  "custom": 1,
+  "autoname": "field:school_name",
+  "fields": [
+    {
+      "fieldname": "school_name",
+      "label": "School Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "address_section",
+      "fieldtype": "Section Break",
+      "label": "Address"
+    },
+    {
+      "fieldname": "address",
+      "fieldtype": "Small Text",
+      "label": "Address",
+      "reqd": 1
+    },
+    {
+      "fieldname": "city",
+      "fieldtype": "Data",
+      "label": "City",
+      "reqd": 1
+    },
+    {
+      "fieldname": "state",
+      "fieldtype": "Data",
+      "label": "State",
+      "reqd": 1
+    },
+    {
+      "fieldname": "country",
+      "fieldtype": "Data",
+      "label": "Country",
+      "default": "Nigeria",
+      "reqd": 1
+    },
+    {
+      "fieldname": "postal_code",
+      "fieldtype": "Data",
+      "label": "Postal Code"
+    },
+    {
+      "fieldname": "contact_section",
+      "fieldtype": "Section Break",
+      "label": "Contact Information"
+    },
+    {
+      "fieldname": "phone",
+      "fieldtype": "Data",
+      "label": "Phone",
+      "reqd": 1
+    },
+    {
+      "fieldname": "email",
+      "fieldtype": "Data",
+      "label": "Email",
+      "options": "Email"
+    },
+    {
+      "fieldname": "website",
+      "fieldtype": "Data",
+      "label": "Website",
+      "options": "URL"
+    },
+    {
+      "fieldname": "school_details_section",
+      "fieldtype": "Section Break",
+      "label": "School Details"
+    },
+    {
+      "fieldname": "school_type",
+      "fieldtype": "Select",
+      "label": "School Type",
+      "options": "Primary\nSecondary\nPrimary and Secondary\nTertiary\nVocational\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "founded_year",
+      "fieldtype": "Int",
+      "label": "Founded Year"
+    },
+    {
+      "fieldname": "student_count",
+      "fieldtype": "Int",
+      "label": "Number of Students"
+    },
+    {
+      "fieldname": "staff_count",
+      "fieldtype": "Int",
+      "label": "Number of Staff"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text Editor",
+      "label": "Description"
+    },
+    {
+      "fieldname": "facilities_section",
+      "fieldtype": "Section Break",
+      "label": "Facilities"
+    },
+    {
+      "fieldname": "facilities",
+      "fieldtype": "Text Editor",
+      "label": "Facilities"
+    },
+    {
+      "fieldname": "image_section",
+      "fieldtype": "Section Break",
+      "label": "Images"
+    },
+    {
+      "fieldname": "school_image",
+      "fieldtype": "Attach Image",
+      "label": "School Image"
+    },
+    {
+      "fieldname": "gallery",
+      "fieldtype": "Table",
+      "label": "Gallery",
+      "options": "School Gallery"
+    },
+    {
+      "fieldname": "status_section",
+      "fieldtype": "Section Break",
+      "label": "Status"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Active\nInactive\nPending",
+      "default": "Active",
+      "reqd": 1
+    },
+    {
+      "fieldname": "is_featured",
+      "fieldtype": "Check",
+      "label": "Featured School",
+      "default": 0
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0,
+      "cancel": 0,
+      "amend": 0
+    }
+  ],
+  "creation": "2024-05-01 10:00:00.000000",
+  "modified": "2024-05-01 10:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "issingle": 0,
+  "istable": 0,
+  "editable_grid": 1,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_seen": 0,
+  "max_attachments": 0
+}

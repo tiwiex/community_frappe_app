@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Registration</title>
+    <link rel="stylesheet" href="path/to/your/styles.css"> <!-- Link to your CSS -->
+</head>
+<body>
+    <div class="container">
+        <h1>Volunteer Registration</h1>
+        <form id="volunteer-form" method="POST" action="/api/method/frappe.client.insert">
+            <input type="hidden" name="doctype" value="Volunteer">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="text" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+                <label for="availability">Availability:</label>
+                <textarea id="availability" name="availability"></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('volunteer-form').onsubmit = function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Frappe-CSRF-Token': '{{ csrf_token }}' // Use CSRF token for security
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    alert('Thank you for registering as a volunteer!');
+                    this.reset(); // Reset the form after submission
+                } else {
+                    alert('There was an error. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('There was an error. Please try again.');
+            });
+        };
+    </script>
+</body>
+</html>

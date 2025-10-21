@@ -1,0 +1,201 @@
+{% extends "templates/one_base.html" %}
+{% block title %}Educational Videos - One School Initiative{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Banner Image -->
+<section class="hero-wrap hero-wrap-2" style="background-image: url('https://picsum.photos/1200/300?school&random=videos'); height: 300px;" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs mb-2">
+                    <span class="mr-2"><a href="/">Home <i class="ion-ios-arrow-forward"></i></a></span>
+                    <span>Videos <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-0 bread">Educational Videos</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section class="ftco-section pt-4 pb-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <form id="videoFilterForm" class="form-inline mb-4">
+                    <div class="form-group mr-2">
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">All Categories</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat.category }}">{{ cat.category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group mr-2">
+                        <input type="text" id="searchFilter" class="form-control" placeholder="Search videos...">
+                    </div>
+                    <button type="submit" class="btn btn-primary mr-2">Filter</button>
+                    <button type="reset" class="btn btn-outline-secondary">Reset</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Videos Section -->
+<section class="ftco-section pt-4 pb-0">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Featured</span>
+                <h2>Featured Videos</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for video in featured_videos %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="video-thumbnail position-relative">
+                        <img src="{{ video.thumbnail_url }}" class="card-img-top" alt="{{ video.title }}">
+                        <a href="javascript:void(0)" class="video-play-btn video-btn" data-video="https://www.youtube.com/watch?v={{ video.video_id }}">
+                            <i class="fa fa-play-circle fa-3x"></i>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ video.title }}</h5>
+                        <p class="card-text small text-muted">{{ video.channel_title }} • {{ frappe.format_date(video.published_date) }}</p>
+                        <p class="card-text">{{ video.description|truncate(100) }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="javascript:void(0)" class="btn btn-sm btn-outline-primary video-btn" data-video="https://www.youtube.com/watch?v={{ video.video_id }}">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- All Videos Section -->
+<section class="ftco-section pt-4">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Library</span>
+                <h2>All Videos</h2>
+            </div>
+        </div>
+        <div class="row" id="videosContainer">
+            {% for video in videos %}
+            <div class="col-md-4 mb-4 video-item" data-category="{{ video.category }}">
+                <div class="card h-100 shadow-sm">
+                    <div class="video-thumbnail position-relative">
+                        <img src="{{ video.thumbnail_url }}" class="card-img-top" alt="{{ video.title }}">
+                        <a href="javascript:void(0)" class="video-play-btn video-btn" data-video="https://www.youtube.com/watch?v={{ video.video_id }}">
+                            <i class="fa fa-play-circle fa-3x"></i>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ video.title }}</h5>
+                        <p class="card-text small text-muted">{{ video.channel_title }} • {{ frappe.format_date(video.published_date) }}</p>
+                        <p class="card-text">{{ video.description|truncate(100) }}</p>
+                        {% if video.category %}
+                        <span class="badge badge-primary">{{ video.category }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="javascript:void(0)" class="btn btn-sm btn-outline-primary video-btn" data-video="https://www.youtube.com/watch?v={{ video.video_id }}">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Empty State -->
+        <div id="emptyState" class="row {% if videos %}d-none{% endif %}">
+            <div class="col-12 text-center py-5">
+                <i class="fa fa-video-camera fa-4x text-muted mb-3"></i>
+                <h3>No videos found</h3>
+                <p>Try adjusting your filters or check back later for new content.</p>
+            </div>
+        </div>
+        
+        <!-- Load More Button -->
+        <div class="row mt-4">
+            <div class="col-md-12 text-center">
+                <button id="loadMoreBtn" class="btn btn-primary">Load More</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Modal -->
+<div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-header border-0">
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" src="" id="videoPlayer" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block style %}
+<style>
+    .video-thumbnail {
+        position: relative;
+        overflow: hidden;
+        height: 180px;
+    }
+    
+    .video-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .card:hover .video-thumbnail img {
+        transform: scale(1.05);
+    }
+    
+    .video-play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        opacity: 0.8;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    
+    .video-play-btn:hover {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        color: white;
+    }
+    
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+</style>
+{% endblock %}
+
+<!-- Include video-page.js -->
+{% block script %}
+<script src="/assets/one_app/js/video-page.js"></script>
+{% endblock %}

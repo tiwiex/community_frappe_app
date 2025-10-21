@@ -1,0 +1,213 @@
+{
+  "__doctype": "DocType",
+  "name": "One Donor Agency",
+  "doctype": "DocType",
+  "module": "One School App",
+  "custom": 1,
+  "autoname": "field:agency_name",
+  "fields": [
+    {
+      "fieldname": "agency_name",
+      "label": "Agency Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "agency_type",
+      "label": "Agency Type",
+      "fieldtype": "Select",
+      "options": "Government\nInternational NGO\nLocal NGO\nFoundation\nCorporate\nIndividual\nReligious Organization\nEducational Institution\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "contact_section",
+      "fieldtype": "Section Break",
+      "label": "Contact Information"
+    },
+    {
+      "fieldname": "contact_person",
+      "fieldtype": "Data",
+      "label": "Contact Person"
+    },
+    {
+      "fieldname": "designation",
+      "fieldtype": "Data",
+      "label": "Designation"
+    },
+    {
+      "fieldname": "phone",
+      "fieldtype": "Data",
+      "label": "Phone"
+    },
+    {
+      "fieldname": "email",
+      "fieldtype": "Data",
+      "label": "Email",
+      "options": "Email"
+    },
+    {
+      "fieldname": "website",
+      "fieldtype": "Data",
+      "label": "Website",
+      "options": "URL"
+    },
+    {
+      "fieldname": "address_section",
+      "fieldtype": "Section Break",
+      "label": "Address"
+    },
+    {
+      "fieldname": "address",
+      "fieldtype": "Small Text",
+      "label": "Address"
+    },
+    {
+      "fieldname": "city",
+      "fieldtype": "Data",
+      "label": "City"
+    },
+    {
+      "fieldname": "state",
+      "fieldtype": "Data",
+      "label": "State"
+    },
+    {
+      "fieldname": "country",
+      "fieldtype": "Data",
+      "label": "Country",
+      "default": "Nigeria"
+    },
+    {
+      "fieldname": "postal_code",
+      "fieldtype": "Data",
+      "label": "Postal Code"
+    },
+    {
+      "fieldname": "funding_section",
+      "fieldtype": "Section Break",
+      "label": "Funding Information"
+    },
+    {
+      "fieldname": "funding_focus",
+      "fieldtype": "Multi Select",
+      "label": "Funding Focus Areas",
+      "options": "Education\nInfrastructure\nTeacher Training\nStudent Support\nTechnology\nHealth\nNutrition\nSafety\nScholarships\nResearch\nCapacity Building\nEmergency Relief\nOther"
+    },
+    {
+      "fieldname": "funding_range",
+      "fieldtype": "Select",
+      "label": "Typical Funding Range",
+      "options": "Under ₦100,000\n₦100,000 - ₦500,000\n₦500,000 - ₦1,000,000\n₦1,000,000 - ₦5,000,000\n₦5,000,000 - ₦10,000,000\nAbove ₦10,000,000\nVariable"
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Select",
+      "label": "Preferred Currency",
+      "options": "NGN (Naira)\nUSD (US Dollar)\nEUR (Euro)\nGBP (British Pound)\nMultiple"
+    },
+    {
+      "fieldname": "application_process",
+      "fieldtype": "Text Editor",
+      "label": "Application Process"
+    },
+    {
+      "fieldname": "requirements",
+      "fieldtype": "Text Editor",
+      "label": "Requirements"
+    },
+    {
+      "fieldname": "deadlines",
+      "fieldtype": "Data",
+      "label": "Application Deadlines"
+    },
+    {
+      "fieldname": "additional_info_section",
+      "fieldtype": "Section Break",
+      "label": "Additional Information"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text Editor",
+      "label": "Description"
+    },
+    {
+      "fieldname": "partnership_history",
+      "fieldtype": "Text Editor",
+      "label": "Partnership History"
+    },
+    {
+      "fieldname": "success_stories",
+      "fieldtype": "Text Editor",
+      "label": "Success Stories"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text Editor",
+      "label": "Internal Notes"
+    },
+    {
+      "fieldname": "status_section",
+      "fieldtype": "Section Break",
+      "label": "Status"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Active\nInactive\nUnder Review\nSuspended",
+      "default": "Active",
+      "reqd": 1
+    },
+    {
+      "fieldname": "priority",
+      "fieldtype": "Select",
+      "label": "Priority Level",
+      "options": "High\nMedium\nLow",
+      "default": "Medium"
+    },
+    {
+      "fieldname": "last_contact_date",
+      "fieldtype": "Date",
+      "label": "Last Contact Date"
+    },
+    {
+      "fieldname": "next_follow_up",
+      "fieldtype": "Date",
+      "label": "Next Follow-up Date"
+    },
+    {
+      "fieldname": "is_featured",
+      "fieldtype": "Check",
+      "label": "Featured Agency",
+      "default": 0
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0,
+      "cancel": 0,
+      "amend": 0
+    }
+  ],
+  "creation": "2024-12-19 10:00:00.000000",
+  "modified": "2024-12-19 10:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "issingle": 0,
+  "istable": 0,
+  "editable_grid": 1,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_seen": 0,
+  "max_attachments": 0,
+  "dashboard": "one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.get_dashboard_data"
+}

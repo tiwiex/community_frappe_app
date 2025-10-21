@@ -1,0 +1,61 @@
+{
+  "__doctype": "DocType",
+  "name": "One Donor Agency Proposal Correspondence",
+  "doctype": "DocType",
+  "module": "One School App",
+  "custom": 1,
+  "istable": 1,
+  "fields": [
+    {
+      "fieldname": "correspondence",
+      "label": "Correspondence",
+      "fieldtype": "Link",
+      "options": "One Donor Agency Correspondence",
+      "reqd": 1
+    },
+    {
+      "fieldname": "subject",
+      "label": "Subject",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "date",
+      "label": "Date",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Data",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0,
+      "cancel": 0,
+      "amend": 0
+    }
+  ],
+  "creation": "2024-12-19 10:00:00.000000",
+  "modified": "2024-12-19 10:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "issingle": 0,
+  "istable": 1,
+  "editable_grid": 1,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_seen": 0,
+  "max_attachments": 0
+}

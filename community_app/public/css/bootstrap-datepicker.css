@@ -1,0 +1,284 @@
+/* Bootstrap Datepicker CSS */
+
+.datepicker {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 160px;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    list-style: none;
+    font-size: 14px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    background-clip: padding-box;
+}
+
+.datepicker table {
+    width: 100%;
+    margin: 0;
+}
+
+.datepicker td,
+.datepicker th {
+    text-align: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.datepicker td.day:hover,
+.datepicker td.day.focused {
+    background: #eee;
+    cursor: pointer;
+}
+
+.datepicker td.old,
+.datepicker td.new {
+    color: #999;
+}
+
+.datepicker td.active,
+.datepicker td.active:hover,
+.datepicker td.active.disabled,
+.datepicker td.active.disabled:hover {
+    background-color: #428bca;
+    border-color: #357ebd;
+    color: #fff;
+}
+
+.datepicker td.today {
+    background-color: #fde19e;
+    background-image: -moz-linear-gradient(top, #fdd49a, #fdf59a);
+    background-image: -ms-linear-gradient(top, #fdd49a, #fdf59a);
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#fdd49a), to(#fdf59a));
+    background-image: -webkit-linear-gradient(top, #fdd49a, #fdf59a);
+    background-image: -o-linear-gradient(top, #fdd49a, #fdf59a);
+    background-image: linear-gradient(top, #fdd49a, #fdf59a);
+    background-repeat: repeat-x;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fdd49a', endColorstr='#fdf59a', GradientType=0);
+    border-color: #fdf59a #fdf59a #fbed50;
+    border-color: rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.25);
+    filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
+    color: #000;
+}
+
+.datepicker td.today:hover,
+.datepicker td.today:hover:hover,
+.datepicker td.today.disabled,
+.datepicker td.today.disabled:hover,
+.datepicker td.today:active,
+.datepicker td.today:hover:active,
+.datepicker td.today.disabled,
+.datepicker td.today.disabled:active,
+.datepicker td.today.active,
+.datepicker td.today:hover.active,
+.datepicker td.today.disabled.active,
+.datepicker td.today.disabled.active,
+.datepicker td.today.dropdown-toggle,
+.datepicker td.today:hover.dropdown-toggle,
+.datepicker td.today.disabled.dropdown-toggle,
+.datepicker td.today.disabled.dropdown-toggle {
+    background-color: #fdf59a;
+}
+
+.datepicker td.today:active,
+.datepicker td.today:hover:active,
+.datepicker td.today.disabled:active,
+.datepicker td.today.disabled:active,
+.datepicker td.today.active,
+.datepicker td.today:hover.active,
+.datepicker td.today.disabled.active,
+.datepicker td.today.disabled.active {
+    background-color: #fdf59a \9;
+}
+
+.datepicker td.range {
+    background: #eee;
+}
+
+.datepicker td.range:hover,
+.datepicker td.range:hover:hover,
+.datepicker td.range.disabled,
+.datepicker td.range.disabled:hover,
+.datepicker td.range:active,
+.datepicker td.range:hover:active,
+.datepicker td.range.disabled:active,
+.datepicker td.range.disabled:active,
+.datepicker td.range.active,
+.datepicker td.range:hover.active,
+.datepicker td.range.disabled.active,
+.datepicker td.range.disabled.active,
+.datepicker td.range.dropdown-toggle,
+.datepicker td.range:hover.dropdown-toggle,
+.datepicker td.range.disabled.dropdown-toggle,
+.datepicker td.range.disabled.dropdown-toggle {
+    background-color: #d5d5d5;
+}
+
+.datepicker td.range:active,
+.datepicker td.range:hover:active,
+.datepicker td.range.disabled:active,
+.datepicker td.range.disabled:active,
+.datepicker td.range.active,
+.datepicker td.range:hover.active,
+.datepicker td.range.disabled.active,
+.datepicker td.range.disabled.active {
+    background-color: #d5d5d5 \9;
+}
+
+.datepicker td.selected,
+.datepicker td.selected:hover,
+.datepicker td.selected.disabled,
+.datepicker td.selected.disabled:hover {
+    background-color: #9e9e9e;
+    border-color: #9e9e9e;
+    color: #fff;
+}
+
+.datepicker td.selected:active,
+.datepicker td.selected:hover:active,
+.datepicker td.selected.disabled:active,
+.datepicker td.selected.disabled:active,
+.datepicker td.selected.active,
+.datepicker td.selected:hover.active,
+.datepicker td.selected.disabled.active,
+.datepicker td.selected.disabled.active,
+.datepicker td.selected.dropdown-toggle,
+.datepicker td.selected:hover.dropdown-toggle,
+.datepicker td.selected.disabled.dropdown-toggle,
+.datepicker td.selected.disabled.dropdown-toggle {
+    background-color: #9e9e9e;
+    border-color: #9e9e9e;
+}
+
+.datepicker td.selected:active,
+.datepicker td.selected:hover:active,
+.datepicker td.selected.disabled:active,
+.datepicker td.selected.disabled:active,
+.datepicker td.selected.active,
+.datepicker td.selected:hover.active,
+.datepicker td.selected.disabled.active,
+.datepicker td.selected.disabled.active {
+    background-color: #9e9e9e \9;
+}
+
+.datepicker td span {
+    display: block;
+    width: 23%;
+    height: 54px;
+    line-height: 54px;
+    float: left;
+    margin: 1%;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.datepicker td span:hover {
+    background: #eee;
+}
+
+.datepicker td span.active,
+.datepicker td span.active:hover,
+.datepicker td span.active.disabled,
+.datepicker td span.active.disabled:hover {
+    background-color: #428bca;
+    border-color: #357ebd;
+    color: #fff;
+}
+
+.datepicker td span.old {
+    color: #999;
+}
+
+.datepicker td span.new {
+    color: #999;
+}
+
+.datepicker th.switch {
+    width: 145px;
+}
+
+.datepicker th.next,
+.datepicker th.prev {
+    font-size: 21px;
+}
+
+.datepicker thead tr:first-child th {
+    cursor: pointer;
+}
+
+.datepicker thead tr:first-child th:hover {
+    background: #eee;
+}
+
+.input-append.date .add-on,
+.input-prepend.date .add-on {
+    cursor: pointer;
+}
+
+.input-append.date .add-on i,
+.input-prepend.date .add-on i {
+    margin-top: 3px;
+}
+
+.input-daterange input {
+    text-align: center;
+}
+
+.input-daterange input:first-child {
+    border-radius: 3px 0 0 3px;
+}
+
+.input-daterange input:last-child {
+    border-radius: 0 3px 3px 0;
+}
+
+.input-daterange .add-on {
+    display: inline-block;
+    width: auto;
+    min-width: 16px;
+    height: 18px;
+    padding: 4px 5px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 18px;
+    text-align: center;
+    text-shadow: 0 1px 0 #ffffff;
+    vertical-align: middle;
+    background-color: #eeeeee;
+    border: 1px solid #ccc;
+}
+
+.datepicker.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 160px;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    list-style: none;
+    font-size: 14px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    background-clip: padding-box;
+}
+
+.datepicker.dropdown-menu th,
+.datepicker.dropdown-menu td {
+    padding: 0;
+}

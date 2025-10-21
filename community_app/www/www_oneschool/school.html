@@ -1,0 +1,87 @@
+{% extends "templates/one_base.html" %}
+
+{% block title %}{{ school.school_name }} | One School Initiative{% endblock %}
+
+{% block content %}
+<section class="ftco-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb bg-transparent">
+                        <li class="breadcrumb-item"><a href="/schools">Schools</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ school.school_name }}</li>
+                    </ol>
+                </nav>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="heading mb-4">{{ school.school_name }}</h2>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <h5>Address</h5>
+                                    <p>{{ school.address }}</p>
+                                </div>
+                            </div>
+                            
+                            {% if school.contact_number %}
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <h5>Contact</h5>
+                                    <p>{{ school.contact_number }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if school.description %}
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="info-box">
+                                    <h5>About</h5>
+                                    <p>{{ school.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block style %}
+<style>
+    .heading {
+        color: #002D62;
+        font-weight: 600;
+    }
+    .card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+    .info-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 5px;
+        height: 100%;
+    }
+    .info-box h5 {
+        color: #002D62;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    .breadcrumb {
+        padding-left: 0;
+        margin-bottom: 30px;
+    }
+    .breadcrumb-item a {
+        color: #002D62;
+    }
+</style>
+{% endblock %}

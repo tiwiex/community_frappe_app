@@ -1,0 +1,244 @@
+{
+  "__doctype": "DocType",
+  "name": "One Donor Agency Proposal",
+  "doctype": "DocType",
+  "module": "One School App",
+  "custom": 1,
+  "autoname": "field:proposal_title",
+  "fields": [
+    {
+      "fieldname": "proposal_title",
+      "label": "Proposal Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "donor_agency",
+      "label": "Donor Agency",
+      "fieldtype": "Link",
+      "options": "One Donor Agency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "proposal_type",
+      "label": "Proposal Type",
+      "fieldtype": "Select",
+      "options": "Grant Application\nPartnership Proposal\nFunding Request\nProject Proposal\nCapacity Building\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "project_section",
+      "fieldtype": "Section Break",
+      "label": "Project Information"
+    },
+    {
+      "fieldname": "project_name",
+      "label": "Project Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "project_description",
+      "label": "Project Description",
+      "fieldtype": "Text Editor",
+      "reqd": 1
+    },
+    {
+      "fieldname": "project_duration",
+      "label": "Project Duration (Months)",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "target_beneficiaries",
+      "label": "Target Beneficiaries",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "funding_section",
+      "fieldtype": "Section Break",
+      "label": "Funding Information"
+    },
+    {
+      "fieldname": "requested_amount",
+      "label": "Requested Amount",
+      "fieldtype": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Select",
+      "options": "NGN (Naira)\nUSD (US Dollar)\nEUR (Euro)\nGBP (British Pound)",
+      "default": "NGN (Naira)",
+      "reqd": 1
+    },
+    {
+      "fieldname": "budget_breakdown",
+      "label": "Budget Breakdown",
+      "fieldtype": "Table",
+      "options": "One Donor Agency Proposal Budget"
+    },
+    {
+      "fieldname": "timeline_section",
+      "fieldtype": "Section Break",
+      "label": "Timeline"
+    },
+    {
+      "fieldname": "submission_date",
+      "label": "Submission Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "deadline",
+      "label": "Application Deadline",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "expected_decision_date",
+      "label": "Expected Decision Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "project_start_date",
+      "label": "Proposed Project Start Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "project_end_date",
+      "label": "Proposed Project End Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "status_section",
+      "fieldtype": "Section Break",
+      "label": "Status"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft\nSubmitted\nUnder Review\nApproved\nRejected\nWithdrawn",
+      "default": "Draft",
+      "reqd": 1
+    },
+    {
+      "fieldname": "priority",
+      "label": "Priority",
+      "fieldtype": "Select",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "default": "Medium"
+    },
+    {
+      "fieldname": "success_probability",
+      "label": "Success Probability",
+      "fieldtype": "Select",
+      "options": "Very Low\nLow\nMedium\nHigh\nVery High"
+    },
+    {
+      "fieldname": "outcome",
+      "label": "Outcome",
+      "fieldtype": "Select",
+      "options": "Pending\nApproved\nRejected\nUnder Negotiation\nWithdrawn"
+    },
+    {
+      "fieldname": "outcome_notes",
+      "label": "Outcome Notes",
+      "fieldtype": "Text Editor"
+    },
+    {
+      "fieldname": "team_section",
+      "fieldtype": "Section Break",
+      "label": "Team"
+    },
+    {
+      "fieldname": "project_manager",
+      "label": "Project Manager",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "team_members",
+      "label": "Team Members",
+      "fieldtype": "Table",
+      "options": "One Donor Agency Proposal Team"
+    },
+    {
+      "fieldname": "documents_section",
+      "fieldtype": "Section Break",
+      "label": "Documents"
+    },
+    {
+      "fieldname": "proposal_document",
+      "label": "Proposal Document",
+      "fieldtype": "Attach"
+    },
+    {
+      "fieldname": "supporting_documents",
+      "label": "Supporting Documents",
+      "fieldtype": "Table",
+      "options": "One Donor Agency Proposal Document"
+    },
+    {
+      "fieldname": "correspondence_section",
+      "fieldtype": "Section Break",
+      "label": "Correspondence"
+    },
+    {
+      "fieldname": "related_correspondence",
+      "label": "Related Correspondence",
+      "fieldtype": "Table",
+      "options": "One Donor Agency Proposal Correspondence"
+    },
+    {
+      "fieldname": "additional_info_section",
+      "fieldtype": "Section Break",
+      "label": "Additional Information"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Internal Notes",
+      "fieldtype": "Text Editor"
+    },
+    {
+      "fieldname": "lessons_learned",
+      "label": "Lessons Learned",
+      "fieldtype": "Text Editor"
+    },
+    {
+      "fieldname": "tags",
+      "label": "Tags",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0,
+      "cancel": 0,
+      "amend": 0
+    }
+  ],
+  "creation": "2024-12-19 10:00:00.000000",
+  "modified": "2024-12-19 10:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "issingle": 0,
+  "istable": 0,
+  "editable_grid": 1,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_seen": 0,
+  "max_attachments": 0
+}

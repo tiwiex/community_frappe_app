@@ -1,0 +1,57 @@
+{
+  "name": "Student",
+  "doctype": "DocType",
+  "module": "One School App",
+  "custom": 1,
+  "autoname": "format:STU-.#####",
+  "fields": [
+    {
+      "fieldname": "first_name",
+      "label": "First Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "last_name",
+      "label": "Last Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "date_of_birth",
+      "label": "Date of Birth",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "gender",
+      "label": "Gender",
+      "fieldtype": "Select",
+      "options": "Male\nFemale\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "options": "School",
+      "reqd": 1
+    },
+    {
+      "fieldname": "class",
+      "label": "Class",
+      "fieldtype": "Link",
+      "options": "Class",
+      "reqd": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+} 

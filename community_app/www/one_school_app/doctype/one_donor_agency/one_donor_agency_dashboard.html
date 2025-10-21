@@ -1,0 +1,638 @@
+<!-- One Donor Agency Dashboard Template -->
+<div class="one-donor-agency-dashboard">
+    <!-- Agency Header -->
+    <div class="agency-header mb-4">
+        <div class="row">
+            <div class="col-md-8">
+                <h2 class="agency-name">{{ doc.agency_name }}</h2>
+                <p class="text-muted mb-2">{{ doc.agency_type }} • {{ doc.contact_person }}</p>
+                <div class="contact-info">
+                    <span class="me-3"><i class="fas fa-envelope me-1"></i> {{ doc.email }}</span>
+                    <span class="me-3"><i class="fas fa-phone me-1"></i> {{ doc.phone }}</span>
+                    {% if doc.website %}
+                    <span><i class="fas fa-globe me-1"></i> <a href="{{ doc.website }}" target="_blank">{{ doc.website }}</a></span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="agency-status">
+                    <span class="badge badge-{{ 'success' if doc.status == 'Active' else 'secondary' }}">{{ doc.status }}</span>
+                    <span class="badge badge-{{ 'danger' if doc.priority == 'High' else 'warning' if doc.priority == 'Medium' else 'info' }}">{{ doc.priority }} Priority</span>
+                </div>
+                <div class="mt-2">
+                    <button class="btn btn-primary btn-sm" onclick="showAgencyDashboardModal('{{ doc.name }}')">
+                        <i class="fas fa-tachometer-alt me-1"></i> Full Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions mb-4">
+        <div class="row">
+            <div class="col-md-3 mb-2">
+                <button class="btn btn-outline-primary w-100" onclick="createQuickCommunication('{{ doc.name }}')">
+                    <i class="fas fa-envelope me-2"></i> New Communication
+                </button>
+            </div>
+            <div class="col-md-3 mb-2">
+                <button class="btn btn-outline-success w-100" onclick="createQuickProposal('{{ doc.name }}')">
+                    <i class="fas fa-file-alt me-2"></i> New Proposal
+                </button>
+            </div>
+            <div class="col-md-3 mb-2">
+                <button class="btn btn-outline-info w-100" onclick="createInitialContactWorkflow('{{ doc.name }}')">
+                    <i class="fas fa-handshake me-2"></i> Initial Contact
+                </button>
+            </div>
+            <div class="col-md-3 mb-2">
+                <button class="btn btn-outline-warning w-100" onclick="createFollowUpWorkflow('{{ doc.name }}')">
+                    <i class="fas fa-redo me-2"></i> Follow-up
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="total-communications">0</div>
+                    <div class="text-white-50">Total Communications</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="response-rate">0%</div>
+                    <div class="text-white-50">Response Rate</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="total-proposals">0</div>
+                    <div class="text-white-50">Total Proposals</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card">
+                <div class="card-body text-center">
+                    <div class="stat-number" id="success-rate">0%</div>
+                    <div class="text-white-50">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Recent Communications -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-envelope me-2"></i>
+                        Recent Communications
+                    </h5>
+                    <a href="/app/one-donor-agency-correspondence?donor_agency={{ doc.name }}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div id="recent-communications-list">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Proposals -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt me-2"></i>
+                        Recent Proposals
+                    </h5>
+                    <a href="/app/one-donor-agency-proposal?donor_agency={{ doc.name }}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div id="recent-proposals-list">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts and Notifications -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Upcoming Deadlines
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="upcoming-deadlines">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>
+                        Overdue Follow-ups
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="overdue-followups">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Funding History -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Funding History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="funding-history">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.one-donor-agency-dashboard {
+    padding: 20px;
+}
+
+.agency-header {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+}
+
+.agency-name {
+    color: #2c5aa0;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.contact-info {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #2c5aa0, #1e3a5f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.stat-card .card-body {
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.quick-actions .btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.communication-item, .proposal-item {
+    border-left: 4px solid #2c5aa0;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.3s ease;
+}
+
+.communication-item:hover, .proposal-item:hover {
+    background-color: #e9ecef;
+    transform: translateX(5px);
+}
+
+.deadline-item, .followup-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.deadline-item.urgent {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+}
+
+.followup-item.overdue {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+}
+
+.funding-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.funding-item.approved {
+    background-color: #d1edff;
+    border-color: #0dcaf0;
+}
+
+.funding-item.rejected {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.badge-success {
+    background-color: #28a745;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-danger {
+    background-color: #dc3545;
+}
+
+.badge-info {
+    background-color: #17a2b8;
+}
+
+.badge-secondary {
+    background-color: #6c757d;
+}
+</style>
+
+<script>
+// Agency Dashboard JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    loadAgencyDashboard('{{ doc.name }}');
+});
+
+function loadAgencyDashboard(agencyName) {
+    // Load statistics
+    frappe.call({
+        method: 'one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.get_agency_statistics',
+        args: { agency_name: agencyName },
+        callback: function(r) {
+            if (r.message) {
+                updateStatistics(r.message);
+            }
+        }
+    });
+
+    // Load recent communications
+    frappe.call({
+        method: 'one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.get_agency_recent_activity',
+        args: { agency_name: agencyName, limit: 5 },
+        callback: function(r) {
+            if (r.message) {
+                renderRecentCommunications(r.message.filter(item => item.type === 'Correspondence'));
+            }
+        }
+    });
+
+    // Load recent proposals
+    frappe.call({
+        method: 'one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.get_agency_recent_activity',
+        args: { agency_name: agencyName, limit: 5 },
+        callback: function(r) {
+            if (r.message) {
+                renderRecentProposals(r.message.filter(item => item.type === 'Proposal'));
+            }
+        }
+    });
+
+    // Load upcoming deadlines and overdue follow-ups
+    frappe.call({
+        method: 'one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.get_agency_statistics',
+        args: { agency_name: agencyName },
+        callback: function(r) {
+            if (r.message) {
+                renderUpcomingDeadlines(r.message.upcoming_deadlines || []);
+                renderOverdueFollowups(r.message.overdue_followups || []);
+            }
+        }
+    });
+}
+
+function updateStatistics(stats) {
+    if (stats.communications) {
+        document.getElementById('total-communications').textContent = stats.communications.total;
+        document.getElementById('response-rate').textContent = stats.communications.response_rate + '%';
+    }
+    
+    if (stats.proposals) {
+        document.getElementById('total-proposals').textContent = stats.proposals.total;
+        document.getElementById('success-rate').textContent = stats.proposals.success_rate + '%';
+    }
+}
+
+function renderRecentCommunications(communications) {
+    const container = document.getElementById('recent-communications-list');
+    
+    if (communications.length === 0) {
+        container.innerHTML = '<p class="text-muted text-center">No recent communications</p>';
+        return;
+    }
+
+    const html = communications.map(comm => `
+        <div class="communication-item">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 class="mb-1">${comm.title}</h6>
+                    <p class="text-muted mb-1">${comm.subtitle}</p>
+                    <small class="text-muted">${comm.date}</small>
+                </div>
+                <div class="text-end">
+                    <span class="badge badge-${getPriorityClass(comm.priority)}">${comm.priority}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    container.innerHTML = html;
+}
+
+function renderRecentProposals(proposals) {
+    const container = document.getElementById('recent-proposals-list');
+    
+    if (proposals.length === 0) {
+        container.innerHTML = '<p class="text-muted text-center">No recent proposals</p>';
+        return;
+    }
+
+    const html = proposals.map(proposal => `
+        <div class="proposal-item">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 class="mb-1">${proposal.title}</h6>
+                    <p class="text-muted mb-1">${proposal.subtitle}</p>
+                    <small class="text-muted">${proposal.date}</small>
+                </div>
+                <div class="text-end">
+                    <span class="badge badge-${getStatusClass(proposal.status)}">${proposal.status}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    container.innerHTML = html;
+}
+
+function renderUpcomingDeadlines(deadlines) {
+    const container = document.getElementById('upcoming-deadlines');
+    
+    if (deadlines.length === 0) {
+        container.innerHTML = '<p class="text-muted text-center">No upcoming deadlines</p>';
+        return;
+    }
+
+    const html = deadlines.map(deadline => `
+        <div class="deadline-item ${deadline.days_remaining <= 3 ? 'urgent' : ''}">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>${deadline.proposal_title}</strong>
+                    <br>
+                    <small class="text-muted">Due: ${deadline.deadline}</small>
+                </div>
+                <div class="text-end">
+                    <span class="badge badge-${deadline.days_remaining <= 3 ? 'danger' : 'warning'}">
+                        ${deadline.days_remaining} days
+                    </span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    container.innerHTML = html;
+}
+
+function renderOverdueFollowups(followups) {
+    const container = document.getElementById('overdue-followups');
+    
+    if (followups.length === 0) {
+        container.innerHTML = '<p class="text-muted text-center">No overdue follow-ups</p>';
+        return;
+    }
+
+    const html = followups.map(followup => `
+        <div class="followup-item overdue">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>${followup.subject}</strong>
+                    <br>
+                    <small class="text-muted">Overdue: ${followup.days_overdue} days</small>
+                </div>
+                <div class="text-end">
+                    <span class="badge badge-danger">Overdue</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    container.innerHTML = html;
+}
+
+function getPriorityClass(priority) {
+    switch(priority) {
+        case 'High': return 'danger';
+        case 'Medium': return 'warning';
+        case 'Low': return 'info';
+        default: return 'secondary';
+    }
+}
+
+function getStatusClass(status) {
+    switch(status) {
+        case 'Approved': return 'success';
+        case 'Rejected': return 'danger';
+        case 'Under Review': return 'warning';
+        case 'Submitted': return 'info';
+        default: return 'secondary';
+    }
+}
+
+// Quick action functions
+function createQuickCommunication(agencyName) {
+    frappe.prompt([
+        {
+            'fieldname': 'subject',
+            'label': 'Subject',
+            'fieldtype': 'Data',
+            'reqd': 1
+        },
+        {
+            'fieldname': 'content',
+            'label': 'Content',
+            'fieldtype': 'Text',
+            'reqd': 1
+        },
+        {
+            'fieldname': 'correspondence_type',
+            'label': 'Type',
+            'fieldtype': 'Select',
+            'options': 'Initial Contact\nFollow-up\nProposal Submission\nResponse to Query\nMeeting Request\nThank You\nReminder\nOther',
+            'default': 'Follow-up'
+        }
+    ], function(values) {
+        frappe.call({
+            method: 'one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.create_agency_quick_communication',
+            args: {
+                agency_name: agencyName,
+                subject: values.subject,
+                content: values.content,
+                correspondence_type: values.correspondence_type
+            },
+            callback: function(r) {
+                if (r.message) {
+                    frappe.msgprint('Communication created successfully!');
+                    loadAgencyDashboard(agencyName);
+                }
+            }
+        });
+    }, 'Create Quick Communication');
+}
+
+function createQuickProposal(agencyName) {
+    frappe.prompt([
+        {
+            'fieldname': 'proposal_title',
+            'label': 'Proposal Title',
+            'fieldtype': 'Data',
+            'reqd': 1
+        },
+        {
+            'fieldname': 'requested_amount',
+            'label': 'Requested Amount',
+            'fieldtype': 'Currency',
+            'reqd': 1
+        },
+        {
+            'fieldname': 'currency',
+            'label': 'Currency',
+            'fieldtype': 'Select',
+            'options': 'NGN (Naira)\nUSD (US Dollar)\nEUR (Euro)\nGBP (British Pound)',
+            'default': 'NGN (Naira)'
+        }
+    ], function(values) {
+        frappe.call({
+            method: 'one_app.one_school_app.doctype.one_donor_agency.one_donor_agency_dashboard.create_agency_quick_proposal',
+            args: {
+                agency_name: agencyName,
+                proposal_title: values.proposal_title,
+                requested_amount: values.requested_amount,
+                currency: values.currency
+            },
+            callback: function(r) {
+                if (r.message) {
+                    frappe.msgprint('Proposal created successfully!');
+                    loadAgencyDashboard(agencyName);
+                }
+            }
+        });
+    }, 'Create Quick Proposal');
+}
+
+function createInitialContactWorkflow(agencyName) {
+    frappe.call({
+        method: 'one_app.one_school_app.doctype.one_donor_agency_workflow.one_donor_agency_workflow.create_initial_contact_workflow',
+        args: { donor_agency: agencyName },
+        callback: function(r) {
+            if (r.message) {
+                frappe.msgprint('Initial contact workflow created successfully!');
+                loadAgencyDashboard(agencyName);
+            }
+        }
+    });
+}
+
+function createFollowUpWorkflow(agencyName) {
+    frappe.call({
+        method: 'one_app.one_school_app.doctype.one_donor_agency_workflow.one_donor_agency_workflow.create_follow_up_workflow',
+        args: { donor_agency: agencyName },
+        callback: function(r) {
+            if (r.message) {
+                frappe.msgprint('Follow-up workflow created successfully!');
+                loadAgencyDashboard(agencyName);
+            }
+        }
+    });
+}
+
+function showAgencyDashboardModal(agencyName) {
+    // This would open the full dashboard modal
+    frappe.msgprint('Full dashboard modal functionality coming soon!');
+}
+</script>
+

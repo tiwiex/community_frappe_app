@@ -1,0 +1,94 @@
+{
+    "actions": [],
+    "creation": "2024-02-21 10:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "paystack_settings_section",
+        "paystack_public_key",
+        "paystack_secret_key",
+        "paystack_test_mode",
+        "youtube_settings_section",
+        "youtube_api_key",
+        "general_settings_section",
+        "default_currency",
+        "minimum_donation_amount"
+    ],
+    "fields": [
+        {
+            "fieldname": "paystack_settings_section",
+            "fieldtype": "Section Break",
+            "label": "Paystack Settings"
+        },
+        {
+            "fieldname": "paystack_public_key",
+            "fieldtype": "Data",
+            "label": "Paystack Public Key",
+            "reqd": 1,
+            "description": "Your Paystack public key from the Paystack dashboard"
+        },
+        {
+            "fieldname": "paystack_secret_key",
+            "fieldtype": "Password",
+            "label": "Paystack Secret Key",
+            "reqd": 1,
+            "description": "Your Paystack secret key from the Paystack dashboard"
+        },
+        {
+            "fieldname": "paystack_test_mode",
+            "fieldtype": "Check",
+            "label": "Enable Test Mode",
+            "description": "Enable this to use Paystack's test environment"
+        },
+        {
+            "fieldname": "youtube_settings_section",
+            "fieldtype": "Section Break",
+            "label": "YouTube Settings"
+        },
+        {
+            "fieldname": "youtube_api_key",
+            "fieldtype": "Data",
+            "label": "YouTube API Key",
+            "description": "Enter your YouTube Data API v3 key. You can get one from the Google Cloud Console."
+        },
+        {
+            "fieldname": "general_settings_section",
+            "fieldtype": "Section Break",
+            "label": "General Settings"
+        },
+        {
+            "fieldname": "default_currency",
+            "fieldtype": "Data",
+            "label": "Default Currency",
+            "default": "NGN",
+            "reqd": 1
+        },
+        {
+            "fieldname": "minimum_donation_amount",
+            "fieldtype": "Currency",
+            "label": "Minimum Donation Amount",
+            "default": 1000
+        }
+    ],
+    "issingle": 1,
+    "modified": "2024-02-21 10:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "One School App",
+    "name": "One School Settings",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "track_changes": 1
+} 

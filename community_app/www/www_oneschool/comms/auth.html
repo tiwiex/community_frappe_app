@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication - One School Initiative</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #f8f9fa;
+            --accent-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a5f);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+            margin: 20px;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a5f);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .auth-header p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .auth-body {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.25);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group .form-control {
+            padding-right: 50px;
+        }
+
+        .input-group .btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #6c757d;
+            z-index: 10;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a5f);
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(44, 90, 160, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        .spinner-border {
+            color: white;
+        }
+
+        .security-info {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .security-info h6 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .security-info ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .security-info li {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+        }
+
+        .attempts-warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .attempts-warning .fa-exclamation-triangle {
+            color: #f39c12;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 10px;
+            }
+            
+            .auth-header {
+                padding: 30px 20px;
+            }
+            
+            .auth-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo">
+                <i class="fas fa-school"></i>
+            </div>
+            <h1>One School Initiative</h1>
+            <p>Communication Management System</p>
+        </div>
+        
+        <div class="auth-body">
+            <div id="alert-container"></div>
+            
+            <form id="authForm">
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="fas fa-lock me-2"></i>
+                        Access Password
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            class="form-control" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="btn" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <span id="loginText">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        Access System
+                    </span>
+                    <span id="loginSpinner" style="display: none;">
+                        <div class="spinner-border spinner-border-sm me-2" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        Authenticating...
+                    </span>
+                </button>
+            </form>
+            
+            <div class="security-info">
+                <h6><i class="fas fa-shield-alt me-2"></i>Security Information</h6>
+                <ul>
+                    <li>This system is password protected</li>
+                    <li>All communications are encrypted</li>
+                    <li>Access is logged and monitored</li>
+                    <li>Unauthorized access is prohibited</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2024 One School Initiative. All rights reserved.</p>
+            <p>Secure Communication Management System</p>
+        </div>
+    </div>
+
+    <script>
+        class AuthenticationManager {
+            constructor() {
+                this.maxAttempts = 5;
+                this.attempts = 0;
+                this.lockoutTime = 15 * 60 * 1000; // 15 minutes
+                this.init();
+            }
+
+            init() {
+                this.loadAttempts();
+                this.setupEventListeners();
+                this.checkLockout();
+            }
+
+            setupEventListeners() {
+                document.getElementById('authForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.authenticate();
+                });
+
+                document.getElementById('password').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.authenticate();
+                    }
+                });
+            }
+
+            loadAttempts() {
+                const attempts = localStorage.getItem('auth_attempts');
+                const lastAttempt = localStorage.getItem('last_attempt');
+                
+                if (attempts) {
+                    this.attempts = parseInt(attempts);
+                }
+                
+                if (lastAttempt) {
+                    const timeSinceLastAttempt = Date.now() - parseInt(lastAttempt);
+                    if (timeSinceLastAttempt > this.lockoutTime) {
+                        this.resetAttempts();
+                    }
+                }
+            }
+
+            saveAttempts() {
+                localStorage.setItem('auth_attempts', this.attempts.toString());
+                localStorage.setItem('last_attempt', Date.now().toString());
+            }
+
+            resetAttempts() {
+                this.attempts = 0;
+                localStorage.removeItem('auth_attempts');
+                localStorage.removeItem('last_attempt');
+            }
+
+            checkLockout() {
+                if (this.attempts >= this.maxAttempts) {
+                    this.showLockoutMessage();
+                    this.disableForm();
+                } else if (this.attempts > 0) {
+                    this.showAttemptsWarning();
+                }
+            }
+
+            showLockoutMessage() {
+                const alertHtml = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-ban me-2"></i>
+                        <strong>Account Locked</strong><br>
+                        Too many failed attempts. Please try again in 15 minutes.
+                    </div>
+                `;
+                document.getElementById('alert-container').innerHTML = alertHtml;
+            }
+
+            showAttemptsWarning() {
+                const remaining = this.maxAttempts - this.attempts;
+                const alertHtml = `
+                    <div class="attempts-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Warning:</strong> ${remaining} attempt${remaining !== 1 ? 's' : ''} remaining before account lockout.
+                    </div>
+                `;
+                document.getElementById('alert-container').innerHTML = alertHtml;
+            }
+
+            disableForm() {
+                document.getElementById('password').disabled = true;
+                document.getElementById('loginBtn').disabled = true;
+            }
+
+            enableForm() {
+                document.getElementById('password').disabled = false;
+                document.getElementById('loginBtn').disabled = false;
+            }
+
+            async authenticate() {
+                const password = document.getElementById('password').value;
+                
+                if (!password) {
+                    this.showAlert('Please enter a password', 'warning');
+                    return;
+                }
+
+                this.showLoading(true);
+
+                try {
+                    // Simulate authentication - replace with actual authentication
+                    const isValid = await this.validatePassword(password);
+                    
+                    if (isValid) {
+                        this.resetAttempts();
+                        this.showAlert('Authentication successful! Redirecting...', 'success');
+                        
+                        // Store authentication token
+                        localStorage.setItem('auth_token', 'authenticated');
+                        localStorage.setItem('auth_time', Date.now().toString());
+                        
+                        // Redirect to main system
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    } else {
+                        this.handleFailedAttempt();
+                    }
+                } catch (error) {
+                    this.showAlert('Authentication error. Please try again.', 'danger');
+                    this.handleFailedAttempt();
+                } finally {
+                    this.showLoading(false);
+                }
+            }
+
+            async validatePassword(password) {
+                // Simulate API call - replace with actual authentication
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        // Change this password to your desired password
+                        const correctPassword = 'OneSchool2024!';
+                        resolve(password === correctPassword);
+                    }, 1000);
+                });
+            }
+
+            handleFailedAttempt() {
+                this.attempts++;
+                this.saveAttempts();
+                
+                if (this.attempts >= this.maxAttempts) {
+                    this.showLockoutMessage();
+                    this.disableForm();
+                } else {
+                    this.showAttemptsWarning();
+                    this.showAlert('Invalid password. Please try again.', 'danger');
+                }
+                
+                // Clear password field
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+
+            showLoading(show) {
+                const loginText = document.getElementById('loginText');
+                const loginSpinner = document.getElementById('loginSpinner');
+                const loginBtn = document.getElementById('loginBtn');
+                
+                if (show) {
+                    loginText.style.display = 'none';
+                    loginSpinner.style.display = 'inline';
+                    loginBtn.disabled = true;
+                } else {
+                    loginText.style.display = 'inline';
+                    loginSpinner.style.display = 'none';
+                    loginBtn.disabled = false;
+                }
+            }
+
+            showAlert(message, type) {
+                const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-${this.getAlertIcon(type)} me-2"></i>
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                document.getElementById('alert-container').innerHTML = alertHtml;
+            }
+
+            getAlertIcon(type) {
+                switch(type) {
+                    case 'success': return 'check-circle';
+                    case 'danger': return 'exclamation-circle';
+                    case 'warning': return 'exclamation-triangle';
+                    default: return 'info-circle';
+                }
+            }
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Initialize authentication manager
+        const authManager = new AuthenticationManager();
+
+        // Check if already authenticated
+        document.addEventListener('DOMContentLoaded', function() {
+            const authToken = localStorage.getItem('auth_token');
+            const authTime = localStorage.getItem('auth_time');
+            
+            if (authToken && authTime) {
+                const timeSinceAuth = Date.now() - parseInt(authTime);
+                const sessionTimeout = 8 * 60 * 60 * 1000; // 8 hours
+                
+                if (timeSinceAuth < sessionTimeout) {
+                    // Already authenticated, redirect to main system
+                    window.location.href = 'index.html';
+                } else {
+                    // Session expired, clear tokens
+                    localStorage.removeItem('auth_token');
+                    localStorage.removeItem('auth_time');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,157 @@
+{% extends 'templates/one_base.html' %}
+
+{% block title %}Donation History - One School Initiative{% endblock %}
+
+{% block content %}
+<section class="hero-wrap hero-wrap-2" style="background-image: url('/assets/one_app/images/school-books-one-school-initiative.jpg');" data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text align-items-end">
+            <div class="col-md-9 ftco-animate pb-5">
+                <p class="breadcrumbs mb-2">
+                    <span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span> 
+                    <span>Donation Dashboard <i class="ion-ios-arrow-forward"></i></span>
+                </p>
+                <h1 class="mb-0 bread">Donation Dashboard</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mt-5">
+    <h1>Donation History</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Total Donations: ₦{{ '{:,.2f}'.format(total_donation) }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Individual Donations</h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Donor</th>
+                                    <th>Amount (₦)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if donations %}
+                                    {% for donation in donations %}
+                                    <tr>
+                                        <td>{{ donation.date.strftime('%Y-%m-%d') if donation.date else '' }}</td>
+                                        <td>{{ donation.donor or 'Anonymous' }}</td>
+                                        <td>{{ '{:,.2f}'.format(donation.amount) if donation.amount else '0.00' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">No donations found</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Donation Trends - Line Chart</h4>
+                    <canvas id="donationLineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Donation Distribution - Bar Chart</h4>
+                    <canvas id="donationBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var dates = [];
+    {% for donation in donations %}
+        dates.push("{{ donation.date.strftime('%Y-%m-%d') if donation.date else '' }}");
+    {% endfor %}
+    
+    var amounts = [];
+    {% for donation in donations %}
+        amounts.push({{ donation.amount if donation.amount else 0 }});
+    {% endfor %}
+    
+    // Common options for currency formatting
+    const chartOptions = {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return '₦' + value.toLocaleString();
+                    }
+                }
+            }
+        }
+    };
+
+    // Line Chart
+    var lineCtx = document.getElementById('donationLineChart').getContext('2d');
+    new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Donation Amount (₦)',
+                data: amounts,
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1
+            }]
+        },
+        options: chartOptions
+    });
+
+    // Bar Chart
+    var barCtx = document.getElementById('donationBarChart').getContext('2d');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Donation Amount (₦)',
+                data: amounts,
+                backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                borderColor: 'rgb(75, 192, 192)',
+                borderWidth: 1
+            }]
+        },
+        options: chartOptions
+    });
+});
+</script>
+{% endblock %}
+
+

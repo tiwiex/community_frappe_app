@@ -1,0 +1,259 @@
+{% extends 'templates/community_base.html' %}
+{% block title %}Home - Oluyole Estate Extension Youths Association{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 font-weight-bold mb-3">Welcome to Our Community</h1>
+                <h2 class="h3 mb-4">Oluyole Estate Extension Youths Association</h2>
+                <p class="lead mb-4">Building a stronger community together through unity, development, and youth empowerment.</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container bg-dark p-4 rounded mb-4">
+                    <h4 class="text-center mb-3">End of Year Carnival</h4>
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <div class="countdown-item bg-light text-dark p-3 rounded">
+                                <div class="countdown-number h2 mb-1" id="days">00</div>
+                                <div class="countdown-label">Days</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="countdown-item bg-light text-dark p-3 rounded">
+                                <div class="countdown-number h2 mb-1" id="hours">00</div>
+                                <div class="countdown-label">Hours</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="countdown-item bg-light text-dark p-3 rounded">
+                                <div class="countdown-number h2 mb-1" id="minutes">00</div>
+                                <div class="countdown-label">Minutes</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="countdown-item bg-light text-dark p-3 rounded">
+                                <div class="countdown-number h2 mb-1" id="seconds">00</div>
+                                <div class="countdown-label">Seconds</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex flex-wrap">
+                    <a href="/about" class="btn btn-light btn-lg mr-3 mb-2">Learn More</a>
+                    <a href="/meetings" class="btn btn-outline-light btn-lg mb-2">Join Meeting</a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="hero-image bg-light rounded p-5 text-center">
+                    <i class="fa fa-users fa-5x text-primary mb-3"></i>
+                    <h4>Community Strength</h4>
+                    <p class="text-muted">Together we build a better future</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card bg-white p-4 rounded shadow">
+                    <i class="fa fa-users fa-3x text-primary mb-3"></i>
+                    <h3 class="stat-number">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabUser` WHERE enabled=1')[0][0] or 0 }}</h3>
+                    <p class="text-muted">Active Members</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card bg-white p-4 rounded shadow">
+                    <i class="fa fa-calendar fa-3x text-success mb-3"></i>
+                    <h3 class="stat-number">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Event`')[0][0] or 0 }}</h3>
+                    <p class="text-muted">Events Organized</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card bg-white p-4 rounded shadow">
+                    <i class="fa fa-newspaper-o fa-3x text-info mb-3"></i>
+                    <h3 class="stat-number">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity News`')[0][0] or 0 }}</h3>
+                    <p class="text-muted">News Articles</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card bg-white p-4 rounded shadow">
+                    <i class="fa fa-heart fa-3x text-danger mb-3"></i>
+                    <h3 class="stat-number">100</h3>
+                    <p class="text-muted">Projects Completed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="mb-4">About Our Association</h2>
+                <p class="lead">We are building a stronger community together</p>
+                <p>Oluyole Estate Extension Youths Association is dedicated to fostering community development, youth empowerment, and social cohesion. We believe in the power of unity and collective action to create positive change in our neighborhood.</p>
+                <p>Through various initiatives, programs, and events, we work towards creating a vibrant, inclusive, and progressive community where every youth can thrive and contribute meaningfully to society.</p>
+                <a href="/about" class="btn btn-primary">Learn More About Us</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-image bg-light rounded p-5 text-center">
+                    <i class="fa fa-handshake-o fa-5x text-primary mb-3"></i>
+                    <h4>Community Unity</h4>
+                    <p class="text-muted">Working together for a better tomorrow</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Activities Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Activities</h2>
+        <div class="row">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="activity-card bg-white p-4 rounded shadow h-100">
+                    <div class="text-center mb-3">
+                        <i class="fa fa-users fa-3x text-secondary"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Community Meetings</h4>
+                    <p class="text-muted">Regular meetings to discuss community issues, plan activities, and make collective decisions for our neighborhood.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="activity-card bg-white p-4 rounded shadow h-100">
+                    <div class="text-center mb-3">
+                        <i class="fa fa-graduation-cap fa-3x text-success"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Youth Development</h4>
+                    <p class="text-muted">Skills training, mentorship programs, and educational initiatives to empower our youth for a better future.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="activity-card bg-white p-4 rounded shadow h-100">
+                    <div class="text-center mb-3">
+                        <i class="fa fa-calendar fa-3x text-primary"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Community Events</h4>
+                    <p class="text-muted">Cultural celebrations, sports tournaments, and social gatherings that bring our community together.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="activity-card bg-white p-4 rounded shadow h-100">
+                    <div class="text-center mb-3">
+                        <i class="fa fa-heart fa-3x text-danger"></i>
+                    </div>
+                    <h4 class="text-center mb-3">Social Impact</h4>
+                    <p class="text-muted">Community service projects, environmental initiatives, and social welfare programs for the greater good.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Latest News</h2>
+        <div class="row">
+            {% for news in frappe.get_all("Community News", fields=["name", "title", "content", "featured_image", "published_date"], filters={"status": "Published"}, order_by="published_date desc", limit=4) %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="news-card bg-white rounded shadow h-100">
+                    <div class="news-image bg-light p-4 text-center">
+                        <i class="fa fa-newspaper-o fa-3x text-primary"></i>
+                    </div>
+                    <div class="p-3">
+                        <small class="text-muted">{{ frappe.format_date(news.published_date) }}</small>
+                        <h5 class="mt-2">{{ news.title[:50] }}{% if news.title|length > 50 %}...{% endif %}</h5>
+                        <p class="text-muted small">{{ news.content[:100] }}{% if news.content|length > 100 %}...{% endif %}</p>
+                        <a href="/news/{{ news.name }}" class="btn btn-sm btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="mb-3">Join Our Community Today</h2>
+                <p class="lead mb-0">Be part of a vibrant community working together for positive change and youth development.</p>
+            </div>
+            <div class="col-lg-4 text-right">
+                <a href="/contact" class="btn btn-light btn-lg">Join Us Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<script>
+// Countdown Timer
+function updateCountdown() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const targetDate = new Date(currentYear, 11, 31, 23, 59, 59);
+    
+    if (now > targetDate) {
+        targetDate.setFullYear(currentYear + 1);
+    }
+    
+    const timeLeft = targetDate - now;
+    
+    if (timeLeft > 0) {
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').textContent = days.toString().padStart(2, '0');
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    } else {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+    }
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Counter Animation
+const counters = document.querySelectorAll('.stat-number');
+counters.forEach(counter => {
+    const target = parseInt(counter.textContent);
+    let current = 0;
+    const increment = target / 50;
+    
+    const updateCounter = () => {
+        if (current < target) {
+            current += increment;
+            counter.textContent = Math.floor(current);
+            requestAnimationFrame(updateCounter);
+        } else {
+            counter.textContent = target;
+        }
+    };
+    
+    updateCounter();
+});
+</script>
+{% endblock %}

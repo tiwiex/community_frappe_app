@@ -46,6 +46,22 @@
                             {{ community_settings.countdown_description }}
                         </p>
                         {% endif %}
+                        <!-- Debug Info -->
+                        <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 5px; margin-top: 20px; font-size: 0.8rem;">
+                            <strong>Debug:</strong> Countdown Date: {{ community_settings.countdown_date }} | 
+                            Enabled: {{ community_settings.countdown_enabled }}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div style="background: rgba(255,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <strong>Countdown Debug:</strong><br>
+                        Settings loaded: {{ community_settings is defined }}<br>
+                        {% if community_settings %}
+                        Countdown enabled: {{ community_settings.countdown_enabled }}<br>
+                        Countdown date: {{ community_settings.countdown_date }}<br>
+                        {% else %}
+                        No community settings found
+                        {% endif %}
                     </div>
                     {% endif %}
                     

@@ -1,0 +1,387 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "REF.####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "referral_information",
+  "patient_name",
+  "patient_id",
+  "assessment_id",
+  "care_home",
+  "care_home_name",
+  "column_break_6",
+  "referral_date",
+  "referred_by",
+  "status",
+  "priority",
+  "section_break_11",
+  "patient_details",
+  "patient_age",
+  "patient_gender",
+  "care_level_needed",
+  "primary_diagnosis",
+  "column_break_16",
+  "patient_address",
+  "patient_city",
+  "patient_state",
+  "patient_zip_code",
+  "section_break_21",
+  "contact_information",
+  "emergency_contact_name",
+  "emergency_contact_phone",
+  "emergency_contact_relationship",
+  "column_break_25",
+  "preferred_contact_method",
+  "preferred_contact_time",
+  "timeline_needed",
+  "section_break_29",
+  "medical_information",
+  "medical_notes",
+  "special_needs",
+  "mobility_requirements",
+  "column_break_33",
+  "insurance_type",
+  "insurance_details",
+  "budget_range",
+  "section_break_37",
+  "care_home_response",
+  "response_status",
+  "response_date",
+  "response_notes",
+  "column_break_41",
+  "contact_person",
+  "contact_phone",
+  "next_steps",
+  "section_break_45",
+  "system_information",
+  "assessment_data",
+  "recommendation_score",
+  "distance_miles"
+ ],
+ "fields": [
+  {
+   "fieldname": "referral_information",
+   "fieldtype": "Section Break",
+   "label": "Referral Information"
+  },
+  {
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Patient Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "patient_id",
+   "fieldtype": "Link",
+   "label": "Patient ID",
+   "options": "Care Patient Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assessment_id",
+   "fieldtype": "Link",
+   "label": "Assessment ID",
+   "options": "Patient Assessment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "care_home",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Care Home",
+   "options": "Care Home",
+   "reqd": 1
+  },
+  {
+   "fieldname": "care_home_name",
+   "fieldtype": "Data",
+   "label": "Care Home Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "referral_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Referral Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "referred_by",
+   "fieldtype": "Link",
+   "label": "Referred By",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nSent\nUnder Review\nInterested\nNot Available\nWaitlisted\nAccepted\nDeclined\nCompleted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nUrgent"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Patient Details"
+  },
+  {
+   "fieldname": "patient_age",
+   "fieldtype": "Int",
+   "label": "Patient Age"
+  },
+  {
+   "fieldname": "patient_gender",
+   "fieldtype": "Select",
+   "label": "Patient Gender",
+   "options": "Male\nFemale\nOther"
+  },
+  {
+   "fieldname": "care_level_needed",
+   "fieldtype": "Select",
+   "label": "Care Level Needed",
+   "options": "Home Care\nAssisted Living\nMemory Care\nSkilled Nursing\nIndependent Living\nContinuing Care"
+  },
+  {
+   "fieldname": "primary_diagnosis",
+   "fieldtype": "Data",
+   "label": "Primary Diagnosis"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "patient_address",
+   "fieldtype": "Small Text",
+   "label": "Patient Address"
+  },
+  {
+   "fieldname": "patient_city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "patient_state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "patient_zip_code",
+   "fieldtype": "Data",
+   "label": "ZIP Code"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Contact Information"
+  },
+  {
+   "fieldname": "emergency_contact_name",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Name"
+  },
+  {
+   "fieldname": "emergency_contact_phone",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Phone"
+  },
+  {
+   "fieldname": "emergency_contact_relationship",
+   "fieldtype": "Data",
+   "label": "Relationship to Patient"
+  },
+  {
+   "fieldname": "column_break_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "preferred_contact_method",
+   "fieldtype": "Select",
+   "label": "Preferred Contact Method",
+   "options": "Phone\nEmail\nText Message\nAny"
+  },
+  {
+   "fieldname": "preferred_contact_time",
+   "fieldtype": "Select",
+   "label": "Preferred Contact Time",
+   "options": "Morning (8am-12pm)\nAfternoon (12pm-5pm)\nEvening (5pm-8pm)\nAny Time"
+  },
+  {
+   "fieldname": "timeline_needed",
+   "fieldtype": "Select",
+   "label": "Timeline Needed",
+   "options": "Immediately\nWithin 1 week\nWithin 1 month\nWithin 3 months\nExploring options"
+  },
+  {
+   "fieldname": "section_break_29",
+   "fieldtype": "Section Break",
+   "label": "Medical Information"
+  },
+  {
+   "fieldname": "medical_notes",
+   "fieldtype": "Text",
+   "label": "Medical Notes"
+  },
+  {
+   "fieldname": "special_needs",
+   "fieldtype": "Text",
+   "label": "Special Needs"
+  },
+  {
+   "fieldname": "mobility_requirements",
+   "fieldtype": "Select",
+   "label": "Mobility Requirements",
+   "options": "Independent\nWalker\nWheelchair\nBed-bound\nAssistance needed"
+  },
+  {
+   "fieldname": "column_break_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurance_type",
+   "fieldtype": "Select",
+   "label": "Insurance Type",
+   "options": "Medicare\nMedicaid\nPrivate Insurance\nPrivate Pay\nVA Benefits\nOther"
+  },
+  {
+   "fieldname": "insurance_details",
+   "fieldtype": "Small Text",
+   "label": "Insurance Details"
+  },
+  {
+   "fieldname": "budget_range",
+   "fieldtype": "Select",
+   "label": "Monthly Budget Range",
+   "options": "Under $3,000\n$3,000 - $5,000\n$5,000 - $8,000\n$8,000 - $12,000\nOver $12,000\nNeed assistance determining"
+  },
+  {
+   "fieldname": "section_break_37",
+   "fieldtype": "Section Break",
+   "label": "Care Home Response"
+  },
+  {
+   "fieldname": "response_status",
+   "fieldtype": "Select",
+   "label": "Response Status",
+   "options": "No Response\nInterested\nNot Available\nWaitlisted\nRequesting Tour\nNeed More Information\nDeclined"
+  },
+  {
+   "fieldname": "response_date",
+   "fieldtype": "Datetime",
+   "label": "Response Date"
+  },
+  {
+   "fieldname": "response_notes",
+   "fieldtype": "Text",
+   "label": "Response Notes"
+  },
+  {
+   "fieldname": "column_break_41",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Care Home Contact Person"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Care Home Contact Phone"
+  },
+  {
+   "fieldname": "next_steps",
+   "fieldtype": "Text",
+   "label": "Next Steps"
+  },
+  {
+   "fieldname": "section_break_45",
+   "fieldtype": "Section Break",
+   "label": "System Information"
+  },
+  {
+   "fieldname": "assessment_data",
+   "fieldtype": "JSON",
+   "label": "Assessment Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recommendation_score",
+   "fieldtype": "Float",
+   "label": "Recommendation Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distance_miles",
+   "fieldtype": "Float",
+   "label": "Distance (Miles)",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Care Placement",
+ "name": "Care Referral",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Care Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+} 

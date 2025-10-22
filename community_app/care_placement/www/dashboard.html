@@ -1,0 +1,1750 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}My Dashboard - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    /* Summary Report Section */
+    .summary-report {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .summary-report h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .summary-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .summary-stat {
+        text-align: center;
+        padding: 20px;
+        background: var(--light-color);
+        border-radius: 10px;
+        border: 2px solid var(--border-color);
+    }
+
+    .summary-stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+    }
+
+    .summary-stat-label {
+        font-size: 1em;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .summary-stat-description {
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-top: 5px;
+    }
+
+    /* Patient Management Section */
+    .patients-section {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .patients-section h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .patient-item {
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        background: var(--light-color);
+        transition: all 0.3s ease;
+    }
+
+    .patient-item:hover {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+
+    .patient-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .patient-info h4 {
+        margin: 0 0 5px 0;
+        color: var(--text-color);
+        font-size: 1.2em;
+    }
+
+    .patient-meta {
+        color: var(--text-muted);
+        font-size: 0.9em;
+        margin-bottom: 10px;
+    }
+
+    .patient-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--secondary-color);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-secondary {
+        background: var(--light-color);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background: var(--border-color);
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Assessment History */
+    .assessment-history {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .assessment-history h5 {
+        margin: 0 0 10px 0;
+        color: var(--text-color);
+        font-size: 1em;
+    }
+
+    .assessment-item {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 8px;
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .assessment-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .assessment-facilities {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .facilities-label {
+        font-size: 0.8em;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .facilities-list {
+        font-size: 0.85em;
+        color: var(--text-color);
+    }
+
+    .recommendations-summary {
+        background: var(--light-color);
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--primary-color);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: center;
+        color: var(--primary-color);
+        font-weight: 500;
+        font-size: 0.85em;
+        display: inline-block;
+    }
+
+    .recommendations-summary:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .recommendations-summary .count {
+        font-weight: 700;
+    }
+
+    .assessment-date {
+        font-size: 0.8em;
+        color: var(--text-muted);
+        margin-bottom: 3px;
+    }
+
+    .assessment-result {
+        font-weight: 500;
+        color: var(--text-color);
+        text-align: left;
+    }
+
+    .assessment-confidence {
+        font-size: 0.8em;
+        color: var(--success-color);
+    }
+
+    .assessment-actions {
+        display: flex;
+        gap: 5px;
+    }
+
+    .assessment-actions .btn {
+        padding: 4px 8px;
+        font-size: 0.8em;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+    }
+
+    .empty-state h4 {
+        margin-bottom: 10px;
+        color: var(--text-color);
+    }
+
+    .quick-actions {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .quick-actions h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 20px;
+        background: var(--light-color);
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+        border-color: var(--primary-color);
+        background: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.5);
+        backdrop-filter: blur(3px);
+        overflow: auto;
+    }
+
+    .modal-content {
+        background-color: white;
+        margin: 5vh auto;
+        padding: 0;
+        border-radius: 15px;
+        width: 90vw;
+        max-width: 1200px;
+        max-height: 90vh;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .modal-header {
+        background: var(--primary-color);
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 1.4em;
+    }
+
+    .close {
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s ease;
+    }
+
+    .close:hover {
+        color: #ddd;
+    }
+
+    .modal-body {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .patient-info {
+        background: var(--light-color);
+        padding: 15px 20px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+    }
+
+    .patient-info h3 {
+        margin: 0 0 10px 0;
+        color: var(--text-color);
+        font-size: 1.2em;
+    }
+
+    .patient-info .info-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 5px;
+        font-size: 0.9em;
+    }
+
+    .patient-info .info-label {
+        font-weight: 600;
+        color: var(--text-color);
+        min-width: 100px;
+    }
+
+    .patient-info .info-value {
+        color: var(--text-muted);
+    }
+
+    .map-and-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        flex: 1;
+    }
+
+    .map-container {
+        background: var(--light-color);
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        height: 500px;
+        position: relative;
+    }
+
+    #recommendations-map {
+        width: 100%;
+        height: 500px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .recommendations-list h3 {
+        margin: 0 0 15px 0;
+        color: var(--text-color);
+        font-size: 1.1em;
+    }
+
+    .modal-facility {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+    }
+
+    .modal-facility:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .modal-facility .facility-name {
+        font-weight: 700;
+        color: var(--text-color);
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+
+    .modal-facility .facility-address {
+        color: var(--text-muted);
+        font-size: 0.85em;
+        margin-bottom: 8px;
+    }
+
+    .modal-facility .facility-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        font-size: 0.8em;
+    }
+
+    .modal-facility .detail-item {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .modal-facility .detail-label {
+        font-weight: 500;
+        color: var(--text-color);
+    }
+
+    .modal-facility .detail-value {
+        color: var(--text-muted);
+    }
+
+    .modal-facility .facility-types {
+        background: var(--primary-color);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75em;
+        font-weight: 500;
+        display: inline-block;
+        margin-top: 8px;
+    }
+
+    .modal-facility .facility-rating {
+        color: #ff9800;
+        font-weight: 600;
+    }
+
+    .search-expanded-note {
+        font-size: 0.7em;
+        color: #ff9800;
+        background: #fff3e0;
+        padding: 4px 6px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        text-align: center;
+        border: 1px solid #ffcc80;
+    }
+
+    @media (max-width: 768px) {
+        .map-and-list {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .modal-content {
+            width: 95%;
+            height: 95vh;
+            margin: 2.5% auto;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+
+        .summary-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .patient-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .assessment-item {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .assessment-facilities {
+            order: 2;
+        }
+
+        .assessment-actions {
+            order: 3;
+            justify-self: start;
+        }
+
+        .patient-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .assessment-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .assessment-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .action-buttons {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>👋 Welcome back, {{ frappe.session.user }}!</h1>
+        <p>Manage your patients, view assessment history, and access premium features</p>
+        <p style="font-size: 0.9em; opacity: 0.8; margin-top: 10px;">Logged in as: <strong>{{ frappe.session.user }}</strong></p>
+        <button onclick="loadDashboardData()" style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin-top: 15px;">
+            🔄 Refresh Data
+        </button>
+        <button onclick="debugUserSession()" style="background: #ff9800; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin-top: 15px; margin-left: 10px;">
+            🐛 Debug User Session
+        </button>
+    </div>
+
+    <!-- Summary Report -->
+    <div class="summary-report">
+        <h3>📊 Summary Report</h3>
+        <div class="summary-stats">
+            <div class="summary-stat">
+                <div class="summary-stat-number" id="total-patients">0</div>
+                <div class="summary-stat-label">Total Patients</div>
+                <div class="summary-stat-description">Patients in your care</div>
+            </div>
+            <div class="summary-stat">
+                <div class="summary-stat-number" id="patients-assessed">0</div>
+                <div class="summary-stat-label">Patients Assessed</div>
+                <div class="summary-stat-description">With completed assessments</div>
+            </div>
+            <div class="summary-stat">
+                <div class="summary-stat-number" id="total-assessments">0</div>
+                <div class="summary-stat-label">Total Assessments</div>
+                <div class="summary-stat-description">All assessments completed</div>
+            </div>
+            <div class="summary-stat">
+                <div class="summary-stat-number" id="this-month">0</div>
+                <div class="summary-stat-label">This Month</div>
+                <div class="summary-stat-description">Assessments this month</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h3>🚀 Quick Actions</h3>
+        <div class="action-buttons">
+            <a href="/add-patient" class="action-btn">
+                <span>👤</span>
+                <span>Add New Patient</span>
+            </a>
+            <a href="/professional-assessment" class="action-btn">
+                <span>🩺</span>
+                <span>Professional Assessment</span>
+            </a>
+            <a href="/family-assessment" class="action-btn">
+                <span>👨‍👩‍👧‍👦</span>
+                <span>Family Assessment</span>
+            </a>
+            <a href="/legal-documents" class="action-btn">
+                <span>📋</span>
+                <span>Legal Documents</span>
+            </a>
+            <a href="/referral-program" class="action-btn">
+                <span>💰</span>
+                <span>Referral Program</span>
+            </a>
+            <a href="/profile" class="action-btn">
+                <span>⚙️</span>
+                <span>Account Settings</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Patient Management -->
+    <div class="patients-section">
+        <h3>👥 My Patients</h3>
+        <div id="patients-list">
+            <div class="empty-state">
+                <h4>No patients yet</h4>
+                <p>Add your first patient to get started</p>
+                <a href="/add-patient" class="btn btn-primary">Add Patient</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Care Home Recommendations Modal -->
+<div id="care-recommendations-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-title">Care Home Recommendations</h2>
+            <span class="close" onclick="closeRecommendationsModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="patient-info" id="modal-patient-info"></div>
+            <div class="map-and-list">
+                <div class="map-container">
+                    <div id="recommendations-map"></div>
+                </div>
+                <div class="recommendations-list">
+                    <h3>Recommended Facilities</h3>
+                    <div id="modal-recommendations-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<!-- Leaflet CSS and JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    let currentPatientRecommendations = {};
+    let currentMap = null;
+
+    // Load dashboard data when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('=== DASHBOARD PAGE LOADED ===');
+        console.log('Server-side user:', '{{ frappe.session.user }}');
+        
+        loadDashboardData();
+    });
+
+    function getCsrfToken() {
+        // Try to get CSRF token from cookie or meta tag
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            const [name, value] = cookie.trim().split('=');
+            if (name === 'csrf_token') {
+                return decodeURIComponent(value);
+            }
+        }
+        
+        // Try meta tag
+        const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+        if (csrfMeta) {
+            return csrfMeta.getAttribute('content');
+        }
+        
+        return null;
+    }
+
+    async function debugUserSession() {
+        try {
+            console.log('=== USER SESSION DEBUG ===');
+            console.log('Template user:', '{{ frappe.session.user }}');
+            console.log('Navbar user:', document.querySelector('.user-menu-btn')?.textContent?.trim());
+            
+            // Call debug API
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.care_patient_profile.care_patient_profile.debug_current_user', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                console.log('Backend user session:', result);
+                
+                let message = `🔍 User Session Debug:\n\n`;
+                message += `Template User: {{ frappe.session.user }}\n`;
+                message += `Backend User: ${result.message?.user || 'Unknown'}\n`;
+                message += `Is Guest: ${result.message?.is_guest || 'Unknown'}\n`;
+                message += `Navbar User: ${document.querySelector('.user-menu-btn')?.textContent?.trim() || 'Not found'}\n`;
+                
+                alert(message);
+            } else {
+                alert('Failed to debug user session');
+            }
+            
+        } catch (error) {
+            console.error('Debug error:', error);
+            alert('Debug error: ' + error.message);
+        }
+    }
+
+    async function loadDashboardData() {
+        console.log('=== LOAD DASHBOARD DATA STARTED ===');
+        
+        try {
+            console.log('Loading dashboard data...');
+            console.log('Current session user from template:', '{{ frappe.session.user }}');
+            
+            // Load patients with assessment history
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.care_patient_profile.care_patient_profile.get_patients_with_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Dashboard data response:', data);
+                
+                if (data.message && data.message.success) {
+                    const dashboardData = data.message.message;
+                    updateDashboard(dashboardData);
+                } else {
+                    console.error('Dashboard API returned error:', data);
+                    updateDashboard({
+                        patients: [],
+                        total_patients: 0,
+                        total_assessments: 0,
+                        patients_with_assessments: 0
+                    });
+                }
+            } else {
+                console.error('Dashboard API failed:', response.status);
+                updateDashboard({
+                    patients: [],
+                    total_patients: 0,
+                    total_assessments: 0,
+                    patients_with_assessments: 0
+                });
+            }
+            
+        } catch (error) {
+            console.error('Error loading dashboard data:', error);
+            updateDashboard({
+                patients: [],
+                total_patients: 0,
+                total_assessments: 0,
+                patients_with_assessments: 0
+            });
+        }
+    }
+
+    function updateDashboard(data) {
+        console.log('=== UPDATE DASHBOARD ===');
+        console.log('Dashboard data:', data);
+        
+        // Update summary stats
+        document.getElementById('total-patients').textContent = data.total_patients || 0;
+        document.getElementById('patients-assessed').textContent = data.patients_with_assessments || 0;
+        document.getElementById('total-assessments').textContent = data.total_assessments || 0;
+        
+        // Calculate this month's assessments
+        const currentMonth = new Date().getMonth();
+        const currentYear = new Date().getFullYear();
+        let thisMonthCount = 0;
+        
+        if (data.patients) {
+            data.patients.forEach(patient => {
+                if (patient.assessments) {
+                    patient.assessments.forEach(assessment => {
+                        const assessmentDate = new Date(assessment.creation);
+                        if (assessmentDate.getMonth() === currentMonth && assessmentDate.getFullYear() === currentYear) {
+                            thisMonthCount++;
+                        }
+                    });
+                }
+            });
+        }
+        
+        document.getElementById('this-month').textContent = thisMonthCount;
+        
+        // Update patients list
+        const patientsList = document.getElementById('patients-list');
+        
+        if (!data.patients || data.patients.length === 0) {
+            patientsList.innerHTML = `
+                <div class="empty-state">
+                    <h4>No patients yet</h4>
+                    <p>Add your first patient to get started</p>
+                    <a href="/add-patient" class="btn btn-primary">Add Patient</a>
+                </div>
+            `;
+        } else {
+            patientsList.innerHTML = data.patients.map(patient => {
+                const hasAssessments = patient.assessments && patient.assessments.length > 0;
+                const lastAssessment = patient.last_assessment;
+                
+                return `
+                    <div class="patient-item">
+                        <div class="patient-header">
+                            <div class="patient-info">
+                                <h4>${patient.patient_name || 'Unknown Patient'}</h4>
+                                <div class="patient-meta">
+                                    ${patient.relationship || 'Unknown'} • ${patient.primary_diagnosis || 'No diagnosis'}
+                                    ${hasAssessments ? ` • ${patient.assessment_count} assessment${patient.assessment_count > 1 ? 's' : ''}` : ''}
+                                </div>
+                            </div>
+                            <div class="patient-actions">
+                                <a href="/patient-details?patient_id=${patient.name}" class="btn btn-secondary">View Details</a>
+                                <a href="/assessment-select?patient_id=${patient.name}" class="btn btn-primary">${hasAssessments ? 'New Assessment' : 'Assess'}</a>
+                            </div>
+                        </div>
+                        
+                        ${hasAssessments ? `
+                            <div class="assessment-history">
+                                <h5>Assessment History</h5>
+                                ${patient.assessments.map(assessment => `
+                                    <div class="assessment-item">
+                                        <div class="assessment-info">
+                                            <div class="assessment-date">${new Date(assessment.creation).toLocaleDateString()}</div>
+                                            <div class="assessment-result">${assessment.predicted_care_type || 'No result'}</div>
+                                            ${assessment.prediction_confidence ? `<div class="assessment-confidence">${Math.round(assessment.prediction_confidence)}% confidence</div>` : ''}
+                                        </div>
+                                        <div class="assessment-facilities">
+                                            <div class="facilities-label">Suggested Facilities</div>
+                                            <div class="facilities-list" id="facilities-${assessment.name}">
+                                                <div style="color: var(--text-muted); font-style: italic;">Loading...</div>
+                                            </div>
+                                        </div>
+                                        <div class="assessment-actions">
+                                            <a href="/assessment-details?assessment_id=${assessment.name}" class="btn btn-secondary">View</a>
+                                            <button onclick="downloadPDF('${assessment.name}', '${assessment.patient_name}')" class="btn btn-success">PDF</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : `
+                            <div class="assessment-history">
+                                <h5>Assessment History</h5>
+                                <div class="empty-state" style="padding: 20px;">
+                                    <p>No assessments yet</p>
+                                    <a href="/assessment-select?patient_id=${patient.name}" class="btn btn-primary">Start First Assessment</a>
+                                </div>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+            
+            // Load care recommendations for each assessment
+            if (data.patients) {
+                data.patients.forEach(patient => {
+                    if (patient.assessments) {
+                        patient.assessments.forEach(assessment => {
+                            loadCareRecommendations(assessment.name, patient.zip_code, assessment.predicted_care_type, patient, assessment);
+                        });
+                    }
+                });
+            }
+        }
+    }
+
+    async function loadCareRecommendations(assessmentId, patientZipCode, careType, patient, assessment) {
+        try {
+            if (!patientZipCode) {
+                const facilitiesElement = document.getElementById(`facilities-${assessmentId}`);
+                if (facilitiesElement) {
+                    facilitiesElement.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">No ZIP code available</div>';
+                }
+                return;
+            }
+
+            // Get CSRF token
+            const csrfToken = getCsrfToken();
+            
+            const headers = {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Accept': 'application/json'
+            };
+            
+            if (csrfToken) {
+                headers['X-Frappe-CSRF-Token'] = csrfToken;
+            }
+
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.care_home.care_home.get_nearby_care_homes', {
+                method: 'POST',
+                headers: headers,
+                credentials: 'include',
+                body: new URLSearchParams({
+                    patient_zip_code: patientZipCode,
+                    radius_miles: 25,
+                    care_level: careType,
+                    max_results: 5
+                })
+            });
+
+            const data = await response.json();
+            const facilitiesElement = document.getElementById(`facilities-${assessmentId}`);
+            
+            if (!facilitiesElement) return;
+
+            // Handle Frappe's nested response structure
+            let actualData = data;
+            if (data.message && typeof data.message === 'object' && data.message.success) {
+                actualData = data.message;
+            }
+
+            if (actualData.success && actualData.message && actualData.message.care_homes && actualData.message.care_homes.length > 0) {
+                const careHomes = actualData.message.care_homes;
+                
+                // Store recommendations for modal display
+                currentPatientRecommendations[assessmentId] = {
+                    patient: patient,
+                    assessment: assessment,
+                    careHomes: careHomes,
+                    searchExpanded: actualData.message.search_expanded,
+                    searchRadius: actualData.message.search_radius
+                };
+                
+                // Display collapsed summary
+                const count = careHomes.length;
+                facilitiesElement.innerHTML = `
+                    <div class="recommendations-summary" onclick="openRecommendationsModal('${assessmentId}'); return false;">
+                        <span class="count">${count}</span> Recommended Home${count !== 1 ? 's' : ''}
+                    </div>
+                `;
+                
+                console.log('Created recommendation summary for assessment:', assessmentId, 'with', count, 'homes');
+            } else {
+                facilitiesElement.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">No facilities found nearby</div>';
+            }
+        } catch (error) {
+            console.error('Error loading care recommendations:', error);
+            const facilitiesElement = document.getElementById(`facilities-${assessmentId}`);
+            if (facilitiesElement) {
+                facilitiesElement.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">Error loading facilities</div>';
+            }
+        }
+    }
+
+    function openRecommendationsModal(assessmentId) {
+        console.log('Opening modal for assessment:', assessmentId);
+        console.log('Available recommendations:', Object.keys(currentPatientRecommendations));
+        
+        const data = currentPatientRecommendations[assessmentId];
+        if (!data) {
+            console.error('No recommendation data found for assessment:', assessmentId);
+            alert('No recommendation data found. Please refresh the page.');
+            return;
+        }
+        
+        console.log('Modal data:', data);
+        const { patient, assessment, careHomes, searchExpanded, searchRadius } = data;
+        
+        // Update modal title
+        document.getElementById('modal-title').textContent = `Care Home Recommendations for ${patient.patient_name}`;
+        
+        // Update patient info
+        const patientInfoHtml = `
+            <h3>Patient Information</h3>
+            <div class="info-row">
+                <span class="info-label">Name:</span>
+                <span class="info-value">${patient.patient_name}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Location:</span>
+                <span class="info-value">${getLocationDisplay(patient)}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Care Level:</span>
+                <span class="info-value">${assessment.predicted_care_type}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Assessment Date:</span>
+                <span class="info-value">${new Date(assessment.creation).toLocaleDateString()}</span>
+            </div>
+        `;
+        document.getElementById('modal-patient-info').innerHTML = patientInfoHtml;
+        
+        // Update recommendations list
+        const searchExpandedNote = searchExpanded ? 
+            `<div class="search-expanded-note">🔍 Expanded search to ${searchRadius} miles</div>` : '';
+        
+        const facilitiesHtml = careHomes.map(careHome => {
+            const facilityTypes = getFacilityTypes(careHome);
+            const ratingStars = '★'.repeat(Math.floor(careHome.rating || 0)) + '☆'.repeat(5 - Math.floor(careHome.rating || 0));
+            
+            return `
+                <div class="modal-facility">
+                    <div class="facility-name">${careHome.care_home_name}</div>
+                    <div class="facility-address">${careHome.address}, ${careHome.city}, ${careHome.state} ${careHome.zip_code}</div>
+                    <div class="facility-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Distance:</span>
+                            <span class="detail-value">${careHome.distance_miles} miles</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Rating:</span>
+                            <span class="detail-value facility-rating">${ratingStars} (${careHome.rating || 'N/A'})</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Capacity:</span>
+                            <span class="detail-value">${careHome.capacity || 'N/A'} beds</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Occupancy:</span>
+                            <span class="detail-value">${careHome.current_occupancy || 'N/A'} / ${careHome.capacity || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Phone:</span>
+                            <span class="detail-value">${careHome.phone || 'N/A'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Monthly Rate:</span>
+                            <span class="detail-value">$${careHome.monthly_rate_min || 'N/A'} - $${careHome.monthly_rate_max || 'N/A'}</span>
+                        </div>
+                    </div>
+                    <div class="facility-types">${facilityTypes}</div>
+                    <div style="margin-top: 12px; text-align: center;">
+                        <button onclick="startReferralProcess('${careHome.name}', '${patient.name}', '${assessment.name}')" 
+                                class="btn btn-primary" style="font-size: 0.8em; padding: 6px 12px;">
+                            📋 Refer to This Home
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        
+        document.getElementById('modal-recommendations-list').innerHTML = searchExpandedNote + facilitiesHtml;
+        
+        // Show modal first
+        document.getElementById('care-recommendations-modal').style.display = 'block';
+        
+        // Initialize map after modal is visible (delay for proper rendering)
+        setTimeout(() => {
+            initializeRecommendationsMap(patient, careHomes);
+        }, 100);
+    }
+
+    function closeRecommendationsModal() {
+        // Clean up map before closing
+        if (currentMap) {
+            currentMap.remove();
+            currentMap = null;
+        }
+        
+        document.getElementById('care-recommendations-modal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+        const modal = document.getElementById('care-recommendations-modal');
+        if (event.target === modal) {
+            closeRecommendationsModal();
+        }
+    }
+
+    function initializeRecommendationsMap(patient, careHomes) {
+        // Get patient coordinates from ZIP code (simple mapping)
+        const patientCoords = getCoordinatesFromZipCode(patient.zip_code);
+        
+        console.log('Patient ZIP code:', patient.zip_code);
+        console.log('Patient coordinates:', patientCoords);
+        
+        if (!patientCoords || !patientCoords.lat || !patientCoords.lng) {
+            document.getElementById('recommendations-map').innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">Map unavailable - patient location not found for ZIP: ' + (patient.zip_code || 'N/A') + '</div>';
+            return;
+        }
+        
+        try {
+            // Clean up any existing map
+            if (currentMap) {
+                currentMap.remove();
+                currentMap = null;
+            }
+            
+            // Clear any existing map content
+            document.getElementById('recommendations-map').innerHTML = '';
+            
+            // Initialize Leaflet map centered on patient location
+            currentMap = L.map('recommendations-map').setView([patientCoords.lat, patientCoords.lng], 10);
+            const map = currentMap;
+        
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Create custom patient icon
+        const patientIcon = L.divIcon({
+            html: `<div style="
+                background: #2196F3;
+                color: white;
+                border-radius: 50%;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 14px;
+                border: 2px solid white;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            ">P</div>`,
+            className: 'custom-marker',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+        });
+        
+        // Add patient marker
+        const patientMarker = L.marker([patientCoords.lat, patientCoords.lng], { icon: patientIcon })
+            .addTo(map)
+            .bindPopup(`
+                <div style="padding: 10px;">
+                    <h4 style="margin: 0 0 8px 0; color: #2196F3;">${patient.patient_name} (Patient)</h4>
+                    <p style="margin: 0; font-size: 0.9em; color: #666;">
+                        ${getLocationDisplay(patient)}<br>
+                        Care Level: ${patient.assessments[0]?.predicted_care_type || 'Unknown'}
+                    </p>
+                </div>
+            `);
+        
+        // Add care home markers
+        const validMarkers = [];
+        
+        careHomes.forEach((careHome, index) => {
+            const careHomeCoords = getCoordinatesFromZipCode(careHome.zip_code);
+            
+            console.log(`Care home ${index + 1} (${careHome.care_home_name}) ZIP: ${careHome.zip_code}, Coords:`, careHomeCoords);
+            
+            if (careHomeCoords && careHomeCoords.lat && careHomeCoords.lng) {
+                // Create custom care home icon
+                const careHomeIcon = L.divIcon({
+                    html: `<div style="
+                        background: #4CAF50;
+                        color: white;
+                        border-radius: 50%;
+                        width: 30px;
+                        height: 30px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: bold;
+                        font-size: 12px;
+                        border: 2px solid white;
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                    ">${index + 1}</div>`,
+                    className: 'custom-marker',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+                
+                const marker = L.marker([careHomeCoords.lat, careHomeCoords.lng], { icon: careHomeIcon })
+                    .addTo(map)
+                    .bindPopup(`
+                        <div style="padding: 10px; max-width: 250px;">
+                            <h4 style="margin: 0 0 8px 0; color: #4CAF50;">${careHome.care_home_name}</h4>
+                            <p style="margin: 0 0 5px 0; font-size: 0.9em; color: #666;">
+                                ${careHome.address}<br>
+                                ${careHome.city}, ${careHome.state} ${careHome.zip_code}
+                            </p>
+                            <p style="margin: 0 0 5px 0; font-size: 0.85em;">
+                                <strong>Distance:</strong> ${careHome.distance_miles} miles<br>
+                                <strong>Types:</strong> ${getFacilityTypes(careHome)}<br>
+                                <strong>Rating:</strong> ${careHome.rating || 'N/A'}/5<br>
+                                <strong>Phone:</strong> ${careHome.phone || 'N/A'}
+                            </p>
+                        </div>
+                    `);
+                
+                validMarkers.push(marker);
+            } else {
+                console.warn(`No coordinates found for care home ${careHome.care_home_name} with ZIP ${careHome.zip_code}`);
+            }
+        });
+        
+        // Fit map to show all valid markers
+        if (validMarkers.length > 0) {
+            const group = L.featureGroup([patientMarker, ...validMarkers]);
+            map.fitBounds(group.getBounds().pad(0.1));
+        }
+        
+        // Force map to resize and invalidate to ensure proper rendering
+        setTimeout(() => {
+            map.invalidateSize();
+            
+            const currentZoom = map.getZoom();
+            if (currentZoom > 12) {
+                map.setZoom(12);
+            } else if (currentZoom < 8) {
+                map.setZoom(8);
+            }
+        }, 200);
+        
+        } catch (error) {
+            console.error('Error initializing map:', error);
+            document.getElementById('recommendations-map').innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">Map initialization failed</div>';
+        }
+    }
+
+    function getFacilityTypes(careHome) {
+        const types = [];
+        if (careHome.assisted_living) types.push('Assisted Living');
+        if (careHome.memory_care) types.push('Memory Care');
+        if (careHome.skilled_nursing) types.push('Skilled Nursing');
+        if (careHome.independent_living) types.push('Independent Living');
+        if (careHome.home_care) types.push('Home Care');
+        if (careHome.continuing_care) types.push('Continuing Care');
+        if (careHome.residential_care) types.push('Residential Care');
+        
+        return types.length > 0 ? types.join(', ') : 'General Care';
+    }
+
+    function getLocationDisplay(patient) {
+        const city = patient.city && patient.city !== 'Not specified' ? patient.city : '';
+        const state = patient.state && patient.state !== 'Not specified' ? patient.state : '';
+        const zipCode = patient.zip_code || '';
+        
+        if (!city && !state && !zipCode) {
+            return '<span class="no-data">Location not provided</span>';
+        }
+        
+        const parts = [];
+        if (city) parts.push(city);
+        if (state) parts.push(state);
+        if (zipCode) parts.push(zipCode);
+        
+        return parts.join(', ');
+    }
+
+    function getCoordinatesFromZipCode(zipCode) {
+        console.log('Looking up coordinates for ZIP code:', zipCode);
+        
+        if (!zipCode) {
+            console.log('No ZIP code provided');
+            return null;
+        }
+        
+        // Simple ZIP code to coordinates mapping for Texas areas
+        const zipMappings = {
+            // Houston area
+            '77001': { lat: 29.7604, lng: -95.3698 }, '77002': { lat: 29.7604, lng: -95.3698 },
+            '77003': { lat: 29.7372, lng: -95.3414 }, '77004': { lat: 29.7342, lng: -95.3897 },
+            '77005': { lat: 29.7199, lng: -95.4009 }, '77006': { lat: 29.7342, lng: -95.3897 },
+            '77007': { lat: 29.7752, lng: -95.3885 }, '77008': { lat: 29.8022, lng: -95.4034 },
+            '77009': { lat: 29.8022, lng: -95.3885 }, '77010': { lat: 29.7372, lng: -95.3414 },
+            '77019': { lat: 29.7604, lng: -95.4282 }, '77024': { lat: 29.7752, lng: -95.4618 },
+            '77025': { lat: 29.7199, lng: -95.4009 }, '77027': { lat: 29.7604, lng: -95.4282 },
+            '77030': { lat: 29.7080, lng: -95.3977 }, '77056': { lat: 29.7604, lng: -95.4618 },
+            '77057': { lat: 29.7342, lng: -95.4618 }, '77063': { lat: 29.7752, lng: -95.5618 },
+            '77079': { lat: 29.8355, lng: -95.5618 }, '77098': { lat: 29.7199, lng: -95.4282 },
+            
+            // Sugar Land area
+            '77478': { lat: 29.5997, lng: -95.6349 }, '77479': { lat: 29.5997, lng: -95.6349 },
+            '77487': { lat: 29.5997, lng: -95.6349 }, '77496': { lat: 29.5997, lng: -95.6349 },
+            
+            // Austin area
+            '78701': { lat: 30.2672, lng: -97.7431 }, '78702': { lat: 30.2672, lng: -97.7431 },
+            '78703': { lat: 30.2672, lng: -97.7431 }, '78704': { lat: 30.2500, lng: -97.7431 },
+            '78705': { lat: 30.2672, lng: -97.7431 }, '78712': { lat: 30.2672, lng: -97.7431 },
+            
+            // Dallas area
+            '75201': { lat: 32.7767, lng: -96.7970 }, '75202': { lat: 32.7767, lng: -96.7970 },
+            '75203': { lat: 32.7767, lng: -96.7970 }, '75204': { lat: 32.7767, lng: -96.7970 },
+            '75205': { lat: 32.7767, lng: -96.7970 }, '75206': { lat: 32.7767, lng: -96.7570 },
+            
+            // Plano area
+            '75023': { lat: 33.0198, lng: -96.6989 }, '75024': { lat: 33.0198, lng: -96.6989 },
+            '75025': { lat: 33.0198, lng: -96.6989 }, '75074': { lat: 33.0198, lng: -96.6989 },
+            
+            // San Antonio area
+            '78201': { lat: 29.4241, lng: -98.4936 }, '78202': { lat: 29.4241, lng: -98.4936 },
+            '78203': { lat: 29.4241, lng: -98.4936 }, '78204': { lat: 29.4241, lng: -98.4936 },
+            
+            // Fort Worth area
+            '76101': { lat: 32.7555, lng: -97.3308 }, '76102': { lat: 32.7555, lng: -97.3308 },
+            '76103': { lat: 32.7555, lng: -97.3308 }, '76104': { lat: 32.7555, lng: -97.3308 },
+            
+            // Additional common Texas ZIP codes
+            '77021': { lat: 29.6919, lng: -95.3382 }, '77036': { lat: 29.7080, lng: -95.5149 },
+            '77040': { lat: 29.8355, lng: -95.4618 }, '77042': { lat: 29.7342, lng: -95.5149 },
+            '77043': { lat: 29.7752, lng: -95.5149 }, '77055': { lat: 29.7752, lng: -95.4282 },
+            '77058': { lat: 29.6419, lng: -95.1188 }, '77059': { lat: 29.5719, lng: -95.0888 },
+            '77065': { lat: 29.9355, lng: -95.5618 }, '77070': { lat: 29.9355, lng: -95.4618 },
+            '77077': { lat: 29.7752, lng: -95.5949 }, '77081': { lat: 29.6919, lng: -95.4618 },
+            '77084': { lat: 29.8355, lng: -95.6618 }, '77092': { lat: 29.8355, lng: -95.4282 }
+        };
+        
+        const result = zipMappings[zipCode] || null;
+        console.log('ZIP mapping result:', result);
+        return result;
+    }
+
+    async function downloadPDF(assessmentId, patientName) {
+        try {
+            console.log('Downloading PDF for assessment:', assessmentId);
+            
+            // Show loading state
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = 'Generating...';
+            btn.disabled = true;
+            
+            // Get assessment data first
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.patient_assessment.patient_assessment.get_user_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                let assessments = [];
+                if (data && data.message) {
+                    if (data.message.success && Array.isArray(data.message.message)) {
+                        assessments = data.message.message;
+                    } else if (Array.isArray(data.message)) {
+                        assessments = data.message;
+                    }
+                }
+                
+                // Find the specific assessment by ID
+                const assessmentData = assessments.find(assessment => assessment.name === assessmentId);
+                
+                if (assessmentData) {
+                    // Determine assessment type based on data patterns
+                    let assessmentType = 'Professional Assessment';
+                    if (assessmentData.assessment_type) {
+                        assessmentType = assessmentData.assessment_type;
+                    } else if (assessmentData.mmse_score && assessmentData.moca_score && 
+                              String(assessmentData.mmse_score) !== '20' && String(assessmentData.moca_score) !== '18') {
+                        // If both MMSE and MoCA have real values (not defaults), it's likely a family assessment
+                        assessmentType = 'Family Assessment';
+                    }
+                    
+                    // Prepare assessment data for PDF generation
+                    const pdfData = {
+                        patient_name: assessmentData.patient_name || 'Assessment Patient',
+                        age: assessmentData.age || 75,
+                        gender: assessmentData.gender || 'Female',
+                        mmse_score: assessmentData.mmse_score,
+                        moca_score: assessmentData.moca_score,
+                        adl_score: assessmentData.adl_score,
+                        iadl_score: assessmentData.iadl_score,
+                        mobility: assessmentData.mobility || 'Independent',
+                        fall_risk: assessmentData.fall_risk || 'Low',
+                        gds_score: assessmentData.gds_score,
+                        social_support: assessmentData.social_support || 'Medium',
+                        living_situation: assessmentData.living_situation || 'With_Family',
+                        primary_diagnosis: assessmentData.primary_diagnosis || 'Other',
+                        comorbidities: assessmentData.comorbidities,
+                        predicted_care_type: assessmentData.predicted_care_type || 'Not Available',
+                        prediction_confidence: assessmentData.prediction_confidence || 0,
+                        model_version: assessmentData.model_version || 'v1.0',
+                        assessed_by: assessmentData.assessed_by || 'System User',
+                        assessment_type: assessmentType
+                    };
+
+                    // Prepare request data
+                    const requestData = {
+                        assessment_data: JSON.stringify(pdfData),
+                        export_type: 'pdf',
+                        session_id: 'assessment_' + assessmentId
+                    };
+
+                    // Get CSRF token
+                    const csrfTokenElement = document.querySelector('meta[name="csrf-token"]');
+                    const csrfToken = csrfTokenElement ? csrfTokenElement.getAttribute('content') : '';
+
+                    const headers = {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Accept': 'application/json'
+                    };
+
+                    if (csrfToken) {
+                        headers['X-Frappe-CSRF-Token'] = csrfToken;
+                    }
+
+                    // Call the export API
+                    const pdfResponse = await fetch('/api/method/care_placement.www.product.api.export_anonymous_assessment', {
+                        method: 'POST',
+                        headers: headers,
+                        body: new URLSearchParams(requestData)
+                    });
+
+                    if (pdfResponse.ok) {
+                        const pdfResult = await pdfResponse.json();
+                        const responseData = pdfResult.message || pdfResult;
+                        
+                        if (responseData && responseData.success) {
+                            const pdfData = responseData.data;
+                            
+                            if (pdfData.pdf_url) {
+                                // Create a temporary link to download the PDF
+                                const link = document.createElement('a');
+                                link.href = pdfData.pdf_url;
+                                link.download = pdfData.pdf_filename || `assessment-${assessmentId}.pdf`;
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                                
+                                // Show success message
+                                btn.textContent = 'Downloaded!';
+                                setTimeout(() => {
+                                    btn.textContent = originalText;
+                                    btn.disabled = false;
+                                }, 2000);
+                            } else {
+                                throw new Error('PDF URL not found in response');
+                            }
+                        } else {
+                            throw new Error(responseData?.error || 'Failed to generate PDF');
+                        }
+                    } else {
+                        throw new Error('Failed to generate PDF');
+                    }
+                } else {
+                    throw new Error('Assessment not found');
+                }
+            } else {
+                throw new Error('Failed to load assessment data');
+            }
+        } catch (error) {
+            console.error('Error downloading PDF:', error);
+            btn.textContent = 'Error';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }
+    }
+
+    function startReferralProcess(careHomeId, patientId, assessmentId) {
+        console.log('Starting referral process:', { careHomeId, patientId, assessmentId });
+        
+        // Get the care home and patient data
+        const modalData = currentPatientRecommendations[assessmentId];
+        
+        if (!modalData) {
+            alert('Unable to find patient data. Please refresh and try again.');
+            return;
+        }
+        
+        const careHome = modalData.careHomes.find(ch => ch.name === careHomeId);
+        if (!careHome) {
+            alert('Unable to find care home data. Please refresh and try again.');
+            return;
+        }
+        
+        // Create referral form HTML (same as admin dashboard)
+        const formHtml = `
+            <div style="max-width: 500px; margin: 0 auto; padding: 20px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px;">
+                    📋 Refer ${modalData.patient.patient_name} to ${careHome.care_home_name}
+                </h3>
+                
+                <form id="referral-form">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Emergency Contact Name:</label>
+                        <input type="text" name="emergency_contact_name" required 
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Emergency Contact Phone:</label>
+                        <input type="tel" name="emergency_contact_phone" required 
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Relationship to Patient:</label>
+                        <select name="emergency_contact_relationship" required 
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">Select relationship</option>
+                            <option value="Spouse">Spouse</option>
+                            <option value="Child">Child</option>
+                            <option value="Parent">Parent</option>
+                            <option value="Sibling">Sibling</option>
+                            <option value="Other Family">Other Family</option>
+                            <option value="Friend">Friend</option>
+                            <option value="Healthcare Provider">Healthcare Provider</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Timeline Needed:</label>
+                        <select name="timeline_needed" required 
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="Exploring options">Exploring options</option>
+                            <option value="Within 3 months">Within 3 months</option>
+                            <option value="Within 1 month">Within 1 month</option>
+                            <option value="Within 1 week">Within 1 week</option>
+                            <option value="Immediately">Immediately</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Preferred Contact Method:</label>
+                        <select name="preferred_contact_method" 
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="Any">Any</option>
+                            <option value="Phone">Phone</option>
+                            <option value="Email">Email</option>
+                            <option value="Text Message">Text Message</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Insurance Type:</label>
+                        <select name="insurance_type" 
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">Select insurance type</option>
+                            <option value="Medicare">Medicare</option>
+                            <option value="Medicaid">Medicaid</option>
+                            <option value="Private Insurance">Private Insurance</option>
+                            <option value="Private Pay">Private Pay</option>
+                            <option value="VA Benefits">VA Benefits</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Monthly Budget Range:</label>
+                        <select name="budget_range" 
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">Select budget range</option>
+                            <option value="Under $3,000">Under $3,000</option>
+                            <option value="$3,000 - $5,000">$3,000 - $5,000</option>
+                            <option value="$5,000 - $8,000">$5,000 - $8,000</option>
+                            <option value="$8,000 - $12,000">$8,000 - $12,000</option>
+                            <option value="Over $12,000">Over $12,000</option>
+                            <option value="Need assistance determining">Need assistance determining</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Special Needs or Requirements:</label>
+                        <textarea name="special_needs" rows="3" 
+                                  style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"
+                                  placeholder="Any special dietary needs, medical equipment, or other requirements..."></textarea>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Additional Medical Notes:</label>
+                        <textarea name="medical_notes" rows="3" 
+                                  style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"
+                                  placeholder="Any additional medical information that would be helpful..."></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" onclick="closeRecommendationsModal()" 
+                                style="padding: 10px 20px; background: #ccc; color: #333; border: none; border-radius: 4px; cursor: pointer;">
+                            Cancel
+                        </button>
+                        <button type="submit" 
+                                style="padding: 10px 20px; background: var(--primary-color); color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            📋 Submit Referral
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+        
+        // Replace the modal content with the referral form
+        document.getElementById('modal-recommendations-list').innerHTML = formHtml;
+        
+        // Add form submit handler
+        document.getElementById('referral-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await submitReferral(careHomeId, patientId, assessmentId, careHome, modalData.patient);
+        });
+    }
+
+    async function submitReferral(careHomeId, patientId, assessmentId, careHome, patient) {
+        try {
+            const form = document.getElementById('referral-form');
+            const formData = new FormData(form);
+            
+            // Prepare additional info
+            const additionalInfo = {
+                emergency_contact_name: formData.get('emergency_contact_name'),
+                emergency_contact_phone: formData.get('emergency_contact_phone'),
+                emergency_contact_relationship: formData.get('emergency_contact_relationship'),
+                timeline_needed: formData.get('timeline_needed'),
+                preferred_contact_method: formData.get('preferred_contact_method'),
+                insurance_type: formData.get('insurance_type'),
+                budget_range: formData.get('budget_range'),
+                special_needs: formData.get('special_needs'),
+                medical_notes: formData.get('medical_notes'),
+                distance_miles: careHome.distance_miles,
+                recommendation_score: careHome.recommendation_score || 0.8
+            };
+            
+            // Get CSRF token
+            const csrfToken = getCsrfToken();
+            
+            const headers = {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            };
+            
+            if (csrfToken) {
+                headers['X-Frappe-CSRF-Token'] = csrfToken;
+            }
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.care_referral.care_referral.create_referral', {
+                method: 'POST',
+                headers: headers,
+                credentials: 'include',
+                body: JSON.stringify({
+                    patient_id: patientId,
+                    assessment_id: assessmentId,
+                    care_home_id: careHomeId,
+                    additional_info: JSON.stringify(additionalInfo)
+                })
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                
+                // Handle Frappe response structure
+                let actualResult = result;
+                if (result.message && typeof result.message === 'object') {
+                    actualResult = result.message;
+                }
+                
+                if (actualResult.success) {
+                    alert(`✅ Referral submitted successfully!\n\nReferral ID: ${actualResult.referral_id}\n\n${careHome.care_home_name} has been notified and will respond soon.`);
+                    closeRecommendationsModal();
+                } else {
+                    throw new Error(actualResult.message || 'Failed to create referral');
+                }
+            } else {
+                throw new Error('Failed to submit referral');
+            }
+            
+        } catch (error) {
+            console.error('Error submitting referral:', error);
+            alert('❌ Error submitting referral: ' + error.message);
+            
+            // Reset button
+            const submitBtn = document.querySelector('#referral-form button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.textContent = '📋 Submit Referral';
+                submitBtn.disabled = false;
+            }
+        }
+    }
+</script>
+{% endblock %} 

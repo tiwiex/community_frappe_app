@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Care Placement Assessment{% endblock %}</title>
+    <style>
+        /* Frappe-inspired Design System */
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-link.product-link {
+            background: var(--success-color);
+            color: white;
+            border: 2px solid var(--success-color);
+        }
+
+        .nav-link.product-link:hover {
+            background: #218838;
+            border-color: #218838;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        /* Links */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link {
+            display: block;
+            padding: 15px 25px;
+            background: var(--light-color);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .link:hover {
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        /* Authentication Banner */
+        .auth-banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 0 15px;
+            }
+
+            .navbar-nav {
+                gap: 10px;
+            }
+
+            .nav-link {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .link {
+                font-size: 1.1em;
+            }
+        }
+
+        /* Content Blocks */
+        {% block extra_styles %}{% endblock %}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" style="display: none;">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">🏥 Care Placement</a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link active">Home</a></li>
+                <li><a href="/professional-assessment" class="nav-link">Professional</a></li>
+                <li><a href="/family-assessment" class="nav-link">Family</a></li>
+                <li><a href="/readme" class="nav-link">Docs</a></li>
+                <li><a href="/product" class="nav-link product-link" id="productLink" style="display: none;">Product</a></li>
+                <li><a href="#" class="nav-link" id="logoutLink" style="display: none;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Authentication Banner -->
+    <div class="auth-banner" id="authBanner" style="display: none;">
+        <a href="/login" class="auth-btn">
+            Login to Access Product Features
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script>
+        // Authentication Management
+        let isLoggedIn = false;
+        let username = null;
+
+        // Check authentication status
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/method/care_placement.ml_predictor.test_api', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                isLoggedIn = result.message && result.message.is_logged_in === true;
+                username = result.message && result.message.user;
+
+                updateUI();
+            } catch (error) {
+                console.error('Auth check error:', error);
+                // Fallback to localStorage
+                isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                username = localStorage.getItem('username');
+                updateUI();
+            }
+        }
+
+        // Update UI based on authentication
+        function updateUI() {
+            const navbar = document.getElementById('navbar');
+            const authBanner = document.getElementById('authBanner');
+            const productLink = document.getElementById('productLink');
+            const logoutLink = document.getElementById('logoutLink');
+
+            if (isLoggedIn && username && username !== 'Guest') {
+                // Show navigation, hide auth banner
+                if (navbar) navbar.style.display = 'block';
+                if (authBanner) authBanner.style.display = 'none';
+                if (productLink) productLink.style.display = 'inline-block';
+                if (logoutLink) logoutLink.style.display = 'inline-block';
+                
+                // Update localStorage
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+            } else {
+                // Hide navigation, show auth banner
+                if (navbar) navbar.style.display = 'none';
+                if (authBanner) authBanner.style.display = 'block';
+                if (productLink) productLink.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'none';
+                
+                // Clear localStorage
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            fetch('/api/method/logout', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin'
+            }).then(function () {
+                window.location.href = '/';
+            }).catch(function (error) {
+                console.error('Logout error:', error);
+                window.location.href = '/';
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            // Add logout event listener
+            const logoutLink = document.getElementById('logoutLink');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    handleLogout();
+                });
+            }
+        });
+
+        {% block extra_scripts %}{% endblock %}
+    </script>
+</body>
+</html> 

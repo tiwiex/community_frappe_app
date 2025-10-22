@@ -1,0 +1,387 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}My Referrals{% endblock %}
+
+{% block content %}
+<style>
+    .referrals-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-color), #1976D2);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .page-header h1 {
+        margin: 0;
+        font-size: 2.2em;
+        font-weight: 300;
+    }
+    
+    .page-header p {
+        margin: 10px 0 0 0;
+        opacity: 0.9;
+        font-size: 1.1em;
+    }
+    
+    .stats-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        border-left: 4px solid var(--primary-color);
+    }
+    
+    .stat-number {
+        font-size: 2em;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .referrals-table {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .table-header {
+        background: #f8f9fa;
+        padding: 20px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .table-header h3 {
+        margin: 0;
+        color: #333;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+    
+    th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: #555;
+        text-transform: uppercase;
+        font-size: 0.8em;
+        letter-spacing: 1px;
+    }
+    
+    tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-sent { background: #d4edda; color: #155724; }
+    .status-under-review { background: #cce5ff; color: #004085; }
+    .status-interested { background: #d1ecf1; color: #0c5460; }
+    .status-waitlisted { background: #ffeaa7; color: #856404; }
+    .status-accepted { background: #d4edda; color: #155724; }
+    .status-declined { background: #f8d7da; color: #721c24; }
+    .status-completed { background: #d4edda; color: #155724; }
+    .status-cancelled { background: #e2e3e5; color: #383d41; }
+    
+    .priority-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.7em;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .priority-urgent { background: #ff6b6b; color: white; }
+    .priority-high { background: #ffa726; color: white; }
+    .priority-medium { background: #42a5f5; color: white; }
+    .priority-low { background: #66bb6a; color: white; }
+    
+    .loading {
+        text-align: center;
+        padding: 50px;
+        color: #666;
+    }
+    
+    .no-referrals {
+        text-align: center;
+        padding: 50px;
+        color: #666;
+    }
+    
+    .no-referrals h3 {
+        color: #999;
+        margin-bottom: 10px;
+    }
+    
+    .refresh-btn {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9em;
+        margin-bottom: 20px;
+    }
+    
+    .refresh-btn:hover {
+        background: #1976D2;
+    }
+    
+    .referral-actions {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .action-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8em;
+        text-decoration: none;
+    }
+    
+    .btn-view {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+    
+    .btn-contact {
+        background: #f3e5f5;
+        color: #7b1fa2;
+    }
+</style>
+
+<div class="referrals-container">
+    <div class="page-header">
+        <h1>📋 My Referrals</h1>
+        <p>Track all your care home referrals and responses</p>
+    </div>
+    
+    <button class="refresh-btn" onclick="loadReferrals()">🔄 Refresh</button>
+    
+    <div class="stats-cards" id="stats-container">
+        <!-- Stats will be loaded here -->
+    </div>
+    
+    <div class="referrals-table">
+        <div class="table-header">
+            <h3>📊 Referral History</h3>
+        </div>
+        <div class="table-container">
+            <div id="referrals-content" class="loading">
+                <p>Loading referrals...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadReferrals();
+});
+
+async function loadReferrals() {
+    try {
+        document.getElementById('referrals-content').innerHTML = '<div class="loading"><p>Loading referrals...</p></div>';
+        
+        const response = await fetch('/api/method/care_placement.care_placement.doctype.care_referral.care_referral.get_user_referrals', {
+            method: 'GET',
+            credentials: 'include'
+        });
+        
+        if (response.ok) {
+            const result = await response.json();
+            
+            // Handle Frappe response structure
+            let actualResult = result;
+            if (result.message && typeof result.message === 'object') {
+                actualResult = result.message;
+            }
+            
+            if (actualResult.success) {
+                displayReferrals(actualResult.message.referrals);
+                displayStats(actualResult.message.referrals);
+            } else {
+                throw new Error(actualResult.message || 'Failed to load referrals');
+            }
+        } else {
+            throw new Error('Failed to load referrals');
+        }
+        
+    } catch (error) {
+        console.error('Error loading referrals:', error);
+        document.getElementById('referrals-content').innerHTML = `
+            <div class="no-referrals">
+                <h3>❌ Error Loading Referrals</h3>
+                <p>${error.message}</p>
+                <button class="refresh-btn" onclick="loadReferrals()">Try Again</button>
+            </div>
+        `;
+    }
+}
+
+function displayStats(referrals) {
+    const stats = {
+        total: referrals.length,
+        pending: referrals.filter(r => ['Pending', 'Sent'].includes(r.status)).length,
+        active: referrals.filter(r => ['Under Review', 'Interested', 'Waitlisted'].includes(r.status)).length,
+        completed: referrals.filter(r => ['Accepted', 'Completed'].includes(r.status)).length
+    };
+    
+    const statsHtml = `
+        <div class="stat-card">
+            <div class="stat-number">${stats.total}</div>
+            <div class="stat-label">Total Referrals</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">${stats.pending}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">${stats.active}</div>
+            <div class="stat-label">Active</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">${stats.completed}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    `;
+    
+    document.getElementById('stats-container').innerHTML = statsHtml;
+}
+
+function displayReferrals(referrals) {
+    if (!referrals || referrals.length === 0) {
+        document.getElementById('referrals-content').innerHTML = `
+            <div class="no-referrals">
+                <h3>📋 No Referrals Yet</h3>
+                <p>Start by completing an assessment and exploring care home recommendations.</p>
+                <a href="/dashboard" class="refresh-btn" style="display: inline-block; text-decoration: none;">Go to Dashboard</a>
+            </div>
+        `;
+        return;
+    }
+    
+    const tableHtml = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Referral ID</th>
+                    <th>Patient</th>
+                    <th>Care Home</th>
+                    <th>Status</th>
+                    <th>Response</th>
+                    <th>Priority</th>
+                    <th>Timeline</th>
+                    <th>Submitted</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${referrals.map(referral => `
+                    <tr>
+                        <td><strong>${referral.name}</strong></td>
+                        <td>${referral.patient_name}</td>
+                        <td>${referral.care_home_name}</td>
+                        <td><span class="status-badge status-${referral.status.toLowerCase().replace(' ', '-')}">${referral.status}</span></td>
+                        <td>
+                            ${referral.response_status ? 
+                                `<span class="status-badge status-${referral.response_status.toLowerCase().replace(' ', '-')}">${referral.response_status}</span>` : 
+                                '<span style="color: #999;">No response yet</span>'
+                            }
+                            ${referral.response_date ? `<br><small style="color: #666;">${formatDate(referral.response_date)}</small>` : ''}
+                        </td>
+                        <td>
+                            ${referral.priority ? 
+                                `<span class="priority-badge priority-${referral.priority.toLowerCase()}">${referral.priority}</span>` : 
+                                '<span style="color: #999;">-</span>'
+                            }
+                        </td>
+                        <td>${referral.timeline_needed || '-'}</td>
+                        <td>${formatDate(referral.referral_date)}</td>
+                        <td>
+                            <div class="referral-actions">
+                                <button class="action-btn btn-view" onclick="viewReferralDetails('${referral.name}')">👁️ View</button>
+                                ${referral.response_status === 'Interested' || referral.response_status === 'Requesting Tour' ? 
+                                    `<button class="action-btn btn-contact" onclick="contactCareHome('${referral.name}')">📞 Contact</button>` : 
+                                    ''
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+    `;
+    
+    document.getElementById('referrals-content').innerHTML = tableHtml;
+}
+
+function formatDate(dateString) {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+}
+
+function viewReferralDetails(referralId) {
+    // For now, show an alert with the referral ID
+    // In a full implementation, this would open a detailed modal
+    alert(`Viewing details for referral: ${referralId}\n\nThis would show:\n• Complete referral information\n• Care home response details\n• Communication history\n• Next steps`);
+}
+
+function contactCareHome(referralId) {
+    // For now, show contact information
+    // In a full implementation, this would show care home contact details
+    alert(`Contact information for referral: ${referralId}\n\nThis would provide:\n• Care home phone number\n• Contact person name\n• Best times to call\n• Email address`);
+}
+
+function getStatusClass(status) {
+    return status.toLowerCase().replace(/\s+/g, '-');
+}
+</script>
+{% endblock %} 

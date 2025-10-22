@@ -1,0 +1,623 @@
+{% extends "templates/care_product_base.html" %}
+
+{% block title %}Professional Assessment - CareDecision Pro{% endblock %}
+
+{% set active_page = 'professional' %}
+
+{% block content %}
+    <div class="product-header">
+        <h1>🩺 Professional Care Assessment</h1>
+        <p class="product-subtitle">Complete medical assessment with clinical scoring and AI-powered recommendations</p>
+    </div>
+
+    <div class="assessment-container">
+        <form id="assessmentForm" class="assessment-form">
+            <!-- Patient Information -->
+            <div class="form-section">
+                <h2>👤 Patient Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name *</label>
+                        <input type="text" id="patientName" name="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="18" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cognitive Assessment -->
+            <div class="form-section">
+                <h2>🧠 Cognitive Assessment</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mmseScore">MMSE Score (0-30) *</label>
+                        <input type="number" id="mmseScore" name="mmseScore" min="0" max="30" required>
+                        <small>Mini-Mental State Examination</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="mocaScore">MoCA Score (0-30) *</label>
+                        <input type="number" id="mocaScore" name="mocaScore" min="0" max="30" required>
+                        <small>Montreal Cognitive Assessment</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="gdsScore">GDS Score (0-15) *</label>
+                        <input type="number" id="gdsScore" name="gdsScore" min="0" max="15" required>
+                        <small>Geriatric Depression Scale</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Functional Assessment -->
+            <div class="form-section">
+                <h2>🏃 Functional Assessment</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="adlScore">ADL Score (0-6) *</label>
+                        <input type="number" id="adlScore" name="adlScore" min="0" max="6" required>
+                        <small>Activities of Daily Living</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="iadlScore">IADL Score (0-8) *</label>
+                        <input type="number" id="iadlScore" name="iadlScore" min="0" max="8" required>
+                        <small>Instrumental Activities of Daily Living</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobility">Mobility *</label>
+                        <select id="mobility" name="mobility" required>
+                            <option value="">Select Mobility Level</option>
+                            <option value="Independent">Independent</option>
+                            <option value="Walker">Walker</option>
+                            <option value="Wheelchair">Wheelchair</option>
+                            <option value="Bedridden">Bedridden</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fallRisk">Fall Risk *</label>
+                        <select id="fallRisk" name="fallRisk" required>
+                            <option value="">Select Fall Risk</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social and Medical Information -->
+            <div class="form-section">
+                <h2>🏥 Social & Medical Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="socialSupport">Social Support *</label>
+                        <select id="socialSupport" name="socialSupport" required>
+                            <option value="">Select Social Support Level</option>
+                            <option value="Strong">Strong</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Weak">Weak</option>
+                            <option value="None">None</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="livingSituation">Living Situation *</label>
+                        <select id="livingSituation" name="livingSituation" required>
+                            <option value="">Select Living Situation</option>
+                            <option value="Alone">Alone</option>
+                            <option value="With Spouse">With Spouse</option>
+                            <option value="With Family">With Family</option>
+                            <option value="With Caregiver">With Caregiver</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="primaryDiagnosis">Primary Diagnosis *</label>
+                        <select id="primaryDiagnosis" name="primaryDiagnosis" required>
+                            <option value="">Select Primary Diagnosis</option>
+                            <option value="Dementia">Dementia</option>
+                            <option value="Alzheimer's">Alzheimer's</option>
+                            <option value="Stroke">Stroke</option>
+                            <option value="Parkinson's">Parkinson's</option>
+                            <option value="Heart Disease">Heart Disease</option>
+                            <option value="Diabetes">Diabetes</option>
+                            <option value="Arthritis">Arthritis</option>
+                            <option value="None">None</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="comorbidities">Number of Comorbidities *</label>
+                        <input type="number" id="comorbidities" name="comorbidities" min="0" max="10" required>
+                        <small>Additional medical conditions</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-brain"></i>
+                    Generate AI Recommendation
+                </button>
+            </div>
+        </form>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2>🤖 AI Recommendation Results</h2>
+            <div id="resultsContent">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>Analyzing Assessment Data...</h3>
+                <p>Our AI is processing your assessment and generating personalized recommendations.</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block additional_css %}
+<style>
+    .assessment-container {
+        position: relative;
+    }
+
+    .assessment-form {
+        background: white;
+        border: 2px solid var(--border-color);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .form-section {
+        margin-bottom: 40px;
+    }
+
+    .form-section h2 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.5em;
+        font-weight: 600;
+        border-bottom: 2px solid var(--light-color);
+        padding-bottom: 10px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-color);
+        font-size: 0.95em;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1em;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group small {
+        color: var(--text-muted);
+        font-size: 0.85em;
+        margin-top: 5px;
+    }
+
+    .form-actions {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid var(--light-color);
+    }
+
+    .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #5a6fd8;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:disabled {
+        background: var(--text-muted);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Results Section */
+    .results-section {
+        background: white;
+        border: 2px solid var(--success-color);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-top: 30px;
+    }
+
+    .results-section h2 {
+        color: var(--text-color);
+        margin-bottom: 25px;
+        font-size: 1.8em;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .result-card {
+        background: var(--light-color);
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .result-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .result-title {
+        font-size: 1.3em;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .confidence-badge {
+        background: var(--success-color);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+
+    .result-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .detail-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        color: var(--text-color);
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .recommendation-text {
+        background: linear-gradient(135deg, #e8f4fd 0%, #f0f8ff 100%);
+        border: 1px solid #3498db;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .recommendation-text h4 {
+        color: var(--text-color);
+        margin-bottom: 10px;
+        font-size: 1.1em;
+    }
+
+    .recommendation-text p {
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+    }
+
+    .loading-content {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        max-width: 400px;
+    }
+
+    .spinner {
+        border: 4px solid var(--border-color);
+        border-top: 4px solid var(--primary-color);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .loading-content h3 {
+        color: var(--text-color);
+        margin-bottom: 10px;
+        font-size: 1.3em;
+    }
+
+    .loading-content p {
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .assessment-form {
+            padding: 20px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-section h2 {
+            font-size: 1.3em;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .result-details {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block additional_scripts %}
+<script>
+    // Get CSRF token for Frappe API calls
+    window.frappe = window.frappe || {};
+    frappe.csrf_token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    // Form submission handler
+    document.getElementById('assessmentForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Show loading overlay
+        document.getElementById('loadingOverlay').style.display = 'flex';
+        
+        try {
+            // Collect form data
+            const formData = new FormData(e.target);
+            const assessmentData = {
+                patient_name: formData.get('patientName'),
+                age: parseInt(formData.get('age')),
+                gender: formData.get('gender'),
+                mmse_score: parseInt(formData.get('mmseScore')),
+                moca_score: parseInt(formData.get('mocaScore')),
+                gds_score: parseInt(formData.get('gdsScore')),
+                adl_score: parseInt(formData.get('adlScore')),
+                iadl_score: parseInt(formData.get('iadlScore')),
+                mobility: formData.get('mobility'),
+                fall_risk: formData.get('fallRisk'),
+                social_support: formData.get('socialSupport'),
+                living_situation: formData.get('livingSituation'),
+                primary_diagnosis: formData.get('primaryDiagnosis'),
+                comorbidities: parseInt(formData.get('comorbidities'))
+            };
+
+            // Call the ML prediction API
+            const response = await fetch('/api/method/care_placement.ml_predictor.predict_care_placement', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-Frappe-CSRF-Token': frappe.csrf_token
+                },
+                body: JSON.stringify(assessmentData)
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            
+            if (result.message && result.message.success) {
+                // Save assessment to database
+                await saveAssessment(assessmentData, result.message.data);
+                
+                // Display results
+                displayResults(result.message.data, assessmentData);
+            } else {
+                throw new Error(result.message?.error || 'Prediction failed');
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error generating recommendation: ' + error.message);
+        } finally {
+            // Hide loading overlay
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+    });
+
+    // Save assessment to database
+    async function saveAssessment(assessmentData, predictionResult) {
+        try {
+            console.log('=== SAVE ASSESSMENT STARTED ===');
+            console.log('Assessment data:', assessmentData);
+            console.log('Prediction result:', predictionResult);
+            
+            const saveData = {
+                ...assessmentData,
+                predicted_care_type: predictionResult.prediction,
+                prediction_confidence: predictionResult.confidence_score,
+                status: 'Completed'
+            };
+
+            console.log('Data to save:', saveData);
+
+            const response = await fetch('/api/method/care_placement.www.product.api.save_assessment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-Frappe-CSRF-Token': frappe.csrf_token
+                },
+                body: JSON.stringify(saveData)
+            });
+
+            console.log('Save response status:', response.status);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            console.log('Save response result:', result);
+            
+            if (!result.message?.success) {
+                console.warn('Failed to save assessment:', result.message?.error);
+            } else {
+                console.log('Assessment saved successfully:', result.message.data);
+            }
+            
+        } catch (error) {
+            console.error('Error saving assessment:', error);
+        }
+    }
+
+    // Display results
+    function displayResults(predictionResult, assessmentData) {
+        const resultsSection = document.getElementById('resultsSection');
+        const resultsContent = document.getElementById('resultsContent');
+        
+        const confidencePercent = Math.round(predictionResult.confidence_score * 100);
+        
+        resultsContent.innerHTML = `
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-title">Recommended Care Type</div>
+                    <div class="confidence-badge">${confidencePercent}% Confidence</div>
+                </div>
+                
+                <div class="result-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Patient Name</div>
+                        <div class="detail-value">${assessmentData.patient_name}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Age</div>
+                        <div class="detail-value">${assessmentData.age} years</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Recommended Care</div>
+                        <div class="detail-value">${predictionResult.prediction}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Confidence Score</div>
+                        <div class="detail-value">${confidencePercent}%</div>
+                    </div>
+                </div>
+                
+                <div class="recommendation-text">
+                    <h4>🤖 AI Recommendation</h4>
+                    <p>${predictionResult.recommendations || 'Based on the comprehensive assessment data, our AI model recommends this care type as the most suitable option for the patient.'}</p>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="/product/assessments/" class="btn btn-primary">
+                        <i class="fas fa-list"></i>
+                        View All Assessments
+                    </a>
+                </div>
+            </div>
+        `;
+        
+        resultsSection.style.display = 'block';
+        resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+{% endblock %}

@@ -248,3 +248,11 @@ website_route_rules = [
 	{"from_route": "/meetings/<name>", "to_route": "meeting_detail"}
 ]
 
+# API Whitelist
+# -------------
+
+# Whitelisted API methods for external access
+api_whitelist = [
+    "community_app.www.api.download_meeting_pdf"
+]
+

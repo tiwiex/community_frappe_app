@@ -1,0 +1,591 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Assessment Details - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .assessment-details-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .page-header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    .assessment-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .assessment-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+    }
+
+    .assessment-card h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+    }
+
+    .result-highlight {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .result-title {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .result-care-type {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .result-confidence {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .info-item {
+        background: var(--light-color);
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: var(--text-color);
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background: var(--secondary-color);
+        border-color: var(--secondary-color);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-secondary {
+        background: var(--light-color);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background: white;
+        border-color: var(--primary-color);
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+        border-color: #218838;
+        color: white;
+        text-decoration: none;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: var(--light-color);
+        color: var(--text-color);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+        margin-bottom: 20px;
+    }
+
+    .back-btn:hover {
+        background: white;
+        border-color: var(--primary-color);
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    @media (max-width: 768px) {
+        .assessment-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="assessment-details-container">
+    <a href="/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-header">
+        <h1 id="assessment-title">Assessment Details</h1>
+        <p id="assessment-subtitle">Comprehensive assessment results and recommendations</p>
+    </div>
+
+    <!-- Assessment Result Highlight -->
+    <div class="result-highlight" id="result-highlight">
+        <div class="result-title">Recommended Care Type</div>
+        <div class="result-care-type" id="care-type">Loading...</div>
+        <div class="result-confidence" id="confidence">Loading confidence score...</div>
+    </div>
+
+    <div class="assessment-grid">
+        <!-- Patient Information -->
+        <div class="assessment-card">
+            <h3>👤 Patient Information</h3>
+            <div class="info-grid" id="patient-info">
+                <!-- Patient info will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Assessment Scores -->
+        <div class="assessment-card">
+            <h3>📊 Assessment Scores</h3>
+            <div class="info-grid" id="assessment-scores">
+                <!-- Assessment scores will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button onclick="downloadPDF()" class="action-btn btn-success" id="download-pdf-btn">📄 Download PDF Report</button>
+        <a href="#" class="action-btn btn-secondary" id="new-assessment-btn">🩺 New Assessment</a>
+        <a href="#" class="action-btn btn-primary" id="back-to-patient-btn">👤 Back to Patient</a>
+        <a href="#" class="action-btn btn-primary" id="care-recommendations-btn" style="background: var(--secondary-color);">🏠 Care Recommendations</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<script>
+    let assessmentData = null;
+    let patientData = null;
+
+    async function getAssessmentData() {
+        // Get assessment ID from URL query parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const assessmentId = urlParams.get('assessment_id');
+        
+        if (!assessmentId) {
+            console.error('No assessment_id provided in URL');
+            return null;
+        }
+        
+        try {
+            console.log('Fetching assessment data for ID:', assessmentId);
+            
+            // Use get_user_assessments API and filter by assessment ID
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.patient_assessment.patient_assessment.get_user_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            console.log('Assessment API response status:', response.status);
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Assessment API response:', data);
+                
+                let assessments = [];
+                if (data && data.message) {
+                    if (data.message.success && Array.isArray(data.message.message)) {
+                        assessments = data.message.message;
+                    } else if (Array.isArray(data.message)) {
+                        assessments = data.message;
+                    }
+                }
+                
+                // Find the specific assessment by ID
+                const assessmentData = assessments.find(assessment => assessment.name === assessmentId);
+                
+                console.log('Found assessment data:', assessmentData);
+                return assessmentData;
+            } else {
+                console.error('Assessment API failed:', response.status);
+                const errorText = await response.text();
+                console.error('Error response:', errorText);
+                return null;
+            }
+        } catch (error) {
+            console.error('Error fetching assessment data:', error);
+            return null;
+        }
+    }
+
+    async function displayAssessmentInfo() {
+        assessmentData = await getAssessmentData();
+        
+        if (assessmentData) {
+            // Debug: Log all available fields
+            console.log('All assessment data fields:', assessmentData);
+            console.log('Specific fields:', {
+                mmse_score: assessmentData.mmse_score,
+                moca_score: assessmentData.moca_score,
+                adl_score: assessmentData.adl_score,
+                iadl_score: assessmentData.iadl_score,
+                gds_score: assessmentData.gds_score,
+                comorbidities: assessmentData.comorbidities,
+                mobility: assessmentData.mobility,
+                fall_risk: assessmentData.fall_risk,
+                social_support: assessmentData.social_support,
+                living_situation: assessmentData.living_situation
+            });
+            
+            // Update page header
+            document.getElementById('assessment-title').textContent = `Assessment: ${assessmentData.patient_name || 'Unknown Patient'}`;
+            document.getElementById('assessment-subtitle').textContent = `Completed on ${formatDate(assessmentData.creation)}`;
+            
+            // Update result highlight
+            document.getElementById('care-type').textContent = assessmentData.predicted_care_type || 'No result available';
+            if (assessmentData.prediction_confidence) {
+                document.getElementById('confidence').textContent = `${Math.round(assessmentData.prediction_confidence)}% confidence`;
+            }
+            
+            // Determine assessment type based on data patterns
+            let assessmentType = 'Professional Assessment';
+            if (assessmentData.assessment_type) {
+                assessmentType = assessmentData.assessment_type;
+            } else if (assessmentData.mmse_score && assessmentData.moca_score && 
+                      String(assessmentData.mmse_score) !== '20' && String(assessmentData.moca_score) !== '18') {
+                // If both MMSE and MoCA have real values (not defaults), it's likely a family assessment
+                assessmentType = 'Family Assessment';
+            }
+            
+            // Populate patient information
+            const patientInfo = document.getElementById('patient-info');
+            patientInfo.innerHTML = `
+                <div class="info-item">
+                    <div class="info-label">Patient Name</div>
+                    <div class="info-value">${assessmentData.patient_name || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Assessment Type</div>
+                    <div class="info-value">${assessmentType}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">${assessmentData.age || 'Not specified'} years</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value">${assessmentData.gender || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Primary Diagnosis</div>
+                    <div class="info-value">${assessmentData.primary_diagnosis || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Assessment Date</div>
+                    <div class="info-value">${formatDate(assessmentData.creation)}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Assessed By</div>
+                    <div class="info-value">${assessmentData.assessed_by || 'System'}</div>
+                </div>
+            `;
+            
+            // Populate assessment scores
+            const assessmentScores = document.getElementById('assessment-scores');
+            assessmentScores.innerHTML = `
+                <div class="info-item">
+                    <div class="info-label">MMSE Score</div>
+                    <div class="info-value">${assessmentData.mmse_score !== null && assessmentData.mmse_score !== undefined ? assessmentData.mmse_score : 'Not assessed'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">MoCA Score</div>
+                    <div class="info-value">${assessmentData.moca_score !== null && assessmentData.moca_score !== undefined ? assessmentData.moca_score : 'Not assessed'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">ADL Score</div>
+                    <div class="info-value">${assessmentData.adl_score !== null && assessmentData.adl_score !== undefined ? assessmentData.adl_score : 'Not assessed'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">IADL Score</div>
+                    <div class="info-value">${assessmentData.iadl_score !== null && assessmentData.iadl_score !== undefined ? assessmentData.iadl_score : 'Not assessed'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">GDS Score</div>
+                    <div class="info-value">${assessmentData.gds_score !== null && assessmentData.gds_score !== undefined ? assessmentData.gds_score : 'Not assessed'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Comorbidities</div>
+                    <div class="info-value">${assessmentData.comorbidities !== null && assessmentData.comorbidities !== undefined ? assessmentData.comorbidities : 'None specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Mobility</div>
+                    <div class="info-value">${assessmentData.mobility || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Fall Risk</div>
+                    <div class="info-value">${assessmentData.fall_risk || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Social Support</div>
+                    <div class="info-value">${assessmentData.social_support || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Living Situation</div>
+                    <div class="info-value">${assessmentData.living_situation || 'Not specified'}</div>
+                </div>
+            `;
+            
+            // Set up action buttons
+            document.getElementById('download-pdf-btn').href = `/download-assessment?assessment_id=${assessmentData.name}`;
+            document.getElementById('new-assessment-btn').href = `/assessment-select?patient_id=${assessmentData.patient_name}`;
+            document.getElementById('back-to-patient-btn').href = `/patient-details?patient_id=${assessmentData.patient_name}`;
+            document.getElementById('care-recommendations-btn').href = `/care-recommendations?assessment_id=${assessmentData.name}`;
+            
+        } else {
+            document.getElementById('assessment-title').textContent = 'Assessment Not Found';
+            document.getElementById('assessment-subtitle').textContent = 'The requested assessment could not be found';
+            
+            document.getElementById('result-highlight').innerHTML = `
+                <div class="result-title">Error</div>
+                <div class="result-care-type">Assessment Not Found</div>
+                <div class="result-confidence">The requested assessment could not be found or access was denied</div>
+            `;
+            
+            document.getElementById('patient-info').innerHTML = `
+                <div class="info-item" style="grid-column: 1 / -1;">
+                    <div class="info-label">Error</div>
+                    <div class="info-value">Assessment not found or access denied</div>
+                </div>
+            `;
+            
+            document.getElementById('assessment-scores').innerHTML = `
+                <div class="info-item" style="grid-column: 1 / -1;">
+                    <div class="info-label">Error</div>
+                    <div class="info-value">No assessment data available</div>
+                </div>
+            `;
+        }
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return 'Not available';
+        const date = new Date(dateString);
+        return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', async function() {
+        await displayAssessmentInfo();
+    });
+
+    async function downloadPDF() {
+        if (!assessmentData) {
+            alert('No assessment data available');
+            return;
+        }
+
+        try {
+            console.log('Downloading PDF for assessment:', assessmentData.name);
+            
+            // Show loading state
+            const btn = document.getElementById('download-pdf-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Generating PDF...';
+            btn.disabled = true;
+            
+            // Determine assessment type based on data patterns
+            let assessmentType = 'Professional Assessment';
+            if (assessmentData.assessment_type) {
+                assessmentType = assessmentData.assessment_type;
+            } else if (assessmentData.mmse_score && assessmentData.moca_score && 
+                      String(assessmentData.mmse_score) !== '20' && String(assessmentData.moca_score) !== '18') {
+                // If both MMSE and MoCA have real values (not defaults), it's likely a family assessment
+                assessmentType = 'Family Assessment';
+            }
+
+            // Prepare assessment data for PDF generation
+            const pdfData = {
+                patient_name: assessmentData.patient_name || 'Assessment Patient',
+                age: assessmentData.age || 75,
+                gender: assessmentData.gender || 'Female',
+                mmse_score: assessmentData.mmse_score,
+                moca_score: assessmentData.moca_score,
+                adl_score: assessmentData.adl_score,
+                iadl_score: assessmentData.iadl_score,
+                mobility: assessmentData.mobility || 'Independent',
+                fall_risk: assessmentData.fall_risk || 'Low',
+                gds_score: assessmentData.gds_score,
+                social_support: assessmentData.social_support || 'Medium',
+                living_situation: assessmentData.living_situation || 'With_Family',
+                primary_diagnosis: assessmentData.primary_diagnosis || 'Other',
+                comorbidities: assessmentData.comorbidities,
+                predicted_care_type: assessmentData.predicted_care_type || 'Not Available',
+                prediction_confidence: assessmentData.prediction_confidence || 0,
+                model_version: assessmentData.model_version || 'v1.0',
+                assessed_by: assessmentData.assessed_by || 'System User',
+                assessment_type: assessmentType
+            };
+
+            // Prepare request data
+            const requestData = {
+                assessment_data: JSON.stringify(pdfData),
+                export_type: 'pdf',
+                session_id: 'assessment_' + assessmentData.name
+            };
+
+            // Get CSRF token
+            const csrfTokenElement = document.querySelector('meta[name="csrf-token"]');
+            const csrfToken = csrfTokenElement ? csrfTokenElement.getAttribute('content') : '';
+
+            const headers = {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Accept': 'application/json'
+            };
+
+            if (csrfToken) {
+                headers['X-Frappe-CSRF-Token'] = csrfToken;
+            }
+
+            // Call the export API
+            const response = await fetch('/api/method/care_placement.www.product.api.export_anonymous_assessment', {
+                method: 'POST',
+                headers: headers,
+                body: new URLSearchParams(requestData)
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                const responseData = data.message || data;
+                
+                if (responseData && responseData.success) {
+                    const pdfData = responseData.data;
+                    
+                    if (pdfData.pdf_url) {
+                        // Create a temporary link to download the PDF
+                        const link = document.createElement('a');
+                        link.href = pdfData.pdf_url;
+                        link.download = pdfData.pdf_filename || `assessment-${assessmentData.name}.pdf`;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        
+                        // Show success message
+                        btn.textContent = 'Downloaded!';
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.disabled = false;
+                        }, 2000);
+                    } else {
+                        throw new Error('PDF URL not found in response');
+                    }
+                } else {
+                    throw new Error(responseData?.error || 'Failed to generate PDF');
+                }
+            } else {
+                throw new Error('Failed to generate PDF');
+            }
+        } catch (error) {
+            console.error('Error downloading PDF:', error);
+            const btn = document.getElementById('download-pdf-btn');
+            btn.textContent = 'Error';
+            setTimeout(() => {
+                btn.textContent = '📄 Download PDF Report';
+                btn.disabled = false;
+            }, 2000);
+        }
+    }
+</script>
+{% endblock %} 

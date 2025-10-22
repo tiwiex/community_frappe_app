@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "creation": "2025-01-15 14:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "model_settings_section",
+  "default_model_comparison",
+  "primary_model_preference",
+  "column_break_1",
+  "show_confidence_scores",
+  "show_model_versions",
+  "deepseek_settings_section",
+  "enable_deepseek",
+  "deepseek_api_key",
+  "column_break_deepseek",
+  "deepseek_model",
+  "deepseek_fallback_to_ml",
+  "display_settings_section",
+  "show_clinical_recommendations",
+  "show_patient_analysis",
+  "column_break_2",
+  "show_next_steps",
+  "show_agreement_analysis",
+  "system_settings_section",
+  "auto_save_assessments",
+  "enable_model_comparison",
+  "column_break_3",
+  "log_prediction_details",
+  "enable_debug_mode"
+ ],
+ "fields": [
+  {
+   "fieldname": "model_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Model Settings"
+  },
+  {
+   "default": "side_by_side",
+   "fieldname": "default_model_comparison",
+   "fieldtype": "Select",
+   "label": "Default Model Display",
+   "options": "side_by_side\noriginal_only\nv1_only\ndeepseek_only\nuser_choice",
+   "reqd": 1
+  },
+  {
+   "default": "v1",
+   "fieldname": "primary_model_preference",
+   "fieldtype": "Select",
+   "label": "Primary Model for Saving",
+   "options": "original\nv1\ndeepseek\nhighest_confidence",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_confidence_scores",
+   "fieldtype": "Check",
+   "label": "Show Confidence Scores"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_model_versions",
+   "fieldtype": "Check",
+   "label": "Show Model Version Info"
+  },
+  {
+   "fieldname": "deepseek_settings_section",
+   "fieldtype": "Section Break",
+   "label": "🤖 DeepSeek AI Settings"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_deepseek",
+   "fieldtype": "Check",
+   "label": "Enable DeepSeek AI Predictions",
+   "description": "Use DeepSeek AI for enhanced clinical reasoning and care recommendations"
+  },
+  {
+   "fieldname": "deepseek_api_key",
+   "fieldtype": "Password",
+   "label": "DeepSeek API Key",
+   "depends_on": "enable_deepseek",
+   "description": "Your DeepSeek API key from api.deepseek.com"
+  },
+  {
+   "fieldname": "column_break_deepseek",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "deepseek-chat",
+   "fieldname": "deepseek_model",
+   "fieldtype": "Select",
+   "options": "deepseek-chat\ndeepseek-reasoner",
+   "label": "DeepSeek Model",
+   "depends_on": "enable_deepseek",
+   "description": "deepseek-chat for fast responses, deepseek-reasoner for detailed reasoning"
+  },
+  {
+   "default": "1",
+   "fieldname": "deepseek_fallback_to_ml",
+   "fieldtype": "Check",
+   "label": "Fallback to ML Model",
+   "depends_on": "enable_deepseek",
+   "description": "Use traditional ML model if DeepSeek fails"
+  },
+    {
+   "default": "0.7",
+   "fieldname": "deepseek_temperature",
+   "fieldtype": "Float",
+   "label": "Temperature",
+   "depends_on": "enable_deepseek",
+   "description": "Controls randomness (0.0-1.0)"
+  },
+  {
+   "default": "4000",
+   "fieldname": "deepseek_max_tokens",
+   "fieldtype": "Int",
+   "label": "Max Tokens",
+   "depends_on": "enable_deepseek",
+   "description": "Maximum response length"
+  },
+  {
+   "fieldname": "display_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Display Settings"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_clinical_recommendations",
+   "fieldtype": "Check",
+   "label": "Show Clinical Recommendations"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_patient_analysis",
+   "fieldtype": "Check",
+   "label": "Show Patient Analysis"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_next_steps",
+   "fieldtype": "Check",
+   "label": "Show Next Steps"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_agreement_analysis",
+   "fieldtype": "Check",
+   "label": "Show Agreement Analysis"
+  },
+  {
+   "fieldname": "system_settings_section",
+   "fieldtype": "Section Break",
+   "label": "System Settings"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_save_assessments",
+   "fieldtype": "Check",
+   "label": "Auto Save Assessments"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_model_comparison",
+   "fieldtype": "Check",
+   "label": "Enable Model Comparison"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "log_prediction_details",
+   "fieldtype": "Check",
+   "label": "Log Detailed Predictions"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_debug_mode",
+   "fieldtype": "Check",
+   "label": "Enable Debug Mode"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-01-15 14:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Care Placement",
+ "name": "Care Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Healthcare Practitioner"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

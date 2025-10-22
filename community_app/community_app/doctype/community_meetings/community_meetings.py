@@ -14,7 +14,7 @@ class CommunityMeetings(Document):
     def before_save(self):
         # Auto-generate meeting title if not provided
         if not self.meeting_title:
-            self.meeting_title = f"{self.meeting_type} - {frappe.format_date(self.meeting_date)}"
+            self.meeting_title = f"{self.meeting_type} - {frappe.utils.format_date(self.meeting_date)}"
     
     def on_update(self):
         # Update related records if needed

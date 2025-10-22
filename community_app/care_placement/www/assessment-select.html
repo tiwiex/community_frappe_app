@@ -1,0 +1,480 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Choose Assessment Type - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .assessment-select-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .page-header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    .patient-info-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 2px solid var(--primary-color);
+    }
+
+    .patient-info-card h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .patient-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .detail-item {
+        background: var(--light-color);
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        color: var(--text-color);
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .assessment-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .assessment-option {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        border: 2px solid var(--border-color);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .assessment-option:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .assessment-option.professional {
+        border-color: var(--primary-color);
+    }
+
+    .assessment-option.professional:hover {
+        border-color: var(--primary-color);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+    }
+
+    .assessment-option.family {
+        border-color: var(--info-color);
+    }
+
+    .assessment-option.family:hover {
+        border-color: var(--info-color);
+        box-shadow: 0 15px 35px rgba(23, 162, 184, 0.2);
+    }
+
+    .assessment-icon {
+        font-size: 4em;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .assessment-title {
+        font-size: 1.8em;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--text-color);
+    }
+
+    .assessment-description {
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .assessment-features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .assessment-features li {
+        padding: 8px 0;
+        color: var(--text-color);
+        font-size: 0.95em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .assessment-features li:before {
+        content: "✓";
+        color: var(--success-color);
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    .assessment-btn {
+        display: inline-block;
+        padding: 15px 30px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .btn-professional {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+    }
+
+    .btn-professional:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        text-decoration: none;
+        color: white;
+    }
+
+    .btn-family {
+        background: linear-gradient(135deg, var(--info-color) 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .btn-family:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(23, 162, 184, 0.3);
+        text-decoration: none;
+        color: white;
+    }
+
+    .recommendation {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border: 2px solid var(--warning-color);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .recommendation h4 {
+        color: #856404;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+    }
+
+    .recommendation p {
+        color: #856404;
+        margin-bottom: 0;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: var(--light-color);
+        color: var(--text-color);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+    }
+
+    .back-btn:hover {
+        background: white;
+        border-color: var(--primary-color);
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    @media (max-width: 768px) {
+        .assessment-options {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .patient-details {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header h1 {
+            font-size: 2em;
+        }
+
+        .page-header p {
+            font-size: 1.1em;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="assessment-select-container">
+    <div class="page-header">
+        <h1>🎯 Choose Assessment Type</h1>
+        <p>Select the assessment that best fits your needs for this patient</p>
+    </div>
+
+    <!-- Patient Information -->
+    <div class="patient-info-card">
+        <h3>👤 Patient Information</h3>
+        <div class="patient-details" id="patient-details">
+            <!-- Patient details will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Assessment Recommendation -->
+    <div class="recommendation">
+        <h4>💡 Assessment Recommendation</h4>
+        <p id="recommendation-text">Based on the patient's information, we recommend the Family Assessment for a comprehensive evaluation.</p>
+    </div>
+
+    <!-- Assessment Options -->
+    <div class="assessment-options">
+        <a href="#" class="assessment-option professional" id="professional-option">
+            <span class="assessment-icon">🩺</span>
+            <h3 class="assessment-title">Professional Assessment</h3>
+            <p class="assessment-description">Clinical assessment tool for healthcare professionals using standardized medical scales</p>
+            <ul class="assessment-features">
+                <li>Standardized medical assessments (MMSE, MoCA, ADL, IADL)</li>
+                <li>Dual AI model comparison for enhanced accuracy</li>
+                <li>Comprehensive clinical recommendations</li>
+                <li>99.7% prediction accuracy</li>
+            </ul>
+            <div class="assessment-btn btn-professional">Start Professional Assessment</div>
+        </a>
+
+        <a href="#" class="assessment-option family" id="family-option">
+            <span class="assessment-icon">👨‍👩‍👧‍👦</span>
+            <h3 class="assessment-title">Family Assessment</h3>
+            <p class="assessment-description">Family-friendly assessment tool for caregivers and family members</p>
+            <ul class="assessment-features">
+                <li>Simple, conversational interface</li>
+                <li>Home-based observation questions</li>
+                <li>AI-powered care recommendations</li>
+                <li>Mobile-friendly design</li>
+            </ul>
+            <div class="assessment-btn btn-family">Start Family Assessment</div>
+        </a>
+    </div>
+
+    <!-- Back Button -->
+    <div style="text-align: center;">
+        <a href="/dashboard" class="back-btn">
+            <span>←</span>
+            <span>Back to Dashboard</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<script>
+    // Get patient data from API using patient_id
+    async function getPatientData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const patientId = urlParams.get('patient_id');
+        
+        if (!patientId) {
+            console.error('No patient_id provided in URL');
+            return null;
+        }
+        
+        try {
+            console.log('Fetching patient data for assessment, ID:', patientId);
+            
+            // Use get_patients_with_assessments API and find the specific patient
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.care_patient_profile.care_patient_profile.get_patients_with_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            console.log('Patient API response status:', response.status);
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Patient API response:', data);
+                
+                let patients = [];
+                if (data && data.message) {
+                    if (data.message.success && data.message.message && data.message.message.patients) {
+                        patients = data.message.message.patients;
+                    } else if (data.message.patients) {
+                        patients = data.message.patients;
+                    }
+                }
+                
+                // Find the specific patient by ID
+                const patientData = patients.find(patient => patient.name === patientId);
+                
+                console.log('Found patient data for assessment:', patientData);
+                return patientData;
+            } else {
+                console.error('Patient API failed:', response.status);
+                const errorText = await response.text();
+                console.error('Error response:', errorText);
+                return null;
+            }
+        } catch (error) {
+            console.error('Error fetching patient data for assessment:', error);
+            return null;
+        }
+    }
+
+    // Calculate age from date of birth
+    function calculateAge(dateOfBirth) {
+        if (!dateOfBirth) return 'Unknown';
+        const dob = new Date(dateOfBirth);
+        const today = new Date();
+        const age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+            return age - 1;
+        }
+        return age;
+    }
+
+    // Display patient information
+    async function displayPatientInfo() {
+        const patientData = await getPatientData();
+        const patientDetailsDiv = document.getElementById('patient-details');
+        
+        if (patientData) {
+            const age = calculateAge(patientData.date_of_birth);
+            const detailsHTML = `
+                <div class="detail-item">
+                    <div class="detail-label">Patient Name</div>
+                    <div class="detail-value">${patientData.patient_name}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Relationship</div>
+                    <div class="detail-value">${patientData.relationship || 'Not specified'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Age</div>
+                    <div class="detail-value">${age} years old</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Gender</div>
+                    <div class="detail-value">${patientData.gender || 'Not specified'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Primary Diagnosis</div>
+                    <div class="detail-value">${patientData.primary_diagnosis || 'None specified'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Current Care Level</div>
+                    <div class="detail-value">${patientData.care_level || 'Not specified'}</div>
+                </div>
+            `;
+            patientDetailsDiv.innerHTML = detailsHTML;
+        } else {
+            patientDetailsDiv.innerHTML = `
+                <div class="detail-item" style="grid-column: 1 / -1;">
+                    <div class="detail-label">Patient</div>
+                    <div class="detail-value">No patient data available</div>
+                </div>
+            `;
+        }
+    }
+
+    // Generate assessment recommendation
+    async function generateRecommendation() {
+        const patientData = await getPatientData();
+        const recommendationText = document.getElementById('recommendation-text');
+        
+        if (patientData && patientData.primary_diagnosis && patientData.primary_diagnosis.toLowerCase().includes('dementia')) {
+            recommendationText.textContent = "Based on the patient's dementia diagnosis, we recommend the Professional Assessment for a comprehensive clinical evaluation.";
+        } else if (patientData && patientData.care_level && patientData.care_level.includes('Independent')) {
+            recommendationText.textContent = "Since the patient is currently independent, we recommend the Family Assessment to evaluate early warning signs.";
+        } else {
+            recommendationText.textContent = "Based on the patient's information, we recommend the Family Assessment for a comprehensive evaluation.";
+        }
+    }
+
+    // Set up assessment links with patient data
+    async function setupAssessmentLinks() {
+        const patientData = await getPatientData();
+        const professionalOption = document.getElementById('professional-option');
+        const familyOption = document.getElementById('family-option');
+        
+        if (patientData) {
+            // Build URL parameters
+            const params = new URLSearchParams();
+            for (let [key, value] of Object.entries(patientData)) {
+                if (value) {
+                    params.append(key, value);
+                }
+            }
+            
+            // Set up professional assessment link
+            professionalOption.href = `/professional-assessment?${params.toString()}`;
+            
+            // Set up family assessment link
+            familyOption.href = `/family-assessment?${params.toString()}`;
+        }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', async function() {
+        await displayPatientInfo();
+        await generateRecommendation();
+        await setupAssessmentLinks();
+    });
+</script>
+{% endblock %} 

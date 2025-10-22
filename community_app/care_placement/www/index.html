@@ -1,0 +1,1104 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}CareDecision Pro - Comprehensive Caregiving Support Platform{% endblock %}
+
+{% block additional_css %}
+<style>
+    /* Product-focused landing page styles */
+    .hero-section {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        padding: 80px 20px;
+        text-align: center;
+        color: white;
+        margin: -40px -40px 40px -40px;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .hero-title {
+        font-size: 3.2em;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+        font-size: 1.3em;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        opacity: 0.95;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-cta {
+        display: inline-block;
+        background: white;
+        color: var(--primary-color);
+        text-decoration: none;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-size: 1.2em;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        margin: 0 10px;
+    }
+
+    .hero-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        text-decoration: none;
+        color: var(--primary-color);
+    }
+
+    .hero-cta.secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+
+    .hero-cta.secondary:hover {
+        background: white;
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+
+
+    /* Journey Section */
+    .journey-section {
+        margin: 40px 0;
+        text-align: center;
+    }
+
+    .journey-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin: 40px 0;
+    }
+
+    .journey-step {
+        background: white;
+        border-radius: 15px;
+        padding: 30px 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+        position: relative;
+    }
+
+    .journey-step:hover {
+        transform: translateY(-5px);
+    }
+
+    .step-number {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary-color);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    .step-icon {
+        font-size: 3em;
+        margin: 20px 0 15px;
+        display: block;
+    }
+
+    .step-title {
+        font-size: 1.4em;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 10px;
+    }
+
+    .step-description {
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .step-features {
+        list-style: none;
+        padding: 0;
+        text-align: left;
+    }
+
+    .step-features li {
+        padding: 5px 0;
+        color: var(--text-color);
+        font-size: 0.9em;
+    }
+
+    .step-features li:before {
+        content: "✓";
+        color: var(--success-color);
+        font-weight: bold;
+        margin-right: 8px;
+    }
+
+    /* Assessment Tools Section */
+    .assessment-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin: 40px 0;
+    }
+
+    .assessment-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid var(--border-color);
+    }
+
+    .assessment-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .assessment-header {
+        padding: 30px 25px 25px;
+        text-align: center;
+        position: relative;
+    }
+
+    .professional-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+    }
+
+    .family-header {
+        background: linear-gradient(135deg, var(--info-color) 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .assessment-icon {
+        font-size: 3.5em;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .assessment-title {
+        font-size: 1.8em;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .assessment-description {
+        font-size: 1em;
+        opacity: 0.9;
+        line-height: 1.4;
+    }
+
+    .assessment-content {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .assessment-features {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+        text-align: left;
+    }
+
+    .assessment-features li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.95em;
+    }
+
+    .assessment-features li:last-child {
+        border-bottom: none;
+    }
+
+    .feature-icon {
+        font-size: 1.1em;
+        width: 20px;
+        text-align: center;
+        color: var(--primary-color);
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        text-decoration: none;
+        color: white;
+    }
+
+    .family-cta {
+        background: linear-gradient(135deg, var(--info-color) 0%, #00f2fe 100%);
+    }
+
+    .family-cta:hover {
+        box-shadow: 0 6px 20px rgba(23, 162, 184, 0.3);
+    }
+
+    /* Platform Features Section */
+    .platform-features {
+        background: var(--light-color);
+        margin: 40px -40px;
+        padding: 40px;
+        border-radius: 0;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .feature-icon-large {
+        font-size: 2.5em;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .feature-title {
+        font-size: 1.3em;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 10px;
+    }
+
+    .feature-description {
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .feature-status {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+
+    .status-available {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-coming-soon {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-beta {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        background: white;
+        margin: 40px -40px;
+        padding: 40px;
+        border-radius: 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .stat-card {
+        background: var(--light-color);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        text-align: center;
+        border: 1px solid var(--border-color);
+    }
+
+    .stat-number {
+        font-size: 2.5em;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        font-size: 1em;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    /* ML Outcomes Section */
+    .ml-section {
+        margin: 40px -40px -40px -40px;
+        padding: 40px;
+        background: var(--light-color);
+        border-radius: 0 0 15px 15px;
+    }
+
+    .ml-title {
+        font-size: 2em;
+        color: var(--text-color);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .ml-description {
+        font-size: 1.1em;
+        color: var(--text-muted);
+        text-align: center;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .training-results-summary {
+        background: white;
+        border: 2px solid var(--primary-color);
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .training-results-summary h3 {
+        text-align: center;
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+    }
+
+    .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .result-card {
+        background: var(--light-color);
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .result-card.enhanced {
+        border-color: var(--success-color);
+        background: linear-gradient(135deg, #f8fff8 0%, #f0f8f0 100%);
+    }
+
+    .result-card.original {
+        border-color: var(--text-muted);
+        background: linear-gradient(135deg, var(--light-color) 0%, #e9ecef 100%);
+    }
+
+    .result-card h4 {
+        margin-bottom: 12px;
+        color: var(--text-color);
+        font-size: 1.1em;
+    }
+
+    .metrics {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .metric {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 10px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 4px;
+        font-size: 0.85em;
+    }
+
+    .metric-label {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .metric-value {
+        font-weight: bold;
+        color: var(--text-color);
+    }
+
+    .metric.best-accuracy {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border: 1px solid var(--warning-color);
+        font-weight: bold;
+    }
+
+    .metric.best-accuracy .metric-label,
+    .metric.best-accuracy .metric-value {
+        color: #856404;
+    }
+
+    .improvement-summary {
+        background: linear-gradient(135deg, #e8f4fd 0%, #f0f8ff 100%);
+        border: 1px solid var(--info-color);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .improvement-summary h4 {
+        color: var(--text-color);
+        margin-bottom: 15px;
+        font-size: 1.2em;
+    }
+
+    .improvements {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+    }
+
+    .improvement-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 10px;
+        border-radius: 4px;
+        font-size: 0.85em;
+    }
+
+    .improvement-icon {
+        font-size: 1.1em;
+    }
+
+    .improvement-text {
+        color: var(--text-color);
+    }
+
+    .ml-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .ml-link {
+        display: block;
+        padding: 12px 20px;
+        background: white;
+        color: var(--text-color);
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 1em;
+        font-weight: 500;
+        transition: all 0.2s;
+        border: 1px solid var(--border-color);
+    }
+
+    .ml-link:hover {
+        background: var(--primary-color);
+        color: white;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    .section-title {
+        font-size: 2.2em;
+        color: var(--text-color);
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .section-description {
+        font-size: 1.1em;
+        color: var(--text-muted);
+        text-align: center;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    /* Mini Dashboard Section */
+    .mini-dashboard-section {
+        background: var(--light-color);
+        padding: 40px 20px;
+        margin: 40px -40px;
+        border-radius: 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px 20px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-icon {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+        color: var(--primary-color);
+    }
+
+    .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: var(--text-color);
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        font-size: 1em;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1em;
+        }
+
+        .journey-steps {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .assessment-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .results-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .improvements {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-cta {
+            display: block;
+            margin: 10px 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1 class="hero-title">🏥 CareDecision Pro</h1>
+    <p class="hero-subtitle">
+        The comprehensive caregiving support platform that helps families navigate the entire caregiving journey - from early assessment to daily management to ongoing support. Powered by AI with 99.7% accuracy. Free to use with referral-based partnerships.
+    </p>
+    <div>
+        <a href="/professional-assessment" class="hero-cta">🩺 Professional Assessment</a>
+        <a href="/family-assessment" class="hero-cta">👨‍👩‍👧‍👦 Family Assessment</a>
+    </div>
+</div>
+
+<!-- Mini Dashboard Section -->
+<div class="mini-dashboard-section">
+    <div class="container">
+        <h2 class="section-title">Platform Statistics</h2>
+        <p class="section-description">
+            Join thousands of families and healthcare professionals using CareDecision Pro
+        </p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number" id="total-users">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👤</div>
+                <div class="stat-number" id="total-patients">0</div>
+                <div class="stat-label">Patients Helped</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number" id="total-assessments">0</div>
+                <div class="stat-label">Assessments Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-number" id="this-month-assessments">0</div>
+                <div class="stat-label">This Month</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Caregiving Journey Section -->
+<div class="journey-section">
+    <h2 class="section-title">Your Complete Caregiving Journey</h2>
+    <p class="section-description">
+        From early warning signs to ongoing support, we're here for every step of your caregiving journey
+    </p>
+    
+    <div class="journey-steps">
+        <div class="journey-step">
+            <div class="step-number">1</div>
+            <span class="step-icon">🔍</span>
+            <h3 class="step-title">Early Assessment</h3>
+            <p class="step-description">Identify care needs early with our AI-powered assessment tools</p>
+            <ul class="step-features">
+                <li>AI-powered care assessment (99.7% accuracy)</li>
+                <li>Early warning signs detection</li>
+                <li>Family readiness evaluation</li>
+                <li>Risk assessment and scoring</li>
+            </ul>
+        </div>
+
+        <div class="journey-step">
+            <div class="step-number">2</div>
+            <span class="step-icon">📋</span>
+            <h3 class="step-title">Preparation & Planning</h3>
+            <p class="step-description">Get organized with legal documents and emergency planning</p>
+            <ul class="step-features">
+                <li>Legal document generation</li>
+                <li>Emergency planning tools</li>
+                <li>Resource connections</li>
+                <li>Financial planning guidance</li>
+            </ul>
+        </div>
+
+        <div class="journey-step">
+            <div class="step-number">3</div>
+            <span class="step-icon">🏠</span>
+            <h3 class="step-title">Daily Management</h3>
+            <p class="step-description">Coordinate care and keep family informed with our management tools</p>
+            <ul class="step-features">
+                <li>Care coordination dashboard</li>
+                <li>Family communication tools</li>
+                <li>Medication tracking</li>
+                <li>Appointment management</li>
+            </ul>
+        </div>
+
+        <div class="journey-step">
+            <div class="step-number">4</div>
+            <span class="step-icon">🔄</span>
+            <h3 class="step-title">Transition Support</h3>
+            <p class="step-description">Navigate care transitions with confidence and support</p>
+            <ul class="step-features">
+                <li>AI-powered facility matching</li>
+                <li>Transition planning tools</li>
+                <li>Cost analysis and comparison</li>
+                <li>Expert consultation access</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Assessment Tools Section -->
+<div>
+    <h2 class="section-title">Start Your Assessment</h2>
+    <p class="section-description">
+        Choose the assessment that best fits your needs - whether you're a healthcare professional or a family member seeking guidance.
+    </p>
+    
+    <div class="assessment-grid">
+        <a href="/professional-assessment" class="assessment-card">
+            <div class="assessment-header professional-header">
+                <span class="assessment-icon">🩺</span>
+                <h3 class="assessment-title">Professional Assessment</h3>
+                <p class="assessment-description">Clinical assessment tool for healthcare professionals using standardized medical scales</p>
+            </div>
+            <div class="assessment-content">
+                <ul class="assessment-features">
+                    <li>
+                        <span class="feature-icon">📊</span>
+                        <span>Standardized medical assessments (MMSE, MoCA, ADL, IADL)</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">🔬</span>
+                        <span>Dual AI model comparison for enhanced accuracy</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">📋</span>
+                        <span>Comprehensive clinical recommendations</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">💾</span>
+                        <span>Assessment data saved to database</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">🎯</span>
+                        <span>99.7% prediction accuracy</span>
+                    </li>
+                </ul>
+                <div class="cta-button">Start Professional Assessment</div>
+            </div>
+        </a>
+
+        <a href="/family-assessment" class="assessment-card">
+            <div class="assessment-header family-header">
+                <span class="assessment-icon">👨‍👩‍👧‍👦</span>
+                <h3 class="assessment-title">Family Assessment</h3>
+                <p class="assessment-description">Family-friendly assessment tool for caregivers and family members</p>
+            </div>
+            <div class="assessment-content">
+                <ul class="assessment-features">
+                    <li>
+                        <span class="feature-icon">💬</span>
+                        <span>Simple, conversational interface</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">🏠</span>
+                        <span>Home-based observation questions</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">🤖</span>
+                        <span>AI-powered care recommendations</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">📱</span>
+                        <span>Mobile-friendly design</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">💡</span>
+                        <span>Immediate actionable insights</span>
+                    </li>
+                </ul>
+                <div class="cta-button family-cta">Start Family Assessment</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Platform Features Section -->
+<div class="platform-features">
+    <h2 class="section-title">Platform Features</h2>
+    <p class="section-description">
+        Everything you need to manage the complete caregiving journey in one comprehensive platform
+    </p>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <span class="feature-icon-large">📊</span>
+            <h3 class="feature-title">AI Assessment Engine</h3>
+            <p class="feature-description">Advanced machine learning with 99.7% accuracy for care placement predictions</p>
+            <span class="feature-status status-available">Available Now</span>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon-large">📋</span>
+            <h3 class="feature-title">Legal Document Generation</h3>
+            <p class="feature-description">Generate state-specific legal documents including power of attorney and advance directives</p>
+            <span class="feature-status status-coming-soon">Coming Soon</span>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon-large">🏠</span>
+            <h3 class="feature-title">Care Coordination Hub</h3>
+            <p class="feature-description">Manage appointments, medications, and coordinate with multiple care providers</p>
+            <span class="feature-status status-coming-soon">Coming Soon</span>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon-large">👨‍👩‍👧‍👦</span>
+            <h3 class="feature-title">Family Communication</h3>
+            <p class="feature-description">Shared calendars, document sharing, and progress updates for family coordination</p>
+            <span class="feature-status status-coming-soon">Coming Soon</span>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon-large">🏥</span>
+            <h3 class="feature-title">Facility Matching</h3>
+            <p class="feature-description">AI-powered facility matching with reviews, ratings, and cost comparisons</p>
+            <span class="feature-status status-beta">Beta</span>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon-large">📚</span>
+            <h3 class="feature-title">Educational Resources</h3>
+            <p class="feature-description">Comprehensive guides, expert advice, and support group connections</p>
+            <span class="feature-status status-coming-soon">Coming Soon</span>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <h2 class="section-title">Why Choose CareDecision Pro?</h2>
+    <p class="section-description">
+        Our comprehensive platform combines clinical expertise with advanced technology to support your entire caregiving journey.
+    </p>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">99.7%</div>
+            <div class="stat-label">Prediction Accuracy</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100K+</div>
+            <div class="stat-label">Training Records</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Journey Stages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">Free</div>
+            <div class="stat-label">Always Free to Use</div>
+        </div>
+    </div>
+</div>
+
+<!-- ML Outcomes Section -->
+<div class="ml-section">
+    <h2 class="ml-title">🤖 Machine Learning Outcomes</h2>
+    <p class="ml-description">
+        Explore our AI model development process and datasets used for care placement predictions
+    </p>
+
+    <div class="training-results-summary">
+        <h3>📊 Training Results Comparison</h3>
+        <div class="results-grid">
+            <div class="result-card enhanced">
+                <h4>🚀 Enhanced Model (v2.0)</h4>
+                <div class="metrics">
+                    <div class="metric">
+                        <span class="metric-label">Training Data:</span>
+                        <span class="metric-value">100,000 records</span>
+                    </div>
+                    <div class="metric best-accuracy">
+                        <span class="metric-label">Best Accuracy:</span>
+                        <span class="metric-value">99.7%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Best Classifier:</span>
+                        <span class="metric-value">Gradient Boosting</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">XGBoost Accuracy:</span>
+                        <span class="metric-value">99.6%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Average Accuracy:</span>
+                        <span class="metric-value">91.4%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card original">
+                <h4>📊 Original Model (v1.0)</h4>
+                <div class="metrics">
+                    <div class="metric">
+                        <span class="metric-label">Training Data:</span>
+                        <span class="metric-value">15,000 records</span>
+                    </div>
+                    <div class="metric best-accuracy">
+                        <span class="metric-label">Best Accuracy:</span>
+                        <span class="metric-value">97.8%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Best Classifier:</span>
+                        <span class="metric-value">XGBoost</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Gradient Boosting:</span>
+                        <span class="metric-value">97.4%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Average Accuracy:</span>
+                        <span class="metric-value">89.5%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="improvement-summary">
+            <h4>📈 Key Improvements in v2.0</h4>
+            <div class="improvements">
+                <div class="improvement-item">
+                    <span class="improvement-icon">🏆</span>
+                    <span class="improvement-text"><strong>+1.9%</strong> Best Accuracy (99.7% vs 97.8%)</span>
+                </div>
+                <div class="improvement-item">
+                    <span class="improvement-icon">🤖</span>
+                    <span class="improvement-text"><strong>Gradient Boosting</strong> outperforms XGBoost</span>
+                </div>
+                <div class="improvement-item">
+                    <span class="improvement-icon">📊</span>
+                    <span class="improvement-text"><strong>+1.9%</strong> Average Accuracy Improvement</span>
+                </div>
+                <div class="improvement-item">
+                    <span class="improvement-icon">🏠</span>
+                    <span class="improvement-text"><strong>+12.4%</strong> Independent Living (99.1% vs 86.7%)</span>
+                </div>
+                <div class="improvement-item">
+                    <span class="improvement-icon">🤝</span>
+                    <span class="improvement-text"><strong>+15.7%</strong> Assisted Living (99.2% vs 83.5%)</span>
+                </div>
+                <div class="improvement-item">
+                    <span class="improvement-icon">🧠</span>
+                    <span class="improvement-text"><strong>+36.7%</strong> Memory Care (90.7% vs 54.0%)</span>
+                </div>
+                <div class="improvement-item">
+                    <span class="improvement-icon">📈</span>
+                    <span class="improvement-text"><strong>6.7x</strong> More Training Data (100K vs 15K)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ml-links">
+        <a href="/carehome-ml/care_improved-v2.html" class="ml-link" target="_blank">
+            🤖 Enhanced ML Results - Jupyter HTML Format (v2.0)
+        </a>
+
+        <a href="/carehome-ml/care_improved-v2.ipynb" class="ml-link" download>
+            📓 Enhanced Jupyter Notebook (v2.0)
+        </a>
+
+        <a href="/carehome-ml/synthetic_carehome_data_100000-v2.csv" class="ml-link" download>
+            📊 Enhanced Dataset (100,000 records)
+        </a>
+
+        <a href="/readme" class="ml-link">
+            📖 Technical Documentation
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<script>
+    // Load global statistics for mini dashboard
+    async function loadGlobalStats() {
+        try {
+            console.log('Loading global stats...');
+            const response = await fetch('/api/method/care_placement.www.product.api.get_global_summary', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            console.log('Global stats response status:', response.status);
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Global stats response:', data);
+                
+                if (data.message && data.message.success) {
+                    const stats = data.message.data;
+                    console.log('Global stats data:', stats);
+                    
+                    // Update statistics with animation
+                    animateNumber('total-users', stats.total_users);
+                    animateNumber('total-patients', stats.total_patients);
+                    animateNumber('total-assessments', stats.total_assessments);
+                    animateNumber('this-month-assessments', stats.assessments_this_month);
+                } else {
+                    console.error('Global stats API returned error:', data);
+                }
+            } else {
+                console.error('Global stats API failed:', response.status);
+            }
+        } catch (error) {
+            console.error('Error loading global stats:', error);
+        }
+    }
+
+    // Animate number counting
+    function animateNumber(elementId, targetValue) {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+
+        const duration = 2000; // 2 seconds
+        const startValue = 0;
+        const increment = targetValue / (duration / 16); // 60fps
+        let currentValue = startValue;
+
+        const timer = setInterval(() => {
+            currentValue += increment;
+            if (currentValue >= targetValue) {
+                currentValue = targetValue;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(currentValue).toLocaleString();
+        }, 16);
+    }
+
+    // Load stats when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        loadGlobalStats();
+    });
+</script>
+{% endblock %}

@@ -122,7 +122,7 @@
                             <td>
                                 <div class="meeting-date">
                                     <i class="fas fa-calendar me-1"></i>
-                                    {{ frappe.format_date(meeting.meeting_date) }}
+                                    {{ frappe.utils.format_date(meeting.meeting_date) }}
                                 </div>
                             </td>
                             <td>
@@ -165,7 +165,7 @@
                                         <i class="fas fa-eye"></i> View
                                     </a>
                                     {% if meeting.status == 'Published' %}
-                                    <a href="/meetings/{{ meeting.name }}/download" class="btn btn-sm btn-outline-professional">
+                                    <a href="#" onclick="downloadMeetingPDF('{{ meeting.name }}')" class="btn btn-sm btn-outline-professional">
                                         <i class="fas fa-download"></i> Download
                                     </a>
                                     {% endif %}
@@ -224,7 +224,7 @@
                         <div class="meeting-info">
                             <p class="mb-2">
                                 <i class="fa fa-calendar mr-2"></i>
-                                <strong>Date:</strong> {{ frappe.format_date(next_meeting.meeting_date) }}
+                                <strong>Date:</strong> {{ frappe.utils.format_date(next_meeting.meeting_date) }}
                             </p>
                             <p class="mb-2">
                                 <i class="fa fa-clock-o mr-2"></i>
@@ -263,8 +263,58 @@
 <!-- Meetings CSS -->
 <link rel="stylesheet" href="/assets/community_app/css/meetings.css">
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
+        <script>
+        async function downloadMeetingPDF(meetingName) {
+            try {
+                // Get CSRF token from meta tag
+                const csrfTokenElement = document.querySelector('meta[name="csrf-token"]');
+                const csrfToken = csrfTokenElement ? csrfTokenElement.getAttribute('content') : '';
+                
+                // Prepare headers
+                const headers = {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Accept': 'application/json'
+                };
+                
+                if (csrfToken) {
+                    headers['X-Frappe-CSRF-Token'] = csrfToken;
+                }
+                
+                // Prepare form data
+                const formData = new URLSearchParams();
+                formData.append('meeting_name', meetingName);
+                
+                // Make the request
+                const response = await fetch('/api/method/community_app.www.api.download_meeting_pdf', {
+                    method: 'POST',
+                    headers: headers,
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    // Handle PDF download
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `${meetingName}_minutes.pdf`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                } else {
+                    const errorText = await response.text();
+                    console.error('PDF download failed:', response.status, errorText);
+                    alert('Failed to download PDF. Please try again.');
+                }
+                
+            } catch (error) {
+                console.error('Error downloading PDF:', error);
+                alert('Error downloading PDF. Please try again.');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
     // Meeting filter functionality
     const filterButtons = document.querySelectorAll('[data-filter]');
     const meetingItems = document.querySelectorAll('.meeting-item');

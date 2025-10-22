@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ frappe.session.csrf_token }}">
+    <title>New Assessment - CareDecision Pro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group input, 
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .prediction-badge {
+            background: #e8f4fd;
+            color: #3498db;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .confidence-score {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+            }
+
+            .form-container {
+                padding: 1rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="/product/" class="logo">
+                <i class="fas fa-brain"></i>
+                CareDecision Pro
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/product/">Dashboard</a></li>
+                    <li><a href="/product/assessments/" class="active">Assessments</a></li>
+                    <li><a href="/product/referrals/">Referrals</a></li>
+                    <li><a href="/professional-assessment">Original Assessment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">New Professional Assessment</h1>
+            <p class="page-subtitle">Complete assessment using standardized medical scales</p>
+        </div>
+
+        <form class="form-container" id="assessment-form">
+            <!-- Patient Information -->
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i>
+                    Patient Information
+                </h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patient_name">Patient Name *</label>
+                        <input type="text" id="patient_name" name="patient_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="18" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cognitive Assessment -->
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-brain"></i>
+                    Cognitive Assessment
+                </h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mmse_score">MMSE Score (0-30) *</label>
+                        <input type="number" id="mmse_score" name="mmse_score" min="0" max="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="moca_score">MoCA Score (0-30) *</label>
+                        <input type="number" id="moca_score" name="moca_score" min="0" max="30" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Functional Assessment -->
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-tasks"></i>
+                    Functional Assessment
+                </h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="adl_score">ADL Score (0-6) *</label>
+                        <input type="number" id="adl_score" name="adl_score" min="0" max="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="iadl_score">IADL Score (0-8) *</label>
+                        <input type="number" id="iadl_score" name="iadl_score" min="0" max="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobility">Mobility *</label>
+                        <select id="mobility" name="mobility" required>
+                            <option value="">Select Mobility Level</option>
+                            <option value="Independent">Independent</option>
+                            <option value="Cane">Uses Cane</option>
+                            <option value="Walker">Uses Walker</option>
+                            <option value="Wheelchair">Wheelchair</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fall_risk">Fall Risk *</label>
+                        <select id="fall_risk" name="fall_risk" required>
+                            <option value="">Select Fall Risk</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/product/assessments/" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <i class="fas fa-brain"></i>
+                    Generate Prediction
+                </button>
+            </div>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing patient data...</p>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-header">
+                <h2>Assessment Complete</h2>
+                <div class="prediction-badge" id="prediction-result">
+                    <!-- Prediction will be inserted here -->
+                </div>
+                <div class="confidence-score" id="confidence-score">
+                    <!-- Confidence will be inserted here -->
+                </div>
+            </div>
+            <div id="result-details">
+                <!-- Detailed results will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Form submission handler
+        document.getElementById('assessment-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('submit-btn').disabled = true;
+
+            try {
+                // Get form data
+                const formData = new FormData(e.target);
+                const assessmentData = {};
+
+                for (let [key, value] of formData.entries()) {
+                    assessmentData[key] = value;
+                }
+
+                // Add required fields for the API
+                assessmentData.gds_score = 5; // Default mood score
+                assessmentData.social_support = 'Medium'; // Default social support
+                assessmentData.living_situation = 'With Family'; // Default living situation
+                assessmentData.primary_diagnosis = 'Age-related decline'; // Default diagnosis
+                assessmentData.comorbidities = 2; // Default comorbidities
+
+                console.log('Sending assessment data:', assessmentData);
+
+                // Call the existing ML predictor API
+                const params = new URLSearchParams(assessmentData);
+                const response = await fetch('/api/method/care_placement.ml_predictor.predict_web_both_models?' + params.toString(), {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                console.log('Response status:', response.status);
+                const result = await response.json();
+                console.log('API response:', result);
+
+                if (!response.ok) {
+                    throw new Error(result.message || result.error || `HTTP error! status: ${response.status}`);
+                }
+
+                const data = result.message || result;
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Prediction failed');
+                }
+
+                // Save assessment to database
+                await saveAssessment(assessmentData, data);
+
+                // Display results
+                displayResults(data, assessmentData);
+
+            } catch (error) {
+                console.error('Assessment error:', error);
+                alert('Error: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submit-btn').disabled = false;
+            }
+        });
+
+        async function saveAssessment(assessmentData, predictionData) {
+            try {
+                // Use the v1 model result if available, otherwise use original
+                const prediction = predictionData.predictions?.v1?.result || predictionData.predictions?.original?.result || predictionData;
+
+                if (!prediction.success) {
+                    console.warn('Skipping save - prediction was not successful');
+                    return;
+                }
+
+                // Get CSRF token
+                const csrfTokenElement = document.querySelector('meta[name="csrf-token"]');
+                const csrfToken = csrfTokenElement ? csrfTokenElement.getAttribute('content') : '';
+
+                const headers = {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Accept': 'application/json'
+                };
+
+                if (csrfToken) {
+                    headers['X-Frappe-CSRF-Token'] = csrfToken;
+                }
+
+                const saveResponse = await fetch('/api/method/care_placement.care_placement.doctype.patient_assessment.patient_assessment.save_web_assessment', {
+                    method: 'POST',
+                    headers: headers,
+                    body: new URLSearchParams({
+                        'assessment_data': JSON.stringify(assessmentData),
+                        'assessment_type': 'product',
+                        'prediction_result': JSON.stringify(prediction)
+                    })
+                });
+
+                const saveResult = await saveResponse.json();
+                console.log('Save result:', saveResult);
+
+                if (saveResult.message && saveResult.message.success) {
+                    console.log('Assessment saved successfully:', saveResult.message.document_name);
+                    // Store the document name for later use
+                    window.lastAssessmentId = saveResult.message.document_name;
+                } else {
+                    console.warn('Save failed:', saveResult);
+                }
+
+            } catch (saveError) {
+                console.error('Failed to save assessment:', saveError);
+                // Don't throw error - continue with display even if save fails
+            }
+        }
+
+        function displayResults(data, assessmentData) {
+            // Use the v1 model result if available, otherwise use original
+            const prediction = data.predictions?.v1?.result || data.predictions?.original?.result || data;
+
+            if (!prediction.success) {
+                alert('Prediction failed: ' + (prediction.error || 'Unknown error'));
+                return;
+            }
+
+            // Update result display
+            document.getElementById('prediction-result').textContent = prediction.prediction.replace(/_/g, ' ');
+            document.getElementById('confidence-score').textContent = `Confidence: ${Math.round(prediction.confidence * 100)}%`;
+
+            // Create detailed results
+            const detailsHTML = `
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                    <h3 style="margin-top: 0; color: #333;">Patient Profile</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div><strong>Name:</strong> ${assessmentData.patient_name}</div>
+                        <div><strong>Age:</strong> ${assessmentData.age}</div>
+                        <div><strong>Gender:</strong> ${assessmentData.gender}</div>
+                        <div><strong>MMSE:</strong> ${assessmentData.mmse_score}/30</div>
+                        <div><strong>MoCA:</strong> ${assessmentData.moca_score}/30</div>
+                        <div><strong>ADL:</strong> ${assessmentData.adl_score}/6</div>
+                        <div><strong>IADL:</strong> ${assessmentData.iadl_score}/8</div>
+                        <div><strong>Mobility:</strong> ${assessmentData.mobility}</div>
+                        <div><strong>Fall Risk:</strong> ${assessmentData.fall_risk}</div>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                    <h3 style="margin-top: 0; color: #333;">Prediction Details</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Model Version:</strong> ${prediction.model_version || 'v1.0'}
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>All Probabilities:</strong>
+                    </div>
+                    <div style="display: grid; gap: 0.5rem;">
+                        ${Object.entries(prediction.probabilities || {})
+                            .sort((a, b) => b[1] - a[1])
+                            .map(([type, prob]) => `
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: white; border-radius: 4px;">
+                                    <span>${type.replace(/_/g, ' ')}</span>
+                                    <span style="font-weight: 600;">${Math.round(prob * 100)}%</span>
+                                </div>
+                            `).join('')}
+                    </div>
+                </div>
+
+                ${window.lastAssessmentId ? `
+                    <div style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center;">
+                        <i class="fas fa-check-circle"></i>
+                        Assessment saved successfully! ID: ${window.lastAssessmentId}
+                    </div>
+                ` : ''}
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/product/assessments/" class="btn btn-primary">
+                        <i class="fas fa-list"></i>
+                        Back to Assessments
+                    </a>
+                    <button onclick="window.print()" class="btn btn-outline" style="margin-left: 1rem;">
+                        <i class="fas fa-print"></i>
+                        Print Report
+                    </button>
+                    <button onclick="createNewAssessment()" class="btn btn-outline" style="margin-left: 1rem;">
+                        <i class="fas fa-plus"></i>
+                        New Assessment
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('result-details').innerHTML = detailsHTML;
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function createNewAssessment() {
+            // Reset the form
+            document.getElementById('assessment-form').reset();
+            document.getElementById('result').style.display = 'none';
+            window.lastAssessmentId = null;
+
+            // Scroll back to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

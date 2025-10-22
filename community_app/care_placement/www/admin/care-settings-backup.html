@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Placement Settings - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .settings-form {
+            padding: 40px;
+        }
+
+        .settings-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+
+        .settings-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-right: 15px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            background: #5a6268;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Care Placement Settings</h1>
+            <p>Configure system-wide settings for care placement predictions</p>
+        </div>
+
+        <div class="settings-form">
+            <div id="status-message" class="status-message"></div>
+
+            <form id="settingsForm">
+                <div class="settings-section">
+                    <h3>🤖 Model Settings</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="default_model_comparison">Default Model Display:</label>
+                            <select id="default_model_comparison" name="default_model_comparison">
+                                <option value="side_by_side">Side by Side Comparison</option>
+                                <option value="original_only">Original Model Only</option>
+                                <option value="v1_only">Enhanced Model Only</option>
+                                <option value="user_choice">Let User Choose</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="primary_model_preference">Primary Model for Saving:</label>
+                            <select id="primary_model_preference" name="primary_model_preference">
+                                <option value="v1">Enhanced Model (v1)</option>
+                                <option value="original">Original Model</option>
+                                <option value="highest_confidence">Highest Confidence</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show_confidence_scores" name="show_confidence_scores">
+                            <label for="show_confidence_scores">Show Confidence Scores</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show_model_versions" name="show_model_versions">
+                            <label for="show_model_versions">Show Model Version Info</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>📊 Display Settings</h3>
+                    <div class="form-grid">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show_clinical_recommendations" name="show_clinical_recommendations">
+                            <label for="show_clinical_recommendations">Show Clinical Recommendations</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show_patient_analysis" name="show_patient_analysis">
+                            <label for="show_patient_analysis">Show Patient Analysis</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show_next_steps" name="show_next_steps">
+                            <label for="show_next_steps">Show Next Steps</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show_agreement_analysis" name="show_agreement_analysis">
+                            <label for="show_agreement_analysis">Show Agreement Analysis</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>⚙️ System Settings</h3>
+                    <div class="form-grid">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="auto_save_assessments" name="auto_save_assessments">
+                            <label for="auto_save_assessments">Auto Save Assessments</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="enable_model_comparison" name="enable_model_comparison">
+                            <label for="enable_model_comparison">Enable Model Comparison</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="log_prediction_details" name="log_prediction_details">
+                            <label for="log_prediction_details">Log Detailed Predictions</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="enable_debug_mode" name="enable_debug_mode">
+                            <label for="enable_debug_mode">Enable Debug Mode</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="save-btn">💾 Save Settings</button>
+                    <button type="button" class="reset-btn" onclick="loadSettings()">🔄 Reset to Current</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Load settings on page load
+        document.addEventListener('DOMContentLoaded', loadSettings);
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('/api/method/care_placement.care_placement.doctype.care_settings.care_settings.get_care_settings');
+                const result = await response.json();
+                
+                if (result.message && result.message.success) {
+                    const settings = result.message.settings;
+                    populateForm(settings);
+                    showMessage('Settings loaded successfully', 'success');
+                } else {
+                    // Initialize with defaults if no settings exist
+                    await initializeSettings();
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+                showMessage('Error loading settings: ' + error.message, 'error');
+            }
+        }
+
+        async function initializeSettings() {
+            try {
+                const response = await fetch('/api/method/care_placement.care_placement.doctype.care_settings.care_settings.initialize_care_settings', {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                if (result.message && result.message.success) {
+                    loadSettings(); // Reload after initialization
+                }
+            } catch (error) {
+                console.error('Error initializing settings:', error);
+            }
+        }
+
+        function populateForm(settings) {
+            // Populate select fields
+            document.getElementById('default_model_comparison').value = settings.default_model_comparison || 'side_by_side';
+            document.getElementById('primary_model_preference').value = settings.primary_model_preference || 'v1';
+            
+            // Populate checkboxes
+            const checkboxFields = [
+                'show_confidence_scores', 'show_model_versions', 'show_clinical_recommendations',
+                'show_patient_analysis', 'show_next_steps', 'show_agreement_analysis',
+                'auto_save_assessments', 'enable_model_comparison', 'log_prediction_details', 'enable_debug_mode'
+            ];
+            
+            checkboxFields.forEach(field => {
+                const checkbox = document.getElementById(field);
+                if (checkbox) {
+                    checkbox.checked = settings[field] || false;
+                }
+            });
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const settings = {};
+            
+            // Get select values
+            settings.default_model_comparison = formData.get('default_model_comparison');
+            settings.primary_model_preference = formData.get('primary_model_preference');
+            
+            // Get checkbox values
+            const checkboxFields = [
+                'show_confidence_scores', 'show_model_versions', 'show_clinical_recommendations',
+                'show_patient_analysis', 'show_next_steps', 'show_agreement_analysis',
+                'auto_save_assessments', 'enable_model_comparison', 'log_prediction_details', 'enable_debug_mode'
+            ];
+            
+            checkboxFields.forEach(field => {
+                settings[field] = document.getElementById(field).checked;
+            });
+            
+            try {
+                const response = await fetch('/api/method/care_placement.care_placement.doctype.care_settings.care_settings.update_care_settings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(settings)
+                });
+                
+                const result = await response.json();
+                
+                if (result.message && result.message.success) {
+                    showMessage('Settings saved successfully!', 'success');
+                } else {
+                    showMessage('Error saving settings: ' + (result.message.message || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                showMessage('Error saving settings: ' + error.message, 'error');
+            }
+        });
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('status-message');
+            messageDiv.textContent = message;
+            messageDiv.className = `status-message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

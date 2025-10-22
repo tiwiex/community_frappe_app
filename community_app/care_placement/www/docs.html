@@ -1,0 +1,712 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}CareDecision Pro - Technical Documentation{% endblock %}
+
+{% block additional_css %}
+<style>
+    .docs-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .docs-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .docs-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+    }
+
+    .docs-header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    .docs-section {
+        background: white;
+        margin: 30px 0;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .docs-section h2 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.8em;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 10px;
+    }
+
+    .docs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 25px 0;
+    }
+
+    .doc-card {
+        background: var(--light-color);
+        padding: 25px;
+        border-radius: 12px;
+        border: 2px solid var(--border-color);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        cursor: pointer;
+    }
+
+    .doc-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+    }
+
+    .doc-icon {
+        font-size: 3em;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .doc-title {
+        font-size: 1.4em;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 10px;
+    }
+
+    .doc-description {
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .doc-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9em;
+        color: var(--text-muted);
+    }
+
+    .doc-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-draft {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .auth-required {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .auth-required h3 {
+        margin-bottom: 15px;
+        font-size: 1.4em;
+    }
+
+    .auth-required p {
+        margin-bottom: 20px;
+        opacity: 0.9;
+    }
+
+    .auth-btn {
+        display: inline-block;
+        background: white;
+        color: #ff6b6b;
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .auth-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        text-decoration: none;
+        color: #ff6b6b;
+    }
+
+    .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .feature-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .feature-list li:last-child {
+        border-bottom: none;
+    }
+
+    .feature-list li:before {
+        content: "✓";
+        color: var(--success-color);
+        font-weight: bold;
+    }
+
+    /* Markdown Content Styles */
+    .markdown-content {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin: 30px 0;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .markdown-content h1 {
+        color: var(--text-color);
+        font-size: 2.2em;
+        margin-bottom: 20px;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 10px;
+        text-align: left;
+    }
+
+    .markdown-content h2 {
+        color: var(--text-color);
+        font-size: 1.8em;
+        margin: 30px 0 15px 0;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 8px;
+        text-align: left;
+    }
+
+    .markdown-content h3 {
+        color: var(--primary-color);
+        font-size: 1.4em;
+        margin: 25px 0 10px 0;
+        text-align: left;
+    }
+
+    .markdown-content h4 {
+        color: var(--text-color);
+        font-size: 1.2em;
+        margin: 20px 0 10px 0;
+        text-align: left;
+    }
+
+    .markdown-content p {
+        margin-bottom: 15px;
+        color: var(--text-color);
+        text-align: left;
+    }
+
+    .markdown-content ul, .markdown-content ol {
+        margin: 15px 0;
+        padding-left: 30px;
+    }
+
+    .markdown-content li {
+        margin-bottom: 8px;
+        color: var(--text-color);
+    }
+
+    .markdown-content code {
+        background: var(--light-color);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+        color: var(--primary-color);
+    }
+
+    .markdown-content pre {
+        background: #f8f9fa;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        overflow-x: auto;
+        margin: 20px 0;
+    }
+
+    .markdown-content pre code {
+        background: none;
+        padding: 0;
+        color: var(--text-color);
+    }
+
+    .markdown-content blockquote {
+        border-left: 4px solid var(--primary-color);
+        padding-left: 20px;
+        margin: 20px 0;
+        font-style: italic;
+        color: var(--text-muted);
+    }
+
+    .markdown-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .markdown-content th {
+        background: var(--primary-color);
+        color: white;
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .markdown-content td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .markdown-content tr:nth-child(even) {
+        background: var(--light-color);
+    }
+
+    .markdown-content a {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+    .markdown-content a:hover {
+        text-decoration: underline;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+    }
+
+    .loading::after {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid var(--border-color);
+        border-radius: 50%;
+        border-top-color: var(--primary-color);
+        animation: spin 1s ease-in-out infinite;
+        margin-left: 10px;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+        .docs-header h1 {
+            font-size: 2em;
+        }
+
+        .docs-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .markdown-content {
+            padding: 20px;
+        }
+
+        .markdown-content h1 {
+            font-size: 1.8em;
+        }
+
+        .markdown-content h2 {
+            font-size: 1.5em;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="docs-container">
+    {% if frappe.session.user == 'Guest' %}
+    <!-- Authentication Required Section -->
+    <div class="auth-required">
+        <h3>🔐 Authentication Required</h3>
+        <p>This documentation is only available to authenticated users. Please log in to access technical documentation, implementation plans, and specifications.</p>
+        <a href="/app" class="auth-btn">🔑 Login to Access</a>
+    </div>
+    {% else %}
+    <!-- Documentation Content for Authenticated Users -->
+    <div class="docs-header">
+        <h1>📚 CareDecision Pro Documentation</h1>
+        <p>Complete care home referral system with AI assessments, location-based matching, and automated workflow management</p>
+        <p style="font-size: 1em; opacity: 0.8; margin-top: 15px;">
+            🎯 <strong>Current Status:</strong> Production-ready referral system with 20+ Texas care facilities
+        </p>
+    </div>
+
+    <div class="docs-section">
+        <h2>📋 Implementation & Planning</h2>
+        <div class="docs-grid">
+            <div class="doc-card" onclick="loadMarkdown('/docs/IMPLEMENTATION_PLAN.md', 'Implementation Plan')" style="cursor: pointer;">
+                <span class="doc-icon">📋</span>
+                <h3 class="doc-title">Implementation Plan</h3>
+                <p class="doc-description">Comprehensive 28-week roadmap for transforming CareDecision Pro into a complete caregiving support platform. Includes phases, timelines, and success metrics.</p>
+                <div class="doc-meta">
+                    <span>28 weeks, 6 phases</span>
+                    <span class="doc-status status-active">Active</span>
+                </div>
+            </div>
+
+            <div class="doc-card" onclick="loadMarkdown('/docs/TECHNICAL_SPECIFICATIONS.md', 'Technical Specifications')" style="cursor: pointer;">
+                <span class="doc-icon">🔧</span>
+                <h3 class="doc-title">Technical Specifications</h3>
+                <p class="doc-description">Detailed technical requirements, database schema, API endpoints, and frontend component specifications for Phase 2 development.</p>
+                <div class="doc-meta">
+                    <span>Database, APIs, UI</span>
+                    <span class="doc-status status-active">Active</span>
+                </div>
+            </div>
+
+            <div class="doc-card" onclick="loadMarkdown('/docs/PRODUCT_REQUIREMENTS_DOCUMENT.md', 'Product Requirements Document')" style="cursor: pointer;">
+                <span class="doc-icon">📊</span>
+                <h3 class="doc-title">Product Requirements Document</h3>
+                <p class="doc-description">Complete PRD outlining the vision, market analysis, user personas, and feature requirements for the comprehensive caregiving platform.</p>
+                <div class="doc-meta">
+                    <span>Vision, Market, Features</span>
+                    <span class="doc-status status-active">Active</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🚀</span>
+                <h3 class="doc-title">User Guide</h3>
+                <p class="doc-description">Step-by-step guide for using the referral system: assessments → recommendations → referrals → tracking.</p>
+                <div class="doc-meta">
+                    <span>User Journey, Workflow</span>
+                    <span class="doc-status status-active">Live</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="docs-section">
+        <h2>🏥 Care Referral System</h2>
+        <div class="docs-grid">
+            <div class="doc-card">
+                <span class="doc-icon">📋</span>
+                <h3 class="doc-title">Referral Workflow</h3>
+                <p class="doc-description">Complete end-to-end referral process from assessment to care home placement with automated notifications.</p>
+                <div class="doc-meta">
+                    <span>Assessment → Recommendation → Referral</span>
+                    <span class="doc-status status-active">Live</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🗺️</span>
+                <h3 class="doc-title">Location-Based Matching</h3>
+                <p class="doc-description">ZIP code-based care home recommendations with interactive maps showing relative locations and distances.</p>
+                <div class="doc-meta">
+                    <span>Leaflet.js, Geospatial</span>
+                    <span class="doc-status status-active">Live</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">📧</span>
+                <h3 class="doc-title">Automated Notifications</h3>
+                <p class="doc-description">Email notifications to care homes with detailed patient information and assessment results.</p>
+                <div class="doc-meta">
+                    <span>Email Templates, Automation</span>
+                    <span class="doc-status status-active">Live</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="docs-section">
+        <h2>🏗️ Technical Architecture</h2>
+        <div class="docs-grid">
+            <div class="doc-card">
+                <span class="doc-icon">🏛️</span>
+                <h3 class="doc-title">Frappe Framework</h3>
+                <p class="doc-description">Built on Frappe framework with custom DocTypes: Care Patient Profile, Patient Assessment, Care Home, and Care Referral.</p>
+                <div class="doc-meta">
+                    <span>Python, MariaDB, Jinja2</span>
+                    <span class="doc-status status-active">Production</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🗺️</span>
+                <h3 class="doc-title">Mapping Integration</h3>
+                <p class="doc-description">Leaflet.js with OpenStreetMap for interactive maps, geospatial calculations using Haversine formula for distance matching.</p>
+                <div class="doc-meta">
+                    <span>Leaflet.js, OpenStreetMap</span>
+                    <span class="doc-status status-active">Live</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🤖</span>
+                <h3 class="doc-title">AI Assessment Models</h3>
+                <p class="doc-description">Dual ML models for professional and family assessments with intelligent scoring and care level predictions.</p>
+                <div class="doc-meta">
+                    <span>ML, Python, Scikit-learn</span>
+                    <span class="doc-status status-active">Production</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="docs-section">
+        <h2>🏗️ Development Resources</h2>
+        <div class="docs-grid">
+            <div class="doc-card">
+                <span class="doc-icon">📋</span>
+                <h3 class="doc-title">DocType Schema</h3>
+                <p class="doc-description">Complete database schema including Care Patient Profile, Patient Assessment, Care Home, and Care Referral with field definitions.</p>
+                <div class="doc-meta">
+                    <span>Database, Schema, Fields</span>
+                    <span class="doc-status status-active">Available</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🔒</span>
+                <h3 class="doc-title">Security & Compliance</h3>
+                <p class="doc-description">HIPAA compliance guidelines, data protection measures, CSRF protection, and role-based access control.</p>
+                <div class="doc-meta">
+                    <span>HIPAA, CSRF, Permissions</span>
+                    <span class="doc-status status-active">Implemented</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">📱</span>
+                <h3 class="doc-title">API Documentation</h3>
+                <p class="doc-description">Complete API reference with 25+ endpoints for assessments, patient management, care home recommendations, and referrals.</p>
+                <div class="doc-meta">
+                    <span>REST APIs, 25+ Endpoints</span>
+                    <span class="doc-status status-active">Live</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="docs-section">
+        <h2>📈 Current Implementation Status</h2>
+        <div class="feature-list">
+            <li><strong>✅ Phase 1 - Core Assessment System:</strong> Professional & Family assessments with AI predictions</li>
+            <li><strong>✅ User Authentication & Registration:</strong> Complete user management system</li>
+            <li><strong>✅ Patient Profile Management:</strong> Add, edit, and manage patient information with address data</li>
+            <li><strong>✅ Assessment Dashboard:</strong> View assessment history and results</li>
+            <li><strong>✅ Care Home Database:</strong> Comprehensive Texas care facility database</li>
+            <li><strong>✅ Location-Based Recommendations:</strong> ZIP code-based care home matching</li>
+            <li><strong>✅ Interactive Map Integration:</strong> Leaflet.js maps showing care home locations</li>
+            <li><strong>✅ Admin Dashboard:</strong> Care coordinator view with patient management</li>
+            <li><strong>✅ Care Referral System:</strong> Complete referral workflow with email notifications</li>
+            <li><strong>✅ PDF Report Generation:</strong> Assessment reports and email integration</li>
+            <li><strong>🔄 Phase 2 - Advanced Features:</strong> Care coordination hub enhancement (In Progress)</li>
+            <li><strong>📋 Phase 3 - Legal Documents:</strong> Legal document generation (Planned)</li>
+            <li><strong>📋 Phase 4 - Family Communication:</strong> Advanced family communication tools (Planned)</li>
+        </div>
+    </div>
+
+    <div class="docs-section">
+        <h2>🎯 System Capabilities & Metrics</h2>
+        <div class="docs-grid">
+            <div class="doc-card">
+                <span class="doc-icon">🏥</span>
+                <h3 class="doc-title">Care Home Network</h3>
+                <p class="doc-description">20+ real Texas care facilities with detailed information, ratings, and services. Covers Houston, Sugar Land, Austin, Dallas, and surrounding areas.</p>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🤖</span>
+                <h3 class="doc-title">AI Assessment Engine</h3>
+                <p class="doc-description">Dual assessment models (Professional & Family) with 99.7% prediction accuracy for care level recommendations.</p>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">📋</span>
+                <h3 class="doc-title">Referral Processing</h3>
+                <p class="doc-description">Automated referral system with instant notifications, form collection, and status tracking for seamless care coordination.</p>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">🗺️</span>
+                <h3 class="doc-title">Geospatial Matching</h3>
+                <p class="doc-description">Distance-based recommendations with progressive search radius expansion and interactive map visualization.</p>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">👨‍⚕️</span>
+                <h3 class="doc-title">Role-Based Access</h3>
+                <p class="doc-description">Multi-role system supporting patients, families, care coordinators, and administrators with appropriate permissions.</p>
+            </div>
+
+            <div class="doc-card">
+                <span class="doc-icon">📊</span>
+                <h3 class="doc-title">Analytics Dashboard</h3>
+                <p class="doc-description">Comprehensive dashboards for users and administrators with real-time data, statistics, and management tools.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Markdown Content Display Area -->
+    <div id="markdown-content" class="markdown-content" style="display: none;">
+        <div class="loading">Loading documentation...</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<!-- Marked.js for Markdown parsing -->
+<script src="https://unpkg.com/marked@4.3.0/marked.min.js"></script>
+<script>
+    // Fallback if CDN fails
+    if (typeof marked === 'undefined') {
+        console.log('Primary CDN failed, trying backup...');
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js';
+        document.head.appendChild(script);
+    }
+
+    // Wait for marked.js to load
+    function initializeMarkdown() {
+        if (typeof marked === 'undefined') {
+            console.error('Marked.js not loaded, retrying...');
+            setTimeout(initializeMarkdown, 100);
+            return;
+        }
+
+        // Configure marked.js options
+        marked.setOptions({
+            breaks: true,
+            gfm: true,
+            headerIds: true,
+            mangle: false
+        });
+
+        // Test that JavaScript is loaded
+        console.log('Markdown documentation system loaded');
+        console.log('Marked.js version:', marked.version);
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeMarkdown);
+    } else {
+        initializeMarkdown();
+    }
+
+    // Function to load and render markdown files
+    async function loadMarkdown(filePath, title) {
+        console.log('Loading markdown:', filePath, title); // Debug log
+        
+        // Check if marked.js is available
+        if (typeof marked === 'undefined') {
+            console.error('Marked.js not available');
+            const contentDiv = document.getElementById('markdown-content');
+            if (contentDiv) {
+                contentDiv.style.display = 'block';
+                contentDiv.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h3>Error Loading Documentation</h3>
+                        <p>Markdown parser not available. Please refresh the page and try again.</p>
+                        <button onclick="closeMarkdown()" style="background: var(--primary-color); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+                            Back to Documentation
+                        </button>
+                    </div>
+                `;
+            }
+            return;
+        }
+        
+        const contentDiv = document.getElementById('markdown-content');
+        if (!contentDiv) {
+            console.error('Content div not found!');
+            return;
+        }
+        
+        contentDiv.style.display = 'block';
+        contentDiv.innerHTML = '<div class="loading">Loading ' + title + '...</div>';
+
+        try {
+            console.log('Fetching file:', filePath); // Debug log
+            
+            // Fetch the markdown file
+            const response = await fetch(filePath);
+            console.log('Response status:', response.status); // Debug log
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const markdownText = await response.text();
+            console.log('Markdown content length:', markdownText.length); // Debug log
+            
+            // Convert markdown to HTML
+            const htmlContent = marked.parse(markdownText);
+            
+            // Display the rendered content
+            contentDiv.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <button onclick="closeMarkdown()" style="background: var(--primary-color); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-bottom: 20px;">
+                        ← Back to Documentation
+                    </button>
+                    <h1>${title}</h1>
+                </div>
+                ${htmlContent}
+            `;
+            
+            // Scroll to the content
+            contentDiv.scrollIntoView({ behavior: 'smooth' });
+            
+        } catch (error) {
+            console.error('Error loading markdown:', error);
+            contentDiv.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <h3>Error Loading Documentation</h3>
+                    <p>Unable to load ${title}. Error: ${error.message}</p>
+                    <p>File path: ${filePath}</p>
+                    <button onclick="closeMarkdown()" style="background: var(--primary-color); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;">
+                        Back to Documentation
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    // Function to close markdown content
+    function closeMarkdown() {
+        const contentDiv = document.getElementById('markdown-content');
+        contentDiv.style.display = 'none';
+        contentDiv.innerHTML = '<div class="loading">Loading documentation...</div>';
+        
+        // Scroll back to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+{% endblock %} 

@@ -1,0 +1,815 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Patient Details - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .patient-details-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .page-header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    .patient-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+    }
+
+    .info-card h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .info-item {
+        background: var(--light-color);
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: var(--text-color);
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background: var(--secondary-color);
+        border-color: var(--secondary-color);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-secondary {
+        background: var(--light-color);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background: white;
+        border-color: var(--primary-color);
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+        border-color: #218838;
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+        border-color: #dc3545;
+    }
+
+    .btn-danger:hover {
+        background: #c82333;
+        border-color: #c82333;
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Assessment History Section */
+    .assessment-history-section {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .assessment-history-section h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+    }
+
+    .assessment-item {
+        background: var(--light-color);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .assessment-item:hover {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+
+    .assessment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .assessment-info {
+        flex: 1;
+    }
+
+    .assessment-date {
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+
+    .assessment-result {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 5px;
+    }
+
+    .assessment-confidence {
+        font-size: 0.9em;
+        color: var(--success-color);
+        font-weight: 500;
+    }
+
+    .assessment-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 15px 0;
+        padding: 15px;
+        background: white;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+    }
+
+    .detail-item {
+        text-align: center;
+    }
+
+    .detail-label {
+        font-size: 0.8em;
+        color: var(--text-muted);
+        margin-bottom: 3px;
+    }
+
+    .detail-value {
+        font-size: 1em;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .assessment-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .assessment-actions .action-btn {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+
+    .empty-assessments {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+    }
+
+    .empty-assessments h4 {
+        margin-bottom: 10px;
+        color: var(--text-color);
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        background: var(--light-color);
+        color: var(--text-color);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+        margin-bottom: 20px;
+    }
+
+    .back-btn:hover {
+        background: white;
+        border-color: var(--primary-color);
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    @media (max-width: 768px) {
+        .patient-info-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .assessment-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .assessment-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="patient-details-container">
+    <a href="/dashboard" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-header">
+        <h1 id="patient-name">Patient Details</h1>
+        <p id="patient-subtitle">Comprehensive patient information and assessment history</p>
+    </div>
+
+    <div class="patient-info-grid">
+        <!-- Basic Information -->
+        <div class="info-card">
+            <h3>👤 Basic Information</h3>
+            <div class="info-grid" id="basic-info">
+                <!-- Basic info will be populated by JavaScript -->
+            </div>
+            <div class="action-buttons">
+                <a href="#" class="action-btn btn-secondary" id="edit-patient-btn">Edit Patient</a>
+                <a href="#" class="action-btn btn-danger" id="delete-patient-btn">Delete Patient</a>
+            </div>
+        </div>
+
+        <!-- Medical Information -->
+        <div class="info-card">
+            <h3>🏥 Medical Information</h3>
+            <div class="info-grid" id="medical-info">
+                <!-- Medical info will be populated by JavaScript -->
+            </div>
+            <div class="action-buttons">
+                <a href="#" class="action-btn btn-primary" id="new-assessment-btn">New Assessment</a>
+                <a href="#" class="action-btn btn-success" id="view-history-btn">View History</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assessment History -->
+    <div class="assessment-history-section">
+        <h3>📊 Assessment History</h3>
+        <div id="assessment-history">
+            <!-- Assessment history will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<script>
+    let patientData = null;
+
+    async function getPatientData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const patientId = urlParams.get('patient_id');
+        
+        if (!patientId) {
+            console.error('No patient_id provided in URL');
+            return null;
+        }
+        
+        try {
+            console.log('Fetching patient data for ID:', patientId);
+            
+            // Use get_patients_with_assessments API and find the specific patient
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.care_patient_profile.care_patient_profile.get_patients_with_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            console.log('Patient API response status:', response.status);
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Patient API response:', data);
+                
+                let patients = [];
+                if (data && data.message) {
+                    if (data.message.success && data.message.message && data.message.message.patients) {
+                        patients = data.message.message.patients;
+                    } else if (data.message.patients) {
+                        patients = data.message.patients;
+                    }
+                }
+                
+                // Find the specific patient by ID
+                const patientData = patients.find(patient => patient.name === patientId);
+                
+                console.log('Found patient data:', patientData);
+                return patientData;
+            } else {
+                console.error('Patient API failed:', response.status);
+                const errorText = await response.text();
+                console.error('Error response:', errorText);
+                return null;
+            }
+        } catch (error) {
+            console.error('Error fetching patient data:', error);
+            return null;
+        }
+    }
+
+    async function getPatientAssessments(patientName) {
+        try {
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.patient_assessment.patient_assessment.get_user_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Assessments response:', data);
+                
+                let assessments = [];
+                if (data && data.message) {
+                    if (data.message.success && Array.isArray(data.message.message)) {
+                        assessments = data.message.message;
+                    } else if (Array.isArray(data.message)) {
+                        assessments = data.message;
+                    }
+                }
+                
+                // Filter assessments for this specific patient
+                return assessments.filter(assessment => assessment.patient_name === patientName);
+            }
+        } catch (error) {
+            console.error('Error fetching assessments:', error);
+        }
+        return [];
+    }
+
+    async function displayPatientInfo() {
+        patientData = await getPatientData();
+        const patientDetailsDiv = document.getElementById('patient-details');
+        
+        if (patientData) {
+            // Update page header
+            document.getElementById('patient-name').textContent = patientData.patient_name || 'Patient Details';
+            document.getElementById('patient-subtitle').textContent = `Patient ID: ${patientData.name}`;
+            
+            // Populate basic information
+            const basicInfo = document.getElementById('basic-info');
+            basicInfo.innerHTML = `
+                <div class="info-item">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value">${patientData.patient_name || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Relationship</div>
+                    <div class="info-value">${patientData.relationship || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Date of Birth</div>
+                    <div class="info-value">${patientData.date_of_birth || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value">${patientData.gender || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">${calculateAge(patientData.date_of_birth) || 'Unknown'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Emergency Contact</div>
+                    <div class="info-value">${patientData.emergency_contact || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Emergency Phone</div>
+                    <div class="info-value">${patientData.emergency_phone || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Created</div>
+                    <div class="info-value">${formatDate(patientData.created_at)}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Last Updated</div>
+                    <div class="info-value">${formatDate(patientData.updated_at)}</div>
+                </div>
+            `;
+            
+            // Populate medical information
+            const medicalInfo = document.getElementById('medical-info');
+            medicalInfo.innerHTML = `
+                <div class="info-item">
+                    <div class="info-label">Primary Diagnosis</div>
+                    <div class="info-value">${patientData.primary_diagnosis || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Current Care Level</div>
+                    <div class="info-value">${patientData.care_level || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Medical Notes</div>
+                    <div class="info-value">${patientData.medical_notes || 'No notes available'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Additional Notes</div>
+                    <div class="info-value">${patientData.notes || 'No additional notes'}</div>
+                </div>
+            `;
+            
+            // Set up action buttons
+            document.getElementById('edit-patient-btn').href = `/edit-patient?patient_id=${patientData.name}`;
+            document.getElementById('new-assessment-btn').href = `/assessment-select?patient_id=${patientData.name}`;
+            
+            // Load assessment history
+            await loadAssessmentHistory(patientData.patient_name);
+            
+        } else {
+            document.getElementById('patient-name').textContent = 'Patient Not Found';
+            document.getElementById('patient-subtitle').textContent = 'The requested patient could not be found';
+            
+            document.getElementById('basic-info').innerHTML = `
+                <div class="info-item" style="grid-column: 1 / -1;">
+                    <div class="info-label">Error</div>
+                    <div class="info-value">Patient not found or access denied</div>
+                </div>
+            `;
+            
+            document.getElementById('medical-info').innerHTML = `
+                <div class="info-item" style="grid-column: 1 / -1;">
+                    <div class="info-label">Error</div>
+                    <div class="info-value">No medical information available</div>
+                </div>
+            `;
+        }
+    }
+
+    async function loadAssessmentHistory(patientName) {
+        const assessments = await getPatientAssessments(patientName);
+        const historyDiv = document.getElementById('assessment-history');
+        
+        if (assessments.length === 0) {
+            historyDiv.innerHTML = `
+                <div class="empty-assessments">
+                    <h4>No assessments yet</h4>
+                    <p>This patient hasn't had any assessments completed yet.</p>
+                    <a href="/assessment-select?patient_id=${patientData.name}" class="action-btn btn-primary">Start First Assessment</a>
+                </div>
+            `;
+        } else {
+            historyDiv.innerHTML = assessments.map(assessment => `
+                <div class="assessment-item">
+                    <div class="assessment-header">
+                        <div class="assessment-info">
+                            <div class="assessment-date">${formatDate(assessment.creation)}</div>
+                            <div class="assessment-result">${assessment.predicted_care_type || 'No result available'}</div>
+                            ${assessment.prediction_confidence ? `<div class="assessment-confidence">${Math.round(assessment.prediction_confidence * 100)}% confidence</div>` : ''}
+                        </div>
+                        <div class="assessment-actions">
+                            <a href="/assessment-details?assessment_id=${assessment.name}" class="action-btn btn-secondary">View</a>
+                            <button onclick="downloadPDF('${assessment.name}', '${assessment.patient_name}')" class="action-btn btn-success">PDF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-details">
+                        <div class="detail-item">
+                            <div class="detail-label">MMSE Score</div>
+                            <div class="detail-value">${assessment.mmse_score || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">MoCA Score</div>
+                            <div class="detail-value">${assessment.moca_score || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">ADL Score</div>
+                            <div class="detail-value">${assessment.adl_score || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">IADL Score</div>
+                            <div class="detail-value">${assessment.iadl_score || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">GDS Score</div>
+                            <div class="detail-value">${assessment.gds_score || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status</div>
+                            <div class="detail-value">${assessment.status || 'Unknown'}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    function calculateAge(dateOfBirth) {
+        if (!dateOfBirth) return null;
+        const birthDate = new Date(dateOfBirth);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
+        return age + ' years';
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return 'Not available';
+        const date = new Date(dateString);
+        return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
+
+    async function confirmDelete() {
+        if (confirm('Are you sure you want to delete this patient? This action cannot be undone.')) {
+            if (patientData) {
+                try {
+                    const response = await fetch(`/api/method/care_placement.care_placement.doctype.care_patient_profile.care_patient_profile.delete_patient_profile`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            patient_id: patientData.name
+                        })
+                    });
+
+                    if (response.ok) {
+                        alert('Patient deleted successfully');
+                        window.location.href = '/dashboard';
+                    } else {
+                        alert('Failed to delete patient');
+                    }
+                } catch (error) {
+                    console.error('Error deleting patient:', error);
+                    alert('Error deleting patient');
+                }
+            }
+        }
+    }
+
+    async function downloadPDF(assessmentId, patientName) {
+        try {
+            console.log('Downloading PDF for assessment:', assessmentId);
+            
+            // Show loading state
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = 'Generating...';
+            btn.disabled = true;
+            
+            // Get assessment data first
+            const response = await fetch('/api/method/care_placement.care_placement.doctype.patient_assessment.patient_assessment.get_user_assessments', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                let assessments = [];
+                if (data && data.message) {
+                    if (data.message.success && Array.isArray(data.message.message)) {
+                        assessments = data.message.message;
+                    } else if (Array.isArray(data.message)) {
+                        assessments = data.message;
+                    }
+                }
+                
+                // Find the specific assessment by ID
+                const assessmentData = assessments.find(assessment => assessment.name === assessmentId);
+                
+                if (assessmentData) {
+                    // Determine assessment type based on data patterns
+                    let assessmentType = 'Professional Assessment';
+                    if (assessmentData.assessment_type) {
+                        assessmentType = assessmentData.assessment_type;
+                    } else if (assessmentData.mmse_score && assessmentData.moca_score && 
+                              String(assessmentData.mmse_score) !== '20' && String(assessmentData.moca_score) !== '18') {
+                        // If both MMSE and MoCA have real values (not defaults), it's likely a family assessment
+                        assessmentType = 'Family Assessment';
+                    }
+                    
+                    // Prepare assessment data for PDF generation
+                    const pdfData = {
+                        patient_name: assessmentData.patient_name || 'Assessment Patient',
+                        age: assessmentData.age || 75,
+                        gender: assessmentData.gender || 'Female',
+                        mmse_score: assessmentData.mmse_score,
+                        moca_score: assessmentData.moca_score,
+                        adl_score: assessmentData.adl_score,
+                        iadl_score: assessmentData.iadl_score,
+                        mobility: assessmentData.mobility || 'Independent',
+                        fall_risk: assessmentData.fall_risk || 'Low',
+                        gds_score: assessmentData.gds_score,
+                        social_support: assessmentData.social_support || 'Medium',
+                        living_situation: assessmentData.living_situation || 'With_Family',
+                        primary_diagnosis: assessmentData.primary_diagnosis || 'Other',
+                        comorbidities: assessmentData.comorbidities,
+                        predicted_care_type: assessmentData.predicted_care_type || 'Not Available',
+                        prediction_confidence: assessmentData.prediction_confidence || 0,
+                        model_version: assessmentData.model_version || 'v1.0',
+                        assessed_by: assessmentData.assessed_by || 'System User',
+                        assessment_type: assessmentType
+                    };
+
+                    // Prepare request data
+                    const requestData = {
+                        assessment_data: JSON.stringify(pdfData),
+                        export_type: 'pdf',
+                        session_id: 'assessment_' + assessmentId
+                    };
+
+                    // Get CSRF token
+                    const csrfTokenElement = document.querySelector('meta[name="csrf-token"]');
+                    const csrfToken = csrfTokenElement ? csrfTokenElement.getAttribute('content') : '';
+
+                    const headers = {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Accept': 'application/json'
+                    };
+
+                    if (csrfToken) {
+                        headers['X-Frappe-CSRF-Token'] = csrfToken;
+                    }
+
+                    // Call the export API
+                    const pdfResponse = await fetch('/api/method/care_placement.www.product.api.export_anonymous_assessment', {
+                        method: 'POST',
+                        headers: headers,
+                        body: new URLSearchParams(requestData)
+                    });
+
+                    if (pdfResponse.ok) {
+                        const pdfResult = await pdfResponse.json();
+                        const responseData = pdfResult.message || pdfResult;
+                        
+                        if (responseData && responseData.success) {
+                            const pdfData = responseData.data;
+                            
+                            if (pdfData.pdf_url) {
+                                // Create a temporary link to download the PDF
+                                const link = document.createElement('a');
+                                link.href = pdfData.pdf_url;
+                                link.download = pdfData.pdf_filename || `assessment-${assessmentId}.pdf`;
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                                
+                                // Show success message
+                                btn.textContent = 'Downloaded!';
+                                setTimeout(() => {
+                                    btn.textContent = originalText;
+                                    btn.disabled = false;
+                                }, 2000);
+                            } else {
+                                throw new Error('PDF URL not found in response');
+                            }
+                        } else {
+                            throw new Error(responseData?.error || 'Failed to generate PDF');
+                        }
+                    } else {
+                        throw new Error('Failed to generate PDF');
+                    }
+                } else {
+                    throw new Error('Assessment not found');
+                }
+            } else {
+                throw new Error('Failed to load assessment data');
+            }
+        } catch (error) {
+            console.error('Error downloading PDF:', error);
+            btn.textContent = 'Error';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', async function() {
+        await displayPatientInfo();
+        
+        // Set up delete button
+        document.getElementById('delete-patient-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            confirmDelete();
+        });
+    });
+</script>
+{% endblock %} 

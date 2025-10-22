@@ -148,7 +148,7 @@
                             {% endif %}
                             <div class="news-content">
                                 <div class="news-meta">
-                                    <span class="news-date">{{ frappe.format_date(news.published_date) }}</span>
+                                    <span class="news-date">{{ frappe.utils.format_date(news.published_date) }}</span>
                                     <span class="news-author">by {{ news.author }}</span>
                                 </div>
                                 <h5 class="news-title">

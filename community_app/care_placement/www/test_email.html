@@ -1,0 +1,193 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Test Email - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .test-container {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .test-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .test-content {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1em;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+
+    .btn-test {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-test:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        display: none;
+    }
+
+    .result.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .result.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .loading-spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid var(--primary-color);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="test-container">
+    <div class="test-header">
+        <h1>Test Email Sending</h1>
+        <p>Test if email functionality is working correctly</p>
+    </div>
+
+    <div class="test-content">
+        <form id="testEmailForm">
+            <div class="form-group">
+                <label for="testEmail">Email Address</label>
+                <input type="email" id="testEmail" name="testEmail" placeholder="Enter email to test" required>
+            </div>
+            
+            <button type="submit" class="btn-test">Send Test Email</button>
+        </form>
+
+        <div class="result" id="testResult"></div>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Sending test email...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('testEmailForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('testEmail').value.trim();
+        const resultDiv = document.getElementById('testResult');
+        const loadingDiv = document.getElementById('loading');
+        
+        // Validate email
+        if (!email) {
+            showResult('Please enter an email address', 'error');
+            return;
+        }
+        
+        // Show loading
+        loadingDiv.style.display = 'block';
+        resultDiv.style.display = 'none';
+        
+        try {
+            const response = await fetch('/api/method/care_placement.www.auth_api.test_email_sending', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: email
+                }),
+                credentials: 'include'
+            });
+
+            const result = await response.json();
+            
+            if (result.message && result.message.success) {
+                showResult(result.message.message, 'success');
+            } else {
+                showResult(result.message?.message || 'Test failed', 'error');
+            }
+        } catch (error) {
+            console.error('Test email error:', error);
+            showResult('Test failed. Please try again.', 'error');
+        } finally {
+            loadingDiv.style.display = 'none';
+        }
+    });
+
+    function showResult(message, type) {
+        const resultDiv = document.getElementById('testResult');
+        resultDiv.textContent = message;
+        resultDiv.className = `result ${type}`;
+        resultDiv.style.display = 'block';
+    }
+</script>
+{% endblock %} 

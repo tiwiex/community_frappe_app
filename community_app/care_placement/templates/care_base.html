@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ frappe.session.csrf_token }}">
+    <title>{% block title %}Care Placement Assessment{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Frappe-inspired Design System */
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-link.product-link {
+            background: var(--success-color);
+            color: white;
+            border: 2px solid var(--success-color);
+        }
+
+        /* Dropdown Styles */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-toggle i {
+            font-size: 0.8em;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-dropdown.active .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-dropdown.active .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link.product-link:hover {
+            background: #218838;
+            border-color: #218838;
+        }
+
+        /* User Menu Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .user-menu-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: var(--shadow-lg);
+            min-width: 150px;
+            z-index: 1000;
+            display: none;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .user-menu.active .user-dropdown {
+            display: block;
+        }
+
+        .user-dropdown li {
+            margin: 0;
+        }
+
+        .signout-btn {
+            color: var(--danger-color);
+            transition: all 0.2s ease;
+        }
+
+        .signout-btn:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        /* Links */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link {
+            display: block;
+            padding: 15px 25px;
+            background: var(--light-color);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .link:hover {
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        /* Authentication Banner */
+        .auth-banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 0 15px;
+                flex-direction: column;
+                height: auto;
+                padding: 10px 15px;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+                margin-bottom: 10px;
+            }
+
+            .navbar-nav {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+                text-align: center;
+                min-width: 80px;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                margin-top: 5px;
+            }
+
+            .dropdown-item {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+                text-align: center;
+            }
+
+            .user-menu {
+                width: 100%;
+            }
+
+            .user-menu-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .user-dropdown {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                margin-top: 5px;
+            }
+
+            .main-content {
+                padding-top: 120px;
+                padding: 120px 15px 30px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-nav {
+                gap: 5px;
+            }
+
+            .nav-link {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+                min-width: 70px;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    
+    <!-- Additional CSS Block -->
+    {% block additional_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">🏥 Care Placement</a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Assessments <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/professional-assessment" class="dropdown-item">Professional Assessment</a></li>
+                        <li><a href="/family-assessment" class="dropdown-item">Family Assessment</a></li>
+                    </ul>
+                </li>
+                <li><a href="/readme" class="nav-link">User Docs</a></li>
+                <li><a href="/docs" class="nav-link">Tech Docs</a></li>
+                {% if frappe.session.user != 'Guest' %}
+                <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                <li class="user-menu">
+                    <a href="#" class="user-menu-btn">
+                        <i class="fas fa-user"></i>
+                        {{ frappe.session.user }}
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="user-dropdown">
+                        <li><a href="/dashboard" class="dropdown-item">Dashboard</a></li>
+                        <li><a href="/add-patient" class="dropdown-item">Add Patient</a></li>
+                        <li><a href="/referrals" class="dropdown-item">📋 My Referrals</a></li>
+                        <li><a href="/profile" class="dropdown-item">Settings</a></li>
+                        <li><a href="/admin-dashboard" class="dropdown-item admin-link" style="display: none;">Admin Dashboard</a></li>
+                        <li><hr style="margin: 5px 0; border: none; border-top: 1px solid #ddd;"></li>
+                        <li>
+                            <button type="button" class="signout-btn" id="logout-btn" style="background: none; border: none; width: 100%; text-align: left; padding: 8px 16px; cursor: pointer;">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sign Out
+                            </button>
+                        </li>
+                    </ul>
+                </li>
+                {% else %}
+                <li><a href="/register" class="nav-link">Register</a></li>
+                <li><a href="/login" class="nav-link">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Authentication Banner - Removed since login is now in navigation -->
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script>
+        // Authentication Management
+        let isLoggedIn = false;
+        let username = null;
+
+        // Handle logout - Global function for onclick attribute
+        function handleLogout() {
+            console.log('Logout clicked'); // Debug log
+            
+            // Clear localStorage immediately
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            // Try to logout from Frappe server using the standard logout endpoint
+            fetch('/api/method/logout', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin'
+            }).then(function (response) {
+                console.log('Logout response:', response); // Debug log
+                // Redirect to home page
+                window.location.href = '/';
+            }).catch(function (error) {
+                console.error('Logout error:', error);
+                // Even if server logout fails, redirect to home
+                window.location.href = '/';
+            });
+        }
+
+        // Simple logout and redirect function
+        function logoutAndRedirect() {
+            console.log('Logout and redirect clicked'); // Debug log
+            
+            // Clear localStorage
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            // Call logout API and redirect
+            fetch('/api/method/logout', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin'
+            }).then(function (response) {
+                console.log('Logout successful, redirecting to home'); // Debug log
+                // Redirect to home page
+                window.location.href = '/';
+            }).catch(function (error) {
+                console.error('Logout error:', error);
+                // Even if server logout fails, redirect to home
+                window.location.href = '/';
+            });
+        }
+
+        // Check authentication status
+        async function checkAuth() {
+            try {
+                // First try to get current user from Frappe session
+                const response = await fetch('/api/method/frappe.auth.get_logged_user', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                console.log('Frappe auth check result:', result); // Debug log
+                
+                if (result.message && result.message !== 'Guest') {
+                    // User is logged in via Frappe backend
+                    isLoggedIn = true;
+                    username = result.message;
+                    console.log('User logged in via Frappe backend:', username); // Debug log
+                } else {
+                    // Fallback to our custom API
+                    const customResponse = await fetch('/api/method/care_placement.ml_predictor.test_api', {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    const customResult = await customResponse.json();
+                    console.log('Custom auth check result:', customResult); // Debug log
+                    
+                    isLoggedIn = customResult.message && customResult.message.is_logged_in === true;
+                    username = customResult.message && customResult.message.user;
+                    
+                    console.log('Custom auth - Is logged in:', isLoggedIn, 'Username:', username); // Debug log
+                }
+
+                updateUI();
+            } catch (error) {
+                console.error('Auth check error:', error);
+                // Fallback to localStorage
+                isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                username = localStorage.getItem('username');
+                console.log('Auth fallback - Is logged in:', isLoggedIn, 'Username:', username); // Debug log
+                updateUI();
+            }
+        }
+
+        // Update UI based on authentication
+        function updateUI() {
+            // Navigation is always visible now, just update localStorage
+            if (isLoggedIn && username && username !== 'Guest') {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+                
+                // Show admin link for administrators
+                if (username === 'Administrator' || username === 'admin') {
+                    const adminLink = document.querySelector('.admin-link');
+                    if (adminLink) {
+                        adminLink.style.display = 'block';
+                    }
+                }
+            } else {
+                // Don't set localStorage for non-authenticated users
+                // This prevents login page from immediately redirecting
+            }
+        }
+
+
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check auth for all pages
+            checkAuth();
+            
+            // User Menu Dropdown Toggle
+            const userMenu = document.querySelector('.user-menu');
+            const userMenuBtn = document.querySelector('.user-menu-btn');
+
+            if (userMenu && userMenuBtn) {
+                userMenuBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    userMenu.classList.toggle('active');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function (e) {
+                    if (!userMenu.contains(e.target)) {
+                        userMenu.classList.remove('active');
+                    }
+                });
+
+                // Close dropdown on escape key
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        userMenu.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Add logout event listener using the working pattern
+            var logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function () {
+                    fetch('/api/method/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        credentials: 'same-origin'
+                    }).then(function () {
+                        window.location.href = '/';
+                    });
+                });
+            }
+        });
+
+        // Handle active navigation state
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || 
+                    (currentPath.includes(href) && href !== '/') ||
+                    (currentPath === '/' && href === '/')) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Handle dropdown functionality
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            const navDropdown = document.querySelector('.nav-dropdown');
+            
+            if (dropdownToggle && navDropdown) {
+                dropdownToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navDropdown.classList.toggle('active');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!navDropdown.contains(e.target)) {
+                        navDropdown.classList.remove('active');
+                    }
+                });
+
+                // Close dropdown on escape key
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        navDropdown.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+    
+    {% block additional_scripts %}{% endblock %}
+</body>
+</html> 

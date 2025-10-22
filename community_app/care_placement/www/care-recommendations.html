@@ -1,0 +1,681 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Care Home Recommendations - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .recommendations-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .page-header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+    }
+
+    .patient-info-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .patient-info-card h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .patient-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .patient-detail {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .patient-detail-label {
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+
+    .patient-detail-value {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .filters-section {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .filters-section h3 {
+        color: var(--text-color);
+        margin-bottom: 20px;
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        align-items: end;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .filter-group label {
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 8px;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        padding: 10px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1em;
+    }
+
+    .filter-group input:focus,
+    .filter-group select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+
+    .search-btn {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+        background: var(--secondary-color);
+        transform: translateY(-2px);
+    }
+
+    .search-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .recommendations-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .care-home-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+
+    .care-home-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .care-home-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .care-home-info h4 {
+        font-size: 1.3em;
+        color: var(--text-color);
+        margin-bottom: 5px;
+    }
+
+    .care-home-meta {
+        display: flex;
+        gap: 15px;
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+    }
+
+    .care-home-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .recommendation-score {
+        background: var(--primary-color);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9em;
+    }
+
+    .care-home-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .detail-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .detail-label {
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .care-home-services {
+        margin-bottom: 20px;
+    }
+
+    .services-title {
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 10px;
+    }
+
+    .services-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .service-tag {
+        background: var(--light-color);
+        color: var(--text-color);
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.8em;
+        border: 1px solid var(--border-color);
+    }
+
+    .care-home-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: var(--secondary-color);
+        text-decoration: none;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: var(--light-color);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+        background: var(--border-color);
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+    .btn-success {
+        background: var(--success-color);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #28a745;
+        text-decoration: none;
+        color: white;
+    }
+
+    .loading-state {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+    }
+
+    .loading-state .spinner {
+        border: 4px solid var(--border-color);
+        border-top: 4px solid var(--primary-color);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+    }
+
+    .empty-state h4 {
+        margin-bottom: 10px;
+        color: var(--text-color);
+    }
+
+    @media (max-width: 768px) {
+        .care-home-header {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .care-home-details {
+            grid-template-columns: 1fr;
+        }
+
+        .filters-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .care-home-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="recommendations-container">
+    <div class="page-header">
+        <h1>🏠 Care Home Recommendations</h1>
+        <p>Find the best care facilities near your patient based on their needs and location</p>
+    </div>
+
+    <!-- Patient Information Card -->
+    <div class="patient-info-card" id="patient-info-card" style="display: none;">
+        <h3>👤 Patient Information</h3>
+        <div class="patient-details" id="patient-details">
+            <!-- Patient details will be populated here -->
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <h3>🔍 Search Filters</h3>
+        <div class="filters-grid">
+            <div class="filter-group">
+                <label for="radius">Search Radius (miles)</label>
+                <select id="radius" name="radius">
+                    <option value="10">10 miles</option>
+                    <option value="25" selected>25 miles</option>
+                    <option value="50">50 miles</option>
+                    <option value="100">100 miles</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="max-results">Max Results</label>
+                <select id="max-results" name="max-results">
+                    <option value="5">5 results</option>
+                    <option value="10" selected>10 results</option>
+                    <option value="20">20 results</option>
+                    <option value="50">50 results</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <button id="search-btn" class="search-btn" onclick="searchRecommendations()">
+                    🔍 Search Recommendations
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations List -->
+    <div id="recommendations-container">
+        <div class="loading-state" id="loading-state" style="display: none;">
+            <div class="spinner"></div>
+            <h4>Finding care home recommendations...</h4>
+            <p>This may take a few moments</p>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+            <h4>No recommendations yet</h4>
+            <p>Enter patient information and click "Search Recommendations" to find nearby care homes</p>
+        </div>
+
+        <div class="recommendations-list" id="recommendations-list" style="display: none;">
+            <!-- Care home recommendations will be populated here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block additional_scripts %}
+<script>
+    let currentPatientId = null;
+    let currentAssessmentId = null;
+
+    // Load page data when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('=== CARE RECOMMENDATIONS PAGE LOADED ===');
+        
+        // Get parameters from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        currentPatientId = urlParams.get('patient_id');
+        currentAssessmentId = urlParams.get('assessment_id');
+        
+        console.log('Patient ID:', currentPatientId);
+        console.log('Assessment ID:', currentAssessmentId);
+        
+        if (currentPatientId || currentAssessmentId) {
+            loadPatientInfo();
+        }
+    });
+
+    async function loadPatientInfo() {
+        try {
+            let patientData = null;
+            
+            if (currentPatientId) {
+                // Get patient data directly
+                const response = await fetch(`/api/method/care_placement.care_placement.doctype.care_patient_profile.care_patient_profile.get_patient_profile?patient_id=${currentPatientId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.message && data.message.success) {
+                        patientData = data.message.message;
+                    }
+                }
+            } else if (currentAssessmentId) {
+                // Get patient data from assessment
+                const response = await fetch(`/api/method/care_placement.care_placement.doctype.patient_assessment.patient_assessment.get_user_assessments`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.message && data.message.success) {
+                        const assessments = data.message.message;
+                        const assessment = assessments.find(a => a.name === currentAssessmentId);
+                        if (assessment) {
+                            patientData = {
+                                patient_name: assessment.patient_name,
+                                zip_code: assessment.zip_code || 'Unknown',
+                                city: assessment.city || 'Unknown',
+                                state: assessment.state || 'Unknown',
+                                primary_diagnosis: assessment.primary_diagnosis || 'Unknown',
+                                care_level: assessment.predicted_care_type || 'Unknown'
+                            };
+                        }
+                    }
+                }
+            }
+            
+            if (patientData) {
+                displayPatientInfo(patientData);
+                document.getElementById('patient-info-card').style.display = 'block';
+            }
+            
+        } catch (error) {
+            console.error('Error loading patient info:', error);
+        }
+    }
+
+    function displayPatientInfo(patient) {
+        const patientDetails = document.getElementById('patient-details');
+        
+        patientDetails.innerHTML = `
+            <div class="patient-detail">
+                <div class="patient-detail-label">Patient Name</div>
+                <div class="patient-detail-value">${patient.patient_name || 'Unknown'}</div>
+            </div>
+            <div class="patient-detail">
+                <div class="patient-detail-label">Location</div>
+                <div class="patient-detail-value">${patient.city || 'Unknown'}, ${patient.state || 'Unknown'} ${patient.zip_code || 'Unknown'}</div>
+            </div>
+            <div class="patient-detail">
+                <div class="patient-detail-label">Primary Diagnosis</div>
+                <div class="patient-detail-value">${patient.primary_diagnosis || 'Unknown'}</div>
+            </div>
+            <div class="patient-detail">
+                <div class="patient-detail-label">Recommended Care Level</div>
+                <div class="patient-detail-value">${patient.care_level || 'Unknown'}</div>
+            </div>
+        `;
+    }
+
+    async function searchRecommendations() {
+        const searchBtn = document.getElementById('search-btn');
+        const loadingState = document.getElementById('loading-state');
+        const emptyState = document.getElementById('empty-state');
+        const recommendationsList = document.getElementById('recommendations-list');
+        
+        // Show loading state
+        searchBtn.disabled = true;
+        searchBtn.innerHTML = '⏳ Searching...';
+        loadingState.style.display = 'block';
+        emptyState.style.display = 'none';
+        recommendationsList.style.display = 'none';
+        
+        try {
+            const radius = document.getElementById('radius').value;
+            const maxResults = document.getElementById('max-results').value;
+            
+            // Build API parameters
+            const params = new URLSearchParams({
+                'radius_miles': radius,
+                'max_results': maxResults
+            });
+            
+            if (currentAssessmentId) {
+                params.append('assessment_id', currentAssessmentId);
+            } else if (currentPatientId) {
+                params.append('patient_id', currentPatientId);
+            } else {
+                throw new Error('No patient or assessment ID available');
+            }
+            
+            const response = await fetch(`/api/method/care_placement.www.care_recommendations_api.get_care_recommendations?${params.toString()}`, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Recommendations response:', data);
+                
+                if (data.message && data.message.success) {
+                    const recommendations = data.message.message.recommendations;
+                    const patientInfo = data.message.message.patient_info;
+                    
+                    if (recommendations && recommendations.length > 0) {
+                        displayRecommendations(recommendations, patientInfo);
+                    } else {
+                        showEmptyState('No care homes found within the specified radius. Try increasing the search radius.');
+                    }
+                } else {
+                    throw new Error(data.message?.message || 'Failed to get recommendations');
+                }
+            } else {
+                throw new Error(`API request failed: ${response.status}`);
+            }
+            
+        } catch (error) {
+            console.error('Error searching recommendations:', error);
+            showEmptyState(`Error: ${error.message}`);
+        } finally {
+            // Reset button
+            searchBtn.disabled = false;
+            searchBtn.innerHTML = '🔍 Search Recommendations';
+            loadingState.style.display = 'none';
+        }
+    }
+
+    function displayRecommendations(recommendations, patientInfo) {
+        const recommendationsList = document.getElementById('recommendations-list');
+        const emptyState = document.getElementById('empty-state');
+        
+        emptyState.style.display = 'none';
+        recommendationsList.style.display = 'block';
+        
+        recommendationsList.innerHTML = recommendations.map((careHome, index) => `
+            <div class="care-home-card">
+                <div class="care-home-header">
+                    <div class="care-home-info">
+                        <h4>${careHome.care_home_name}</h4>
+                        <div class="care-home-meta">
+                            <span>📍 ${careHome.distance_miles} miles away</span>
+                            <span>⭐ ${careHome.rating || 'No rating'}</span>
+                            <span>🏠 ${careHome.facility_type}</span>
+                            <span>📊 ${careHome.availability} available</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-score">
+                        Score: ${careHome.recommendation_score || 0}
+                    </div>
+                </div>
+                
+                <div class="care-home-details">
+                    <div class="detail-group">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">${careHome.address}, ${careHome.city}, ${careHome.state} ${careHome.zip_code}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Contact</div>
+                        <div class="detail-value">${careHome.phone || 'No phone'}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Monthly Rate</div>
+                        <div class="detail-value">
+                            ${careHome.monthly_rate_min ? `$${careHome.monthly_rate_min.toLocaleString()}` : 'Not specified'} 
+                            ${careHome.monthly_rate_max ? `- $${careHome.monthly_rate_max.toLocaleString()}` : ''}
+                        </div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Capacity</div>
+                        <div class="detail-value">${careHome.current_occupancy || 0}/${careHome.capacity || 'Unknown'}</div>
+                    </div>
+                </div>
+                
+                ${careHome.care_levels_offered ? `
+                    <div class="care-home-services">
+                        <div class="services-title">Care Levels Offered:</div>
+                        <div class="services-list">
+                            ${careHome.care_levels_offered.map(level => `<span class="service-tag">${level}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                ${careHome.specialized_services ? `
+                    <div class="care-home-services">
+                        <div class="services-title">Specialized Services:</div>
+                        <div class="services-list">
+                            ${careHome.specialized_services.map(service => `<span class="service-tag">${service}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <div class="care-home-actions">
+                    <a href="tel:${careHome.phone || ''}" class="action-btn btn-primary">📞 Call Now</a>
+                    <a href="/care-home-details?care_home_id=${careHome.name}" class="action-btn btn-secondary">📋 View Details</a>
+                    ${careHome.website ? `<a href="${careHome.website}" target="_blank" class="action-btn btn-success">🌐 Visit Website</a>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function showEmptyState(message) {
+        const emptyState = document.getElementById('empty-state');
+        const recommendationsList = document.getElementById('recommendations-list');
+        
+        emptyState.innerHTML = `
+            <h4>No recommendations found</h4>
+            <p>${message}</p>
+        `;
+        
+        emptyState.style.display = 'block';
+        recommendationsList.style.display = 'none';
+    }
+</script>
+{% endblock %} 

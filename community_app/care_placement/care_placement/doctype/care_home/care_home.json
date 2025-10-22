@@ -1,0 +1,260 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-24 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "naming_rule": "Naming",
+ "autoname": "CH.####",
+ "field_order": [
+  "care_home_name",
+  "assisted_living",
+  "memory_care",
+  "skilled_nursing",
+  "independent_living",
+  "home_care",
+  "continuing_care",
+  "residential_care",
+  "address",
+  "city",
+  "state",
+  "zip_code",
+  "phone",
+  "email",
+  "website",
+  "contact_person",
+  "contact_phone",
+  "contact_email",
+  "capacity",
+  "current_occupancy",
+  "specialized_services",
+  "amenities",
+  "monthly_rate_min",
+  "monthly_rate_max",
+  "accepts_medicare",
+  "accepts_medicaid",
+  "accepts_private_pay",
+  "accepts_insurance",
+  "rating",
+  "description",
+  "is_active",
+  "created_at",
+  "updated_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "care_home_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Care Home Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assisted_living",
+   "fieldtype": "Check",
+   "label": "Assisted Living"
+  },
+  {
+   "fieldname": "memory_care",
+   "fieldtype": "Check",
+   "label": "Memory Care"
+  },
+  {
+   "fieldname": "skilled_nursing",
+   "fieldtype": "Check",
+   "label": "Skilled Nursing"
+  },
+  {
+   "fieldname": "independent_living",
+   "fieldtype": "Check",
+   "label": "Independent Living"
+  },
+  {
+   "fieldname": "home_care",
+   "fieldtype": "Check",
+   "label": "Home Care"
+  },
+  {
+   "fieldname": "continuing_care",
+   "fieldtype": "Check",
+   "label": "Continuing Care Retirement Community"
+  },
+  {
+   "fieldname": "residential_care",
+   "fieldtype": "Check",
+   "label": "Residential Care Home"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Data",
+   "label": "ZIP Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email"
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Total Capacity"
+  },
+  {
+   "fieldname": "current_occupancy",
+   "fieldtype": "Int",
+   "label": "Current Occupancy"
+  },
+
+  {
+   "fieldname": "specialized_services",
+   "fieldtype": "MultiSelect",
+   "label": "Specialized Services",
+   "options": "Dementia Care\nAlzheimer's Care\nPhysical Therapy\nOccupational Therapy\nSpeech Therapy\nWound Care\nMedication Management\n24/7 Nursing\nMemory Care Programs\nSocial Activities\nTransportation\nHousekeeping\nMeal Services"
+  },
+  {
+   "fieldname": "amenities",
+   "fieldtype": "MultiSelect",
+   "label": "Amenities",
+   "options": "Private Rooms\nSemi-Private Rooms\nPrivate Bathrooms\nKitchenettes\nBalconies\nGarden Access\nFitness Center\nBeauty Salon\nLibrary\nChapel\nDining Room\nActivity Room\nOutdoor Spaces\nWiFi\nCable TV\nLaundry Service"
+  },
+  {
+   "fieldname": "monthly_rate_min",
+   "fieldtype": "Currency",
+   "label": "Monthly Rate (Min)"
+  },
+  {
+   "fieldname": "monthly_rate_max",
+   "fieldtype": "Currency",
+   "label": "Monthly Rate (Max)"
+  },
+  {
+   "fieldname": "accepts_medicare",
+   "fieldtype": "Check",
+   "label": "Accepts Medicare"
+  },
+  {
+   "fieldname": "accepts_medicaid",
+   "fieldtype": "Check",
+   "label": "Accepts Medicaid"
+  },
+  {
+   "fieldname": "accepts_private_pay",
+   "fieldtype": "Check",
+   "label": "Accepts Private Pay"
+  },
+  {
+   "fieldname": "accepts_insurance",
+   "fieldtype": "Check",
+   "label": "Accepts Insurance"
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Float",
+   "label": "Rating (1-5)"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": 1
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Created At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "updated_at",
+   "fieldtype": "Datetime",
+   "label": "Updated At",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-01-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Care Placement",
+ "name": "Care Home",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "track_views": 1
+} 

@@ -1,0 +1,219 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Email Verification - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .verification-container {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .verification-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .verification-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+    }
+
+    .verification-content {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .verification-status {
+        margin-bottom: 30px;
+    }
+
+    .status-success {
+        color: #28a745;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+
+    .status-error {
+        color: #dc3545;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        color: #ffc107;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+
+    .verification-message {
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        text-decoration: none;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+        padding: 13px 30px;
+        border-radius: 25px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin: 10px;
+    }
+
+    .btn-secondary:hover {
+        background: var(--primary-color);
+        color: white;
+        text-decoration: none;
+    }
+
+    .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .loading-spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid var(--primary-color);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="verification-container">
+    <div class="verification-header">
+        <h1>Email Verification</h1>
+        <p>Verify your email address to activate your account</p>
+    </div>
+
+    <div class="verification-content">
+        <div class="verification-status" id="verificationStatus">
+            <div class="status-pending">Verifying your email...</div>
+        </div>
+
+        <div class="verification-message" id="verificationMessage">
+            Please wait while we verify your email address.
+        </div>
+
+        <div class="verification-actions" id="verificationActions" style="display: none;">
+            <a href="/login" class="btn-primary">Login Now</a>
+            <a href="/" class="btn-secondary">Back to Home</a>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Verifying...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Get URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const email = urlParams.get('email');
+    const token = urlParams.get('token');
+
+    // Verify email on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+        if (!email || !token) {
+            showError('Invalid verification link. Please check your email for the correct link.');
+            return;
+        }
+
+        try {
+            document.getElementById('loading').style.display = 'block';
+            
+            // Call verification API
+            const response = await fetch('/api/method/care_placement.www.auth_api.verify_email', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: email,
+                    token: token
+                })
+            });
+
+            const result = await response.json();
+            
+            if (result.message && result.message.success) {
+                showSuccess('Email verified successfully! You can now log in to your account.');
+            } else {
+                showError(result.message?.message || 'Email verification failed. Please try again or contact support.');
+            }
+        } catch (error) {
+            console.error('Verification error:', error);
+            showError('Verification failed. Please try again or contact support.');
+        } finally {
+            document.getElementById('loading').style.display = 'none';
+        }
+    });
+
+    function showSuccess(message) {
+        const statusDiv = document.getElementById('verificationStatus');
+        const messageDiv = document.getElementById('verificationMessage');
+        const actionsDiv = document.getElementById('verificationActions');
+        
+        statusDiv.innerHTML = '<div class="status-success">✓ Email Verified Successfully!</div>';
+        messageDiv.textContent = message;
+        actionsDiv.style.display = 'block';
+    }
+
+    function showError(message) {
+        const statusDiv = document.getElementById('verificationStatus');
+        const messageDiv = document.getElementById('verificationMessage');
+        const actionsDiv = document.getElementById('verificationActions');
+        
+        statusDiv.innerHTML = '<div class="status-error">✗ Verification Failed</div>';
+        messageDiv.textContent = message;
+        actionsDiv.style.display = 'block';
+    }
+</script>
+{% endblock %} 

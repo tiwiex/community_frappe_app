@@ -16,7 +16,7 @@
                 </nav>
                 <h1>{{ meeting.meeting_title }}</h1>
                 <p class="meeting-meta">
-                    <i class="fas fa-calendar me-2"></i>{{ frappe.format_date(meeting.meeting_date) }} 
+                    <i class="fas fa-calendar me-2"></i>{{ frappe.utils.format_date(meeting.meeting_date) }} 
                     <i class="fas fa-clock me-2 ms-3"></i>{{ meeting.meeting_time }}
                     <i class="fas fa-map-marker-alt me-2 ms-3"></i>
                     {% if meeting.meeting_location %}
@@ -117,7 +117,7 @@
                     <div class="card-body">
                         <div class="meeting-detail-item">
                             <label><i class="fas fa-calendar me-2"></i>Next Meeting Date:</label>
-                            <span>{{ frappe.format_date(meeting.next_meeting_date) }}</span>
+                            <span>{{ frappe.utils.format_date(meeting.next_meeting_date) }}</span>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                     </div>
                     <div class="card-body">
                         {% if meeting.status == 'Published' %}
-                        <a href="/meetings/{{ meeting.name }}/download" class="btn btn-professional w-100 mb-3">
+                        <a href="#" onclick="downloadMeetingPDF('{{ meeting.name }}')" class="btn btn-professional w-100 mb-3">
                             <i class="fas fa-file-pdf me-2"></i>Download Minutes (PDF)
                         </a>
                         {% else %}
@@ -173,7 +173,7 @@
                         <div class="related-meeting-item">
                             <a href="/meetings/{{ related.name }}" class="related-meeting-link">
                                 <strong>{{ related.meeting_title }}</strong>
-                                <br><small class="text-muted">{{ frappe.format_date(related.meeting_date) }}</small>
+                                <br><small class="text-muted">{{ frappe.utils.format_date(related.meeting_date) }}</small>
                             </a>
                         </div>
                         {% if not loop.last %}<hr>{% endif %}
@@ -190,6 +190,58 @@
 {% block script %}
 <!-- Meetings CSS -->
 <link rel="stylesheet" href="/assets/community_app/css/meetings.css">
+
+<script>
+async function downloadMeetingPDF(meetingName) {
+    try {
+        // Get CSRF token from meta tag
+        const csrfTokenElement = document.querySelector('meta[name="csrf-token"]');
+        const csrfToken = csrfTokenElement ? csrfTokenElement.getAttribute('content') : '';
+        
+        // Prepare headers
+        const headers = {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Accept': 'application/json'
+        };
+        
+        if (csrfToken) {
+            headers['X-Frappe-CSRF-Token'] = csrfToken;
+        }
+        
+        // Prepare form data
+        const formData = new URLSearchParams();
+        formData.append('meeting_name', meetingName);
+        
+        // Make the request
+        const response = await fetch('/api/method/community_app.www.api.download_meeting_pdf', {
+            method: 'POST',
+            headers: headers,
+            body: formData
+        });
+        
+        if (response.ok) {
+            // Handle PDF download
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${meetingName}_minutes.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        } else {
+            const errorText = await response.text();
+            console.error('PDF download failed:', response.status, errorText);
+            alert('Failed to download PDF. Please try again.');
+        }
+        
+    } catch (error) {
+        console.error('Error downloading PDF:', error);
+        alert('Error downloading PDF. Please try again.');
+    }
+}
+</script>
 
 <style>
 /* Meeting Detail Styles */

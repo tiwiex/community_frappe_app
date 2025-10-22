@@ -1,0 +1,197 @@
+{% extends "templates/care_base.html" %}
+
+{% block title %}Test Registration API - CareDecision Pro{% endblock %}
+
+{% block additional_css %}
+<style>
+    .test-container {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .test-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .test-content {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-test {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .btn-test:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        display: none;
+        white-space: pre-wrap;
+        font-family: monospace;
+        font-size: 0.9em;
+    }
+
+    .result.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .result.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .loading-spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid var(--primary-color);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="test-container">
+    <div class="test-header">
+        <h1>Test Registration API</h1>
+        <p>Test if the registration API endpoint is working correctly</p>
+    </div>
+
+    <div class="test-content">
+        <button type="button" class="btn-test" onclick="testAPI()">Test Registration API</button>
+        <button type="button" class="btn-test" onclick="testWithData()">Test with Sample Data</button>
+
+        <div class="result" id="testResult"></div>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Testing API...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function testAPI() {
+        const resultDiv = document.getElementById('testResult');
+        const loadingDiv = document.getElementById('loading');
+        
+        // Show loading
+        loadingDiv.style.display = 'block';
+        resultDiv.style.display = 'none';
+        
+        try {
+            const response = await fetch('/api/method/care_placement.www.auth_api.test_registration_api', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({}),
+                credentials: 'include'
+            });
+
+            const result = await response.json();
+            
+            if (result.message && result.message.success) {
+                showResult(`✅ API Test Successful!\n\nReceived Data: ${result.message.received_data}\nData Type: ${result.message.data_type}`, 'success');
+            } else {
+                showResult(`❌ API Test Failed: ${result.message?.message || 'Unknown error'}`, 'error');
+            }
+        } catch (error) {
+            console.error('Test API error:', error);
+            showResult(`❌ Test failed: ${error.message}`, 'error');
+        } finally {
+            loadingDiv.style.display = 'none';
+        }
+    }
+
+    async function testWithData() {
+        const resultDiv = document.getElementById('testResult');
+        const loadingDiv = document.getElementById('loading');
+        
+        // Show loading
+        loadingDiv.style.display = 'block';
+        resultDiv.style.display = 'none';
+        
+        const testData = {
+            email: 'test@example.com',
+            password: 'TestPass123!',
+            firstName: 'Test',
+            lastName: 'User',
+            phone: '1234567890',
+            relationship: 'caregiver'
+        };
+        
+        try {
+            const response = await fetch('/api/method/care_placement.www.auth_api.test_registration_api', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(testData),
+                credentials: 'include'
+            });
+
+            const result = await response.json();
+            
+            if (result.message && result.message.success) {
+                showResult(`✅ API Test with Data Successful!\n\nSent Data: ${JSON.stringify(testData, null, 2)}\n\nReceived Data: ${result.message.received_data}\nData Type: ${result.message.data_type}`, 'success');
+            } else {
+                showResult(`❌ API Test Failed: ${result.message?.message || 'Unknown error'}`, 'error');
+            }
+        } catch (error) {
+            console.error('Test API error:', error);
+            showResult(`❌ Test failed: ${error.message}`, 'error');
+        } finally {
+            loadingDiv.style.display = 'none';
+        }
+    }
+
+    function showResult(message, type) {
+        const resultDiv = document.getElementById('testResult');
+        resultDiv.textContent = message;
+        resultDiv.className = `result ${type}`;
+        resultDiv.style.display = 'block';
+    }
+</script>
+{% endblock %} 

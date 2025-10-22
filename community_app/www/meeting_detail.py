@@ -14,6 +14,7 @@ def get_context(context):
     except frappe.DoesNotExistError:
         frappe.throw(_("Meeting not found"), frappe.DoesNotExistError)
     
+    
     # Get related meetings
     related_meetings = frappe.get_all("Community Meetings", 
         filters={"name": ["!=", meeting_name], "meeting_type": meeting.meeting_type}, 
@@ -34,3 +35,4 @@ def get_context(context):
     context.related_meetings = related_meetings
     context.attachments = attachments
     context.title = meeting.meeting_title
+

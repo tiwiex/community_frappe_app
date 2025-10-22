@@ -242,3 +242,9 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+# Website Routes
+# --------------
+website_route_rules = [
+	{"from_route": "/meetings/<name>", "to_route": "meeting_detail"}
+]
+

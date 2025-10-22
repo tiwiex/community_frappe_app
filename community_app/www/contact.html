@@ -1,0 +1,310 @@
+{% extends 'templates/community_base.html' %}
+{% block title %}Contact Us - Oluyole Estate Extension Youths Association{% endblock %}
+
+{% block content %}
+<!-- Contact Hero Section -->
+<section class="contact-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-professional mb-4">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">Contact</li>
+                    </ol>
+                </nav>
+                <h1>Get In Touch</h1>
+                <p>Join our vibrant community and help us build a stronger neighborhood together.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Community Development Focus -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5">
+                <h2 class="section-title">Building Our Community Together</h2>
+                <p class="lead">The Oluyole Estate Extension Youths Association is dedicated to fostering community development, youth empowerment, and neighborhood improvement. Join us in making a positive impact in our community.</p>
+            </div>
+        </div>
+
+        <!-- Community Development Cards -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card community-development-card">
+                    <div class="card-body text-center">
+                        <div class="development-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h5 class="card-title">Community Service</h5>
+                        <p class="card-text">Participate in community service projects, neighborhood cleanups, and social welfare initiatives that make a real difference.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card community-development-card">
+                    <div class="card-body text-center">
+                        <div class="development-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5 class="card-title">Youth Development</h5>
+                        <p class="card-text">Skills training, mentorship programs, and educational initiatives to empower the next generation of community leaders.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card community-development-card">
+                    <div class="card-body text-center">
+                        <div class="development-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="card-title">Social Connection</h5>
+                        <p class="card-text">Build lasting friendships, network with neighbors, and create a strong sense of community belonging and support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="contact-form-section">
+                    <h3 class="mb-4">Send Us a Message</h3>
+                    <form class="form-professional" method="POST" action="/contact">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <select class="form-control" id="subject" name="subject" required>
+                                    <option value="">Select a topic</option>
+                                    <option value="membership">Membership Inquiry</option>
+                                    <option value="volunteer">Volunteer Opportunities</option>
+                                    <option value="event">Event Information</option>
+                                    <option value="development">Community Development</option>
+                                    <option value="suggestion">Suggestion/Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Tell us how you'd like to contribute to our community..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our community newsletter for updates and events
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-professional">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="contact-info-section">
+                    <h3 class="mb-4">Contact Information</h3>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h6>Address</h6>
+                            <p>Oluyole Estate Extension<br>Ibadan, Oyo State<br>Nigeria</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h6>Phone</h6>
+                            <p>+234 (0) 123 456 7890<br>+234 (0) 987 654 3210</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h6>Email</h6>
+                            <p>info@oluyoleyouths.org<br>contact@oluyoleyouths.org</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h6>Office Hours</h6>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="social-media-section mt-4">
+                        <h6 class="mb-3">Follow Us</h6>
+                        <div class="social-links">
+                            <a href="#" class="social-link" title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link" title="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Impact Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="community-impact-section">
+                    <h3 class="text-center mb-4">Our Community Impact</h3>
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="impact-stat">
+                                <div class="impact-number">150+</div>
+                                <div class="impact-label">Active Members</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="impact-stat">
+                                <div class="impact-number">25+</div>
+                                <div class="impact-label">Community Projects</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="impact-stat">
+                                <div class="impact-number">500+</div>
+                                <div class="impact-label">Hours Volunteered</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="impact-stat">
+                                <div class="impact-number">100%</div>
+                                <div class="impact-label">Community Focused</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="cta-section">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h3>Ready to Make a Difference?</h3>
+                            <p>Join our community today and be part of positive change in Oluyole Estate Extension. Together, we can build a stronger, more connected neighborhood.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <a href="/membership" class="btn btn-professional me-3">
+                                <i class="fas fa-user-plus me-2"></i>Join Us
+                            </a>
+                            <a href="/volunteer" class="btn btn-outline-professional">
+                                <i class="fas fa-hands-helping me-2"></i>Volunteer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block script %}
+<!-- Contact CSS -->
+<link rel="stylesheet" href="/assets/community_app/css/contact.css">
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Form validation
+    const form = document.querySelector('.form-professional');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            if (isValid) {
+                // Show success message
+                alert('Thank you for your message! We\'ll get back to you soon.');
+                form.reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+    }
+    
+    // Animate impact numbers
+    const impactNumbers = document.querySelectorAll('.impact-number');
+    impactNumbers.forEach(number => {
+        const target = parseInt(number.textContent.replace(/\D/g, ''));
+        const duration = 2000;
+        
+        let start = 0;
+        const increment = target / (duration / 16);
+        
+        const updateNumber = () => {
+            start += increment;
+            if (start < target) {
+                number.textContent = Math.floor(start) + (number.textContent.includes('+') ? '+' : '') + (number.textContent.includes('%') ? '%' : '');
+                requestAnimationFrame(updateNumber);
+            } else {
+                number.textContent = target + (number.textContent.includes('+') ? '+' : '') + (number.textContent.includes('%') ? '%' : '');
+            }
+        };
+        
+        updateNumber();
+    });
+});
+</script>
+{% endblock %}
+

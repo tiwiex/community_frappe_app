@@ -2,146 +2,79 @@
 {% block title %}{{ meeting.meeting_title }} - Oluyole Estate Extension Youths Association{% endblock %}
 
 {% block content %}
-<section class="hero-wrap hero-wrap-2" style="background-image: url('/assets/community_app/images/meeting-detail-bg.jpg');" data-stellar-background-ratio="0.5">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row no-gutters slider-text align-items-end">
-      <div class="col-md-9 ftco-animate pb-5">
-       <p class="breadcrumbs mb-2">
-           <span class="mr-2"><a href="/index">Home <i class="ion-ios-arrow-forward"></i></a></span> 
-           <span class="mr-2"><a href="/meetings">Meetings <i class="ion-ios-arrow-forward"></i></a></span> 
-           <span>Meeting Details <i class="ion-ios-arrow-forward"></i></span>
-       </p>
-       <h1 class="mb-0 bread">{{ meeting.meeting_title }}</h1>
-     </div>
-   </div>
- </div>
+<!-- Meeting Detail Hero Section -->
+<section class="meeting-detail-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-professional mb-4">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/meetings">Meetings</a></li>
+                        <li class="breadcrumb-item active">{{ meeting.meeting_title }}</li>
+                    </ol>
+                </nav>
+                <h1>{{ meeting.meeting_title }}</h1>
+                <p class="meeting-meta">
+                    <i class="fas fa-calendar me-2"></i>{{ frappe.format_date(meeting.meeting_date) }} 
+                    <i class="fas fa-clock me-2 ms-3"></i>{{ meeting.meeting_time }}
+                    <i class="fas fa-map-marker-alt me-2 ms-3"></i>
+                    {% if meeting.meeting_location %}
+                        {{ frappe.db.get_value("Community Location", meeting.meeting_location, "location_name") or meeting.meeting_location }}
+                    {% else %}
+                        Not specified
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- Meeting Details Section -->
-<section class="ftco-section ftco-no-pt ftco-no-pb">
+<section class="py-5">
     <div class="container">
         <div class="row">
-            <!-- Meeting Information -->
-            <div class="col-md-8">
-                <div class="card">
+            <div class="col-lg-8">
+                <!-- Meeting Information -->
+                <div class="card professional-card mb-4">
                     <div class="card-header">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <h3 class="mb-0">{{ meeting.meeting_title }}</h3>
-                                <p class="text-muted mb-0">{{ meeting.meeting_type }}</p>
-                            </div>
-                            <div class="col-md-4 text-right">
-                                <span class="badge badge-{{ 'success' if meeting.status == 'Published' else 'warning' if meeting.status == 'Approved' else 'secondary' }} badge-lg">
-                                    {{ meeting.status }}
-                                </span>
-                            </div>
-                        </div>
+                        <h3><i class="fas fa-info-circle me-2"></i>Meeting Information</h3>
                     </div>
                     <div class="card-body">
-                        <!-- Meeting Details -->
-                        <div class="row mb-4">
+                        <div class="row">
                             <div class="col-md-6">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-calendar text-primary mr-2"></i>
-                                    <strong>Date:</strong> {{ frappe.format_date(meeting.meeting_date) }}
+                                <div class="meeting-detail-item">
+                                    <label><i class="fas fa-tag me-2"></i>Meeting Type:</label>
+                                    <span class="meeting-type-badge">{{ meeting.meeting_type }}</span>
+                                </div>
+                                <div class="meeting-detail-item">
+                                    <label><i class="fas fa-user me-2"></i>Presiding Officer:</label>
+                                    <span>{{ meeting.presiding_officer or 'Not specified' }}</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-clock-o text-primary mr-2"></i>
-                                    <strong>Time:</strong> {{ meeting.meeting_time }}
+                                <div class="meeting-detail-item">
+                                    <label><i class="fas fa-users me-2"></i>Total Attendees:</label>
+                                    <span>{{ meeting.total_attendees or 'Not specified' }}</span>
+                                </div>
+                                <div class="meeting-detail-item">
+                                    <label><i class="fas fa-check-circle me-2"></i>Status:</label>
+                                    <span class="meeting-status-{{ meeting.status.lower() }}">{{ meeting.status }}</span>
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="row mb-4">
-                            <div class="col-md-6">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-map-marker text-primary mr-2"></i>
-                                    <strong>Location:</strong> {{ meeting.meeting_location }}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-users text-primary mr-2"></i>
-                                    <strong>Attendees:</strong> {{ meeting.total_attendees or 'Not specified' }}
-                                </div>
-                            </div>
-                        </div>
-                        
-                        {% if meeting.presiding_officer or meeting.secretary %}
-                        <div class="row mb-4">
-                            {% if meeting.presiding_officer %}
-                            <div class="col-md-6">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-user text-primary mr-2"></i>
-                                    <strong>Presiding Officer:</strong> {{ meeting.presiding_officer }}
-                                </div>
-                            </div>
-                            {% endif %}
-                            {% if meeting.secretary %}
-                            <div class="col-md-6">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-pencil text-primary mr-2"></i>
-                                    <strong>Secretary:</strong> {{ meeting.secretary }}
-                                </div>
-                            </div>
-                            {% endif %}
-                        </div>
-                        {% endif %}
-                        
-                        <!-- Quorum Status -->
-                        {% if meeting.quorum_met is defined %}
-                        <div class="row mb-4">
-                            <div class="col-md-12">
-                                <div class="meeting-info-item">
-                                    <i class="fa fa-check-circle text-{{ 'success' if meeting.quorum_met else 'danger' }} mr-2"></i>
-                                    <strong>Quorum:</strong> 
-                                    <span class="text-{{ 'success' if meeting.quorum_met else 'danger' }}">
-                                        {{ 'Met' if meeting.quorum_met else 'Not Met' }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        {% endif %}
                     </div>
                 </div>
 
-                <!-- Agenda Items -->
-                {% if meeting.agenda_items %}
-                <div class="card mt-4">
+                <!-- Meeting Agenda -->
+                {% if meeting.meeting_agenda %}
+                <div class="card professional-card mb-4">
                     <div class="card-header">
-                        <h4 class="mb-0">
-                            <i class="fa fa-list mr-2"></i>Agenda Items
-                        </h4>
+                        <h3><i class="fas fa-list me-2"></i>Meeting Agenda</h3>
                     </div>
                     <div class="card-body">
-                        <div class="agenda-list">
-                            {% for item in meeting.agenda_items %}
-                            <div class="agenda-item">
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <h6 class="agenda-title">{{ item.agenda_item }}</h6>
-                                        {% if item.description %}
-                                        <p class="agenda-description">{{ item.description }}</p>
-                                        {% endif %}
-                                    </div>
-                                    <div class="col-md-4 text-right">
-                                        {% if item.presenter %}
-                                        <small class="text-muted">
-                                            <i class="fa fa-user mr-1"></i>{{ item.presenter }}
-                                        </small>
-                                        {% endif %}
-                                        {% if item.time_allotted %}
-                                        <br><small class="text-muted">
-                                            <i class="fa fa-clock-o mr-1"></i>{{ item.time_allotted }}
-                                        </small>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                            {% endfor %}
+                        <div class="meeting-content">
+                            {{ meeting.meeting_agenda|replace('\n', '<br>')|safe }}
                         </div>
                     </div>
                 </div>
@@ -149,52 +82,13 @@
 
                 <!-- Meeting Minutes -->
                 {% if meeting.meeting_minutes %}
-                <div class="card mt-4">
+                <div class="card professional-card mb-4">
                     <div class="card-header">
-                        <h4 class="mb-0">
-                            <i class="fa fa-file-text mr-2"></i>Meeting Minutes
-                        </h4>
+                        <h3><i class="fas fa-file-text me-2"></i>Meeting Minutes</h3>
                     </div>
                     <div class="card-body">
-                        <div class="meeting-minutes">
-                            {{ meeting.meeting_minutes | safe }}
-                        </div>
-                    </div>
-                </div>
-                {% endif %}
-
-                <!-- Decisions Made -->
-                {% if meeting.decisions_made %}
-                <div class="card mt-4">
-                    <div class="card-header">
-                        <h4 class="mb-0">
-                            <i class="fa fa-gavel mr-2"></i>Decisions Made
-                        </h4>
-                    </div>
-                    <div class="card-body">
-                        <div class="decisions-list">
-                            {% for decision in meeting.decisions_made %}
-                            <div class="decision-item">
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <h6 class="decision-title">{{ decision.decision_title }}</h6>
-                                        {% if decision.decision_description %}
-                                        <p class="decision-description">{{ decision.decision_description }}</p>
-                                        {% endif %}
-                                    </div>
-                                    <div class="col-md-4 text-right">
-                                        {% if decision.voting_result %}
-                                        <small class="text-muted">
-                                            <i class="fa fa-vote-yea mr-1"></i>{{ decision.voting_result }}
-                                        </small>
-                                        {% endif %}
-                                        {% if decision.implemented %}
-                                        <br><span class="badge badge-success">Implemented</span>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                            {% endfor %}
+                        <div class="meeting-content">
+                            {{ meeting.meeting_minutes|replace('\n', '<br>')|safe }}
                         </div>
                     </div>
                 </div>
@@ -202,171 +96,91 @@
 
                 <!-- Action Items -->
                 {% if meeting.action_items %}
-                <div class="card mt-4">
+                <div class="card professional-card mb-4">
                     <div class="card-header">
-                        <h4 class="mb-0">
-                            <i class="fa fa-tasks mr-2"></i>Action Items
-                        </h4>
+                        <h3><i class="fas fa-tasks me-2"></i>Action Items</h3>
                     </div>
                     <div class="card-body">
-                        <div class="action-items-list">
-                            {% for action in meeting.action_items %}
-                            <div class="action-item">
-                                <div class="row align-items-center">
-                                    <div class="col-md-6">
-                                        <h6 class="action-title">{{ action.action_item }}</h6>
-                                        {% if action.assigned_to %}
-                                        <small class="text-muted">
-                                            <i class="fa fa-user mr-1"></i>Assigned to: {{ action.assigned_to }}
-                                        </small>
-                                        {% endif %}
-                                    </div>
-                                    <div class="col-md-3">
-                                        {% if action.due_date %}
-                                        <small class="text-muted">
-                                            <i class="fa fa-calendar mr-1"></i>Due: {{ frappe.format_date(action.due_date) }}
-                                        </small>
-                                        {% endif %}
-                                    </div>
-                                    <div class="col-md-3 text-right">
-                                        <span class="badge badge-{{ 'success' if action.status == 'Completed' else 'warning' if action.status == 'In Progress' else 'danger' if action.status == 'Cancelled' else 'secondary' }}">
-                                            {{ action.status }}
-                                        </span>
-                                        {% if action.priority %}
-                                        <br><small class="text-muted">
-                                            <i class="fa fa-flag mr-1"></i>{{ action.priority }} Priority
-                                        </small>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                            {% endfor %}
+                        <div class="meeting-content">
+                            {{ meeting.action_items|replace('\n', '<br>')|safe }}
                         </div>
                     </div>
                 </div>
                 {% endif %}
 
-                <!-- Attachments -->
-                {% if meeting.attachments %}
-                <div class="card mt-4">
+                <!-- Next Meeting -->
+                {% if meeting.next_meeting_date %}
+                <div class="card professional-card mb-4">
                     <div class="card-header">
-                        <h4 class="mb-0">
-                            <i class="fa fa-paperclip mr-2"></i>Attachments
-                        </h4>
+                        <h3><i class="fas fa-calendar-plus me-2"></i>Next Meeting</h3>
                     </div>
                     <div class="card-body">
-                        <div class="attachments-list">
-                            {% for attachment in meeting.attachments %}
-                            <div class="attachment-item">
-                                <div class="row align-items-center">
-                                    <div class="col-md-8">
-                                        <i class="fa fa-file mr-2"></i>
-                                        <strong>{{ attachment.attachment_name }}</strong>
-                                        {% if attachment.description %}
-                                        <br><small class="text-muted">{{ attachment.description }}</small>
-                                        {% endif %}
-                                    </div>
-                                    <div class="col-md-4 text-right">
-                                        {% if attachment.file_attachment %}
-                                        <a href="{{ attachment.file_attachment }}" class="btn btn-sm btn-outline-primary" target="_blank">
-                                            <i class="fa fa-download mr-1"></i>Download
-                                        </a>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                            {% endfor %}
+                        <div class="meeting-detail-item">
+                            <label><i class="fas fa-calendar me-2"></i>Next Meeting Date:</label>
+                            <span>{{ frappe.format_date(meeting.next_meeting_date) }}</span>
                         </div>
                     </div>
                 </div>
                 {% endif %}
             </div>
 
-            <!-- Sidebar -->
-            <div class="col-md-4">
-                <!-- Next Meeting -->
-                {% if meeting.next_meeting_date %}
-                <div class="card mb-4">
+            <div class="col-lg-4">
+                <!-- Meeting Actions -->
+                <div class="card professional-card mb-4">
                     <div class="card-header">
-                        <h5 class="mb-0">
-                            <i class="fa fa-calendar-plus mr-2"></i>Next Meeting
-                        </h5>
+                        <h3><i class="fas fa-download me-2"></i>Download</h3>
                     </div>
                     <div class="card-body">
-                        <div class="next-meeting-info">
-                            <p class="mb-2">
-                                <strong>Date:</strong> {{ frappe.format_date(meeting.next_meeting_date) }}
-                            </p>
-                            {% if meeting.next_meeting_time %}
-                            <p class="mb-2">
-                                <strong>Time:</strong> {{ meeting.next_meeting_time }}
-                            </p>
-                            {% endif %}
-                            {% if meeting.next_meeting_location %}
-                            <p class="mb-2">
-                                <strong>Location:</strong> {{ meeting.next_meeting_location }}
-                            </p>
-                            {% endif %}
+                        {% if meeting.status == 'Published' %}
+                        <a href="/meetings/{{ meeting.name }}/download" class="btn btn-professional w-100 mb-3">
+                            <i class="fas fa-file-pdf me-2"></i>Download Minutes (PDF)
+                        </a>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            This meeting is not yet published and cannot be downloaded.
                         </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Meeting Attachments -->
+                {% if attachments %}
+                <div class="card professional-card mb-4">
+                    <div class="card-header">
+                        <h3><i class="fas fa-paperclip me-2"></i>Attachments</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for attachment in attachments %}
+                        <div class="attachment-item">
+                            <a href="{{ attachment.attachment_file }}" target="_blank" class="btn btn-outline-professional w-100 mb-2">
+                                <i class="fas fa-download me-2"></i>{{ attachment.attachment_name }}
+                            </a>
+                        </div>
+                        {% endfor %}
                     </div>
                 </div>
                 {% endif %}
 
-                <!-- Quick Actions -->
-                <div class="card mb-4">
+                <!-- Related Meetings -->
+                {% if related_meetings %}
+                <div class="card professional-card">
                     <div class="card-header">
-                        <h5 class="mb-0">
-                            <i class="fa fa-cog mr-2"></i>Quick Actions
-                        </h5>
+                        <h3><i class="fas fa-calendar-alt me-2"></i>Related Meetings</h3>
                     </div>
                     <div class="card-body">
-                        <div class="d-grid gap-2">
-                            <a href="/meetings" class="btn btn-outline-primary">
-                                <i class="fa fa-arrow-left mr-2"></i>Back to Meetings
-                            </a>
-                            {% if meeting.status == 'Published' %}
-                            <a href="/meetings/{{ meeting.name }}/download" class="btn btn-outline-success">
-                                <i class="fa fa-download mr-2"></i>Download PDF
-                            </a>
-                            {% endif %}
-                            <a href="/contact" class="btn btn-outline-info">
-                                <i class="fa fa-envelope mr-2"></i>Contact Us
+                        {% for related in related_meetings %}
+                        <div class="related-meeting-item">
+                            <a href="/meetings/{{ related.name }}" class="related-meeting-link">
+                                <strong>{{ related.meeting_title }}</strong>
+                                <br><small class="text-muted">{{ frappe.format_date(related.meeting_date) }}</small>
                             </a>
                         </div>
+                        {% if not loop.last %}<hr>{% endif %}
+                        {% endfor %}
                     </div>
                 </div>
-
-                <!-- Meeting Statistics -->
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="mb-0">
-                            <i class="fa fa-chart-bar mr-2"></i>Meeting Statistics
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="stat-item">
-                            <strong>Total Attendees:</strong> {{ meeting.total_attendees or 'Not specified' }}
-                        </div>
-                        {% if meeting.quorum_met is defined %}
-                        <div class="stat-item">
-                            <strong>Quorum Status:</strong> 
-                            <span class="text-{{ 'success' if meeting.quorum_met else 'danger' }}">
-                                {{ 'Met' if meeting.quorum_met else 'Not Met' }}
-                            </span>
-                        </div>
-                        {% endif %}
-                        {% if meeting.decisions_made %}
-                        <div class="stat-item">
-                            <strong>Decisions Made:</strong> {{ meeting.decisions_made|length }}
-                        </div>
-                        {% endif %}
-                        {% if meeting.action_items %}
-                        <div class="stat-item">
-                            <strong>Action Items:</strong> {{ meeting.action_items|length }}
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -374,53 +188,142 @@
 {% endblock %}
 
 {% block script %}
+<!-- Meetings CSS -->
+<link rel="stylesheet" href="/assets/community_app/css/meetings.css">
+
 <style>
-.meeting-info-item {
+/* Meeting Detail Styles */
+.meeting-detail-hero {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 3rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.meeting-detail-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/assets/community_app/images/oluyole-bg.jpg') no-repeat center center;
+    background-size: cover;
+    opacity: 0.3;
+}
+
+.meeting-detail-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.meeting-detail-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
     margin-bottom: 1rem;
-    padding: 0.5rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.agenda-item, .decision-item, .action-item, .attachment-item {
-    padding: 1rem 0;
-    border-bottom: 1px solid #eee;
-}
-
-.agenda-item:last-child, .decision-item:last-child, .action-item:last-child, .attachment-item:last-child {
-    border-bottom: none;
-}
-
-.agenda-title, .decision-title, .action-title {
-    color: #333;
-    margin-bottom: 0.5rem;
-}
-
-.agenda-description, .decision-description {
-    color: #666;
+.meeting-meta {
+    font-size: 1.1rem;
+    opacity: 0.9;
     margin-bottom: 0;
 }
 
-.meeting-minutes {
-    line-height: 1.6;
+.meeting-detail-item {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.meeting-detail-item label {
+    font-weight: 600;
+    color: #1e3c72;
+    margin-right: 0.5rem;
+    min-width: 150px;
+}
+
+.meeting-content {
+    line-height: 1.8;
     color: #333;
 }
 
-.stat-item {
+.attachment-item {
     margin-bottom: 0.5rem;
-    padding: 0.25rem 0;
 }
 
-.badge-lg {
-    font-size: 0.9rem;
-    padding: 0.5rem 1rem;
+.related-meeting-item {
+    margin-bottom: 1rem;
+}
+
+.related-meeting-link {
+    color: #1e3c72;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.related-meeting-link:hover {
+    color: #ff6b6b;
+}
+
+.meeting-type-badge {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.meeting-status-published {
+    background: #28a745;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.meeting-status-draft {
+    background: #ffc107;
+    color: #333;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.meeting-status-cancelled {
+    background: #dc3545;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 @media (max-width: 768px) {
-    .meeting-info-item {
-        margin-bottom: 0.5rem;
+    .meeting-detail-hero h1 {
+        font-size: 2rem;
     }
     
-    .agenda-item, .decision-item, .action-item, .attachment-item {
-        padding: 0.75rem 0;
+    .meeting-detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .meeting-detail-item label {
+        min-width: auto;
+        margin-bottom: 0.5rem;
     }
 }
 </style>

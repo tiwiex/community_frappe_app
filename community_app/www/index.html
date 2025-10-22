@@ -96,15 +96,15 @@
                     <div class="stat-label">Active Members</div>
                 </div>
             </div>
-            <div class="col-md-3 col-sm-6 mb-4">
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <i class="fa fa-calendar fa-3x"></i>
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fa fa-calendar fa-3x"></i>
+                            </div>
+                            <div class="stat-number" data-count="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Meetings`')[0][0] or 0 }}">0</div>
+                            <div class="stat-label">Meetings Held</div>
+                        </div>
                     </div>
-                    <div class="stat-number" data-count="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes`')[0][0] or 0 }}">0</div>
-                    <div class="stat-label">Meetings Held</div>
-                </div>
-            </div>
             <div class="col-md-3 col-sm-6 mb-4">
                 <div class="stat-card">
                     <div class="stat-icon">
@@ -279,27 +279,43 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <style>
-/* Professional Hero Section - Inspired by Braga Festival */
-.hero-section {
-    position: relative;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-}
+        /* Professional Hero Section - Inspired by Braga Festival */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
 
-.hero-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="300" fill="url(%23a)"/><circle cx="800" cy="300" r="200" fill="url(%23a)"/><circle cx="400" cy="700" r="250" fill="url(%23a)"/></svg>') no-repeat center center;
-    background-size: cover;
-    opacity: 0.3;
-}
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            {% if community_settings and community_settings.hero_background_image %}
+            background: url('{{ community_settings.hero_background_image }}') no-repeat center center;
+            {% else %}
+            background: url('/assets/community_app/images/oluyole-bg.jpg') no-repeat center center;
+            {% endif %}
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="300" fill="url(%23a)"/><circle cx="800" cy="300" r="200" fill="url(%23a)"/><circle cx="400" cy="700" r="250" fill="url(%23a)"/></svg>') no-repeat center center;
+            background-size: cover;
+            opacity: 0.2;
+        }
 
 .hero-overlay {
     position: absolute;

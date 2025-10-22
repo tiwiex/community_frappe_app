@@ -6,4 +6,11 @@ from frappe.model.document import Document
 
 
 class CommunityMeetingAttachment(Document):
-	pass
+    def validate(self):
+        # Ensure attachment name is not empty
+        if not self.attachment_name:
+            frappe.throw("Attachment Name is required")
+        
+        # Ensure attachment file is provided
+        if not self.attachment_file:
+            frappe.throw("Attachment File is required")

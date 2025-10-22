@@ -2,122 +2,145 @@
 {% block title %}News - Oluyole Estate Extension Youths Association{% endblock %}
 
 {% block content %}
-<section class="hero-wrap hero-wrap-2" style="background-image: url('/assets/community_app/images/news-hero-bg.jpg');" data-stellar-background-ratio="0.5">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row no-gutters slider-text align-items-end">
-      <div class="col-md-9 ftco-animate pb-5">
-       <p class="breadcrumbs mb-2"><span class="mr-2"><a href="/index">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>News <i class="ion-ios-arrow-forward"></i></span></p>
-       <h1 class="mb-0 bread">Community News</h1>
-     </div>
-   </div>
- </div>
-</section>
-
-<!-- News Section -->
-<section class="ftco-section ftco-no-pt ftco-no-pb">
+<!-- News Hero Section -->
+<section class="news-hero">
     <div class="container">
-        <div class="row justify-content-center mb-4">
-            <div class="col-md-7 heading-section text-center ftco-animate">
-                <span class="subheading">Community News</span>
-                <h2>Latest Updates & Announcements</h2>
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-professional mb-4">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">News</li>
+                    </ol>
+                </nav>
+                <h1>Community News</h1>
                 <p>Stay informed with the latest news and updates from our community.</p>
             </div>
         </div>
-        
-        <!-- News Statistics -->
-        <div class="row mb-5">
-            <div class="col-md-6 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ total_news }}">{{ total_news }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Total News Articles</span>
-                        </div>
+    </div>
+</section>
+
+<!-- News Statistics -->
+<section class="news-stats">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-newspaper"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ total_news }}">{{ total_news }}</div>
+                    <div class="stat-label">Total News Articles</div>
                 </div>
             </div>
-            <div class="col-md-6 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ featured_count }}">{{ featured_count }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Featured Articles</span>
-                        </div>
+            <div class="col-md-6">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ featured_count }}">{{ featured_count }}</div>
+                    <div class="stat-label">Featured Articles</div>
                 </div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="py-5">
+    <div class="container">
 
         <!-- Featured News -->
         {% if featured_news %}
-        <div class="row mb-5">
-            <div class="col-md-12">
+        <div class="featured-news-professional mb-5">
+            <div class="featured-content">
                 <h3 class="mb-4">Featured News</h3>
-            </div>
-        </div>
-        <div class="row">
-            {% for article in featured_news %}
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 featured-news-card">
-                    <div class="card-header">
-                        <span class="badge badge-warning">Featured</span>
-                        <span class="badge badge-info">{{ article.category }}</span>
-                    </div>
-                    <div class="card-body">
-                        <h5 class="card-title">{{ article.title }}</h5>
-                        <p class="card-text">{{ article.excerpt[:150] }}{% if article.excerpt|length > 150 %}...{% endif %}</p>
-                        <div class="news-meta">
-                            <small class="text-muted">
-                                <i class="fa fa-calendar mr-1"></i>
-                                {{ frappe.format_date(article.published_date) }}
-                                <i class="fa fa-user ml-2 mr-1"></i>
-                                {{ article.author }}
-                            </small>
+                <div class="row">
+                    {% for article in featured_news %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card news-card-professional">
+                            <div class="card-header">
+                                <span class="news-featured-badge">Featured</span>
+                                <span class="news-category-badge">{{ article.category }}</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">{{ article.title }}</h5>
+                                <p class="card-text">{{ article.excerpt[:150] }}{% if article.excerpt|length > 150 %}...{% endif %}</p>
+                                <div class="news-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-icon">
+                                            <i class="fas fa-calendar"></i>
+                                        </div>
+                                        <div class="meta-content">
+                                            <div class="meta-label">Published</div>
+                                            <div class="meta-value">{{ frappe.format_date(article.published_date) }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="meta-content">
+                                            <div class="meta-label">Author</div>
+                                            <div class="meta-value">{{ article.author }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <a href="/news/{{ article.name }}" class="btn btn-professional">
+                                    <i class="fas fa-eye me-2"></i>Read More
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-footer">
-                        <a href="/news/{{ article.name }}" class="btn btn-primary btn-sm">
-                            <i class="fa fa-eye mr-1"></i> Read More
-                        </a>
-                    </div>
+                    {% endfor %}
                 </div>
             </div>
-            {% endfor %}
         </div>
         {% endif %}
 
         <!-- Latest News -->
         <div class="row mb-4">
             <div class="col-md-12">
-                <h3 class="mb-4">Latest News</h3>
+                <h3 class="section-title">Latest News</h3>
             </div>
         </div>
         <div class="row">
             {% for article in latest_news %}
             <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <span class="badge badge-primary">{{ article.category }}</span>
-                        <small class="text-muted">{{ frappe.format_date(article.published_date) }}</small>
+                <div class="card news-card-professional">
+                    <div class="card-header">
+                        <span class="news-status-published">Published</span>
+                        <span class="news-category-badge">{{ article.category }}</span>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">{{ article.title }}</h5>
                         <p class="card-text">{{ article.excerpt[:100] }}{% if article.excerpt|length > 100 %}...{% endif %}</p>
                         <div class="news-meta">
-                            <small class="text-muted">
-                                <i class="fa fa-user mr-1"></i>
-                                {{ article.author }}
-                            </small>
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <div class="meta-label">Published</div>
+                                    <div class="meta-value">{{ frappe.format_date(article.published_date) }}</div>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <div class="meta-label">Author</div>
+                                    <div class="meta-value">{{ article.author }}</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="card-footer">
-                        <a href="/news/{{ article.name }}" class="btn btn-outline-primary btn-sm">
-                            <i class="fa fa-eye mr-1"></i> Read More
+                        <a href="/news/{{ article.name }}" class="btn btn-professional">
+                            <i class="fas fa-eye me-2"></i>Read More
                         </a>
                     </div>
                 </div>
@@ -128,11 +151,16 @@
         <!-- No news message -->
         {% if not news %}
         <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="alert alert-info">
-                    <h4>No news found</h4>
-                    <p>There are no news articles available at the moment.</p>
-                    <a href="/contact" class="btn btn-primary">Contact Us</a>
+            <div class="col-md-12">
+                <div class="no-news-professional">
+                    <div class="no-news-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>No News Found</h3>
+                    <p>There are no news articles available at the moment. Check back soon for the latest updates!</p>
+                    <a href="/contact" class="btn btn-professional">
+                        <i class="fas fa-envelope me-2"></i>Contact Us
+                    </a>
                 </div>
             </div>
         </div>
@@ -142,13 +170,16 @@
 {% endblock %}
 
 {% block script %}
+<!-- News CSS -->
+<link rel="stylesheet" href="/assets/community_app/css/news.css">
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Counter animation
-    const counters = document.querySelectorAll('.number');
+    const counters = document.querySelectorAll('.stat-number');
     counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-number'));
-        const duration = 1000;
+        const duration = 2000;
         
         let start = 0;
         const increment = target / (duration / 16);
@@ -167,32 +198,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-
-<style>
-.featured-news-card {
-    border: 2px solid #ffc107;
-    box-shadow: 0 4px 15px rgba(255,193,7,0.2);
-}
-
-.news-meta {
-    margin-top: 1rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid #eee;
-}
-
-.card-header .badge {
-    font-size: 0.8rem;
-}
-
-.card-text {
-    font-size: 0.9rem;
-    color: #666;
-}
-
-@media (max-width: 768px) {
-    .featured-news-card {
-        margin-bottom: 1rem;
-    }
-}
-</style>
 {% endblock %}

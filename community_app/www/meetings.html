@@ -2,91 +2,89 @@
 {% block title %}Meetings - Oluyole Estate Extension Youths Association{% endblock %}
 
 {% block content %}
-<section class="hero-wrap hero-wrap-2" style="background-image: url('/assets/community_app/images/meeting-hero-bg.jpg');" data-stellar-background-ratio="0.5">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row no-gutters slider-text align-items-end">
-      <div class="col-md-9 ftco-animate pb-5">
-       <p class="breadcrumbs mb-2"><span class="mr-2"><a href="/index">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Meetings <i class="ion-ios-arrow-forward"></i></span></p>
-       <h1 class="mb-0 bread">Community Meetings</h1>
-     </div>
-   </div>
- </div>
-</section>
-
-<!-- Meetings Section -->
-<section class="ftco-section ftco-no-pt ftco-no-pb">
+<!-- Meetings Hero Section -->
+<section class="meetings-hero">
     <div class="container">
-        <div class="row justify-content-center mb-4">
-            <div class="col-md-7 heading-section text-center ftco-animate">
-                <span class="subheading">Meeting Minutes</span>
-                <h2>Community Meeting Records</h2>
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-professional mb-4">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">Meetings</li>
+                    </ol>
+                </nav>
+                <h1>Community Meetings</h1>
                 <p>Stay updated with our community meetings, decisions, and action items.</p>
             </div>
         </div>
-        
-        <!-- Meeting Statistics -->
-        <div class="row mb-5">
-            <div class="col-md-3 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes`')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes`')[0][0] or 0 }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Total Meetings</span>
-                        </div>
+    </div>
+</section>
+
+<!-- Meeting Statistics -->
+<section class="meeting-stats">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes`')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes`')[0][0] or 0 }}</div>
+                    <div class="stat-label">Total Meetings</div>
                 </div>
             </div>
-            <div class="col-md-3 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE status = "Published"')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE status = "Published"')[0][0] or 0 }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Published Minutes</span>
-                        </div>
+            <div class="col-md-3">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE status = "Published"')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE status = "Published"')[0][0] or 0 }}</div>
+                    <div class="stat-label">Published Minutes</div>
                 </div>
             </div>
-            <div class="col-md-3 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE meeting_date >= CURDATE()')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE meeting_date >= CURDATE()')[0][0] or 0 }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Upcoming Meetings</span>
-                        </div>
+            <div class="col-md-3">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE meeting_date >= CURDATE()')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Minutes` WHERE meeting_date >= CURDATE()')[0][0] or 0 }}</div>
+                    <div class="stat-label">Upcoming Meetings</div>
                 </div>
             </div>
-            <div class="col-md-3 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Action Item` WHERE status = "Open"')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Action Item` WHERE status = "Open"')[0][0] or 0 }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Open Action Items</span>
-                        </div>
+            <div class="col-md-3">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Action Item` WHERE status = "Open"')[0][0] or 0 }}">{{ frappe.db.sql('SELECT COUNT(name) FROM `tabCommunity Action Item` WHERE status = "Open"')[0][0] or 0 }}</div>
+                    <div class="stat-label">Open Action Items</div>
                 </div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Meetings Section -->
+<section class="py-5">
+    <div class="container">
 
         <!-- Meeting Filters -->
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <div class="meeting-filters">
-                    <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-outline-primary active" data-filter="all">All Meetings</button>
-                        <button type="button" class="btn btn-outline-primary" data-filter="published">Published</button>
-                        <button type="button" class="btn btn-outline-primary" data-filter="upcoming">Upcoming</button>
-                        <button type="button" class="btn btn-outline-primary" data-filter="past">Past</button>
-                    </div>
+        <div class="meeting-filters-professional">
+            <div class="text-center">
+                <h3 class="mb-4">Filter Meetings</h3>
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn-professional active" data-filter="all">
+                        <i class="fas fa-list me-2"></i>All Meetings
+                    </button>
+                    <button type="button" class="filter-btn-professional" data-filter="published">
+                        <i class="fas fa-check-circle me-2"></i>Published
+                    </button>
+                    <button type="button" class="filter-btn-professional" data-filter="upcoming">
+                        <i class="fas fa-calendar-check me-2"></i>Upcoming
+                    </button>
+                    <button type="button" class="filter-btn-professional" data-filter="past">
+                        <i class="fas fa-history me-2"></i>Past Meetings
+                    </button>
                 </div>
             </div>
         </div>
@@ -98,49 +96,74 @@
                        "meeting_type", "status", "total_attendees", "presiding_officer"], 
                 order_by="meeting_date desc") %}
             <div class="col-md-6 col-lg-4 mb-4 meeting-item" data-status="{{ meeting.status.lower() }}" data-date="{{ meeting.meeting_date }}">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <span class="badge badge-{{ 'success' if meeting.status == 'Published' else 'warning' if meeting.status == 'Approved' else 'secondary' }}">
+                <div class="card meeting-card-professional">
+                    <div class="card-header">
+                        <span class="meeting-status-{{ meeting.status.lower() }}">
                             {{ meeting.status }}
                         </span>
-                        <span class="badge badge-info">{{ meeting.meeting_type }}</span>
+                        <span class="meeting-type-badge">{{ meeting.meeting_type }}</span>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">{{ meeting.meeting_title }}</h5>
-                        <div class="meeting-details">
-                            <p class="mb-2">
-                                <i class="fa fa-calendar mr-2"></i>
-                                <strong>Date:</strong> {{ frappe.format_date(meeting.meeting_date) }}
-                            </p>
-                            <p class="mb-2">
-                                <i class="fa fa-clock-o mr-2"></i>
-                                <strong>Time:</strong> {{ meeting.meeting_time }}
-                            </p>
-                            <p class="mb-2">
-                                <i class="fa fa-map-marker mr-2"></i>
-                                <strong>Location:</strong> {{ meeting.meeting_location }}
-                            </p>
+                        <div class="meeting-details-professional">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Date</div>
+                                    <div class="detail-value">{{ frappe.format_date(meeting.meeting_date) }}</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Time</div>
+                                    <div class="detail-value">{{ meeting.meeting_time }}</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Location</div>
+                                    <div class="detail-value">{{ meeting.meeting_location }}</div>
+                                </div>
+                            </div>
                             {% if meeting.presiding_officer %}
-                            <p class="mb-2">
-                                <i class="fa fa-user mr-2"></i>
-                                <strong>Presiding Officer:</strong> {{ meeting.presiding_officer }}
-                            </p>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Presiding Officer</div>
+                                    <div class="detail-value">{{ meeting.presiding_officer }}</div>
+                                </div>
+                            </div>
                             {% endif %}
                             {% if meeting.total_attendees %}
-                            <p class="mb-2">
-                                <i class="fa fa-users mr-2"></i>
-                                <strong>Attendees:</strong> {{ meeting.total_attendees }}
-                            </p>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Attendees</div>
+                                    <div class="detail-value">{{ meeting.total_attendees }}</div>
+                                </div>
+                            </div>
                             {% endif %}
                         </div>
                     </div>
                     <div class="card-footer">
-                        <a href="/meetings/{{ meeting.name }}" class="btn btn-primary btn-sm">
-                            <i class="fa fa-eye mr-1"></i> View Minutes
+                        <a href="/meetings/{{ meeting.name }}" class="btn btn-professional">
+                            <i class="fas fa-eye me-2"></i>View Minutes
                         </a>
                         {% if meeting.status == 'Published' %}
-                        <a href="/meetings/{{ meeting.name }}/download" class="btn btn-outline-secondary btn-sm ml-2">
-                            <i class="fa fa-download mr-1"></i> Download
+                        <a href="/meetings/{{ meeting.name }}/download" class="btn btn-outline-professional">
+                            <i class="fas fa-download me-2"></i>Download
                         </a>
                         {% endif %}
                     </div>
@@ -152,11 +175,16 @@
         <!-- No meetings message -->
         {% if not frappe.get_all("Community Minutes") %}
         <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="alert alert-info">
-                    <h4>No meetings found</h4>
-                    <p>There are no meeting minutes available at the moment.</p>
-                    <a href="/contact" class="btn btn-primary">Contact Us</a>
+            <div class="col-md-12">
+                <div class="no-meetings-professional">
+                    <div class="no-meetings-icon">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+                    <h3>No Meetings Found</h3>
+                    <p>There are no meeting minutes available at the moment. Check back soon for upcoming meetings!</p>
+                    <a href="/contact" class="btn btn-professional">
+                        <i class="fas fa-envelope me-2"></i>Contact Us
+                    </a>
                 </div>
             </div>
         </div>
@@ -226,6 +254,9 @@
 {% endblock %}
 
 {% block script %}
+<!-- Meetings CSS -->
+<link rel="stylesheet" href="/assets/community_app/css/meetings.css">
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Meeting filter functionality
@@ -269,10 +300,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // Counter animation
-    const counters = document.querySelectorAll('.number');
+    const counters = document.querySelectorAll('.stat-number');
     counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-number'));
-        const duration = 1000;
+        const duration = 2000;
         
         let start = 0;
         const increment = target / (duration / 16);
@@ -292,50 +323,4 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
-.meeting-filters {
-    margin-bottom: 2rem;
-}
-
-.meeting-filters .btn-group .btn {
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.meeting-item {
-    transition: all 0.3s ease;
-}
-
-.meeting-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.upcoming-meeting-card {
-    border: 2px solid #007bff;
-    box-shadow: 0 4px 15px rgba(0,123,255,0.2);
-}
-
-.meeting-details p {
-    font-size: 0.9rem;
-    color: #666;
-}
-
-.card-header .badge {
-    font-size: 0.8rem;
-}
-
-@media (max-width: 768px) {
-    .meeting-filters .btn-group {
-        display: flex;
-        flex-wrap: wrap;
-    }
-    
-    .meeting-filters .btn-group .btn {
-        flex: 1;
-        margin-right: 0.25rem;
-        margin-bottom: 0.5rem;
-    }
-}
-</style>
 {% endblock %}

@@ -2,78 +2,77 @@
 {% block title %}Events - Oluyole Estate Extension Youths Association{% endblock %}
 
 {% block content %}
-<section class="hero-wrap hero-wrap-2" style="background-image: url('/assets/community_app/images/events-hero-bg.jpg');" data-stellar-background-ratio="0.5">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row no-gutters slider-text align-items-end">
-      <div class="col-md-9 ftco-animate pb-5">
-       <p class="breadcrumbs mb-2"><span class="mr-2"><a href="/index">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Events <i class="ion-ios-arrow-forward"></i></span></p>
-       <h1 class="mb-0 bread">Community Events</h1>
-     </div>
-   </div>
- </div>
-</section>
-
-<!-- Events Section -->
-<section class="ftco-section ftco-no-pt ftco-no-pb">
+<!-- Events Hero Section -->
+<section class="events-hero">
     <div class="container">
-        <div class="row justify-content-center mb-4">
-            <div class="col-md-7 heading-section text-center ftco-animate">
-                <span class="subheading">Community Events</span>
-                <h2>Upcoming & Past Events</h2>
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="breadcrumb-professional mb-4">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">Events</li>
+                    </ol>
+                </nav>
+                <h1>Community Events</h1>
                 <p>Join us for exciting community events and activities throughout the year.</p>
             </div>
         </div>
-        
-        <!-- Event Statistics -->
-        <div class="row mb-5">
-            <div class="col-md-4 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ total_events }}">{{ total_events }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Total Events</span>
-                        </div>
+    </div>
+</section>
+
+<!-- Events Statistics -->
+<section class="event-stats">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ total_events }}">{{ total_events }}</div>
+                    <div class="stat-label">Total Events</div>
                 </div>
             </div>
-            <div class="col-md-4 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ upcoming_count }}">{{ upcoming_count }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Upcoming Events</span>
-                        </div>
+            <div class="col-md-4">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ upcoming_count }}">{{ upcoming_count }}</div>
+                    <div class="stat-label">Upcoming Events</div>
                 </div>
             </div>
-            <div class="col-md-4 text-center">
-                <div class="counter-wrap">
-                    <div class="block-18">
-                        <div class="text">
-                            <strong class="number" data-number="{{ past_events }}">{{ past_events }}</strong>
-                        </div>
-                        <div class="text">
-                            <span>Past Events</span>
-                        </div>
+            <div class="col-md-4">
+                <div class="stat-item-professional">
+                    <div class="stat-icon">
+                        <i class="fas fa-history"></i>
                     </div>
+                    <div class="stat-number" data-number="{{ past_events }}">{{ past_events }}</div>
+                    <div class="stat-label">Past Events</div>
                 </div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Events Section -->
+<section class="py-5">
+    <div class="container">
 
         <!-- Event Filters -->
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <div class="event-filters">
-                    <div class="btn-group" role="group">
-                        <button type="button" class="btn btn-outline-primary active" data-filter="all">All Events</button>
-                        <button type="button" class="btn btn-outline-primary" data-filter="upcoming">Upcoming</button>
-                        <button type="button" class="btn btn-outline-primary" data-filter="past">Past</button>
-                    </div>
+        <div class="event-filters-professional">
+            <div class="text-center">
+                <h3 class="mb-4">Filter Events</h3>
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn-professional active" data-filter="all">
+                        <i class="fas fa-list me-2"></i>All Events
+                    </button>
+                    <button type="button" class="filter-btn-professional" data-filter="upcoming">
+                        <i class="fas fa-calendar-check me-2"></i>Upcoming
+                    </button>
+                    <button type="button" class="filter-btn-professional" data-filter="past">
+                        <i class="fas fa-history me-2"></i>Past Events
+                    </button>
                 </div>
             </div>
         </div>
@@ -82,48 +81,64 @@
         <div class="row">
             {% for event in events %}
             <div class="col-md-6 col-lg-4 mb-4 event-item" data-date="{{ event.event_date }}">
-                <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <span class="badge badge-{{ 'success' if event.event_date >= frappe.utils.getdate(frappe.utils.today()) else 'secondary' }}">
+                <div class="card event-card-professional">
+                    <div class="card-header">
+                        <span class="event-status-{{ 'upcoming' if event.event_date >= frappe.utils.getdate(frappe.utils.today()) else 'past' }}">
                             {{ 'Upcoming' if event.event_date >= frappe.utils.getdate(frappe.utils.today()) else 'Past' }}
                         </span>
-                        <span class="badge badge-info">{{ event.event_type }}</span>
+                        <span class="event-type-badge">{{ event.event_type }}</span>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">{{ event.event_title }}</h5>
-                        <div class="event-details">
-                            <p class="mb-2">
-                                <i class="fa fa-calendar mr-2"></i>
-                                <strong>Date:</strong> {{ frappe.format_date(event.event_date) }}
-                            </p>
-                            <p class="mb-2">
-                                <i class="fa fa-clock-o mr-2"></i>
-                                <strong>Time:</strong> {{ event.start_time }}
-                            </p>
-                            <p class="mb-2">
-                                <i class="fa fa-map-marker mr-2"></i>
-                                <strong>Location:</strong> {{ event.location }}
-                            </p>
+                        <div class="event-details-professional">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Date</div>
+                                    <div class="detail-value">{{ frappe.format_date(event.event_date) }}</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Time</div>
+                                    <div class="detail-value">{{ event.start_time }}</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Location</div>
+                                    <div class="detail-value">{{ event.location }}</div>
+                                </div>
+                            </div>
                             {% if event.organizer_name %}
-                            <p class="mb-2">
-                                <i class="fa fa-user mr-2"></i>
-                                <strong>Organizer:</strong> {{ event.organizer_name }}
-                            </p>
-                            {% endif %}
-                            {% if event.organizer_phone %}
-                            <p class="mb-2">
-                                <i class="fa fa-phone mr-2"></i>
-                                <strong>Contact:</strong> {{ event.organizer_phone }}
-                            </p>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Organizer</div>
+                                    <div class="detail-value">{{ event.organizer_name }}</div>
+                                </div>
+                            </div>
                             {% endif %}
                         </div>
                         {% if event.event_description %}
-                        <p class="card-text">{{ event.event_description[:100] }}{% if event.event_description|length > 100 %}...{% endif %}</p>
+                        <div class="event-description">
+                            <p>{{ event.event_description[:100] }}{% if event.event_description|length > 100 %}...{% endif %}</p>
+                        </div>
                         {% endif %}
                     </div>
                     <div class="card-footer">
-                        <a href="/events/{{ event.name }}" class="btn btn-primary btn-sm">
-                            <i class="fa fa-eye mr-1"></i> View Details
+                        <a href="/events/{{ event.name }}" class="btn btn-professional">
+                            <i class="fas fa-eye me-2"></i>View Details
                         </a>
                     </div>
                 </div>
@@ -134,11 +149,16 @@
         <!-- No events message -->
         {% if not events %}
         <div class="row">
-            <div class="col-md-12 text-center">
-                <div class="alert alert-info">
-                    <h4>No events found</h4>
-                    <p>There are no community events available at the moment.</p>
-                    <a href="/contact" class="btn btn-primary">Contact Us</a>
+            <div class="col-md-12">
+                <div class="no-events-professional">
+                    <div class="no-events-icon">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+                    <h3>No Events Found</h3>
+                    <p>There are no community events available at the moment. Check back soon for upcoming events!</p>
+                    <a href="/contact" class="btn btn-professional">
+                        <i class="fas fa-envelope me-2"></i>Contact Us
+                    </a>
                 </div>
             </div>
         </div>
@@ -190,6 +210,9 @@
 {% endblock %}
 
 {% block script %}
+<!-- Events CSS -->
+<link rel="stylesheet" href="/assets/community_app/css/events.css">
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Event filter functionality
@@ -229,10 +252,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // Counter animation
-    const counters = document.querySelectorAll('.number');
+    const counters = document.querySelectorAll('.stat-number');
     counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-number'));
-        const duration = 1000;
+        const duration = 2000;
         
         let start = 0;
         const increment = target / (duration / 16);
@@ -252,50 +275,4 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
-.event-filters {
-    margin-bottom: 2rem;
-}
-
-.event-filters .btn-group .btn {
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.event-item {
-    transition: all 0.3s ease;
-}
-
-.event-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.upcoming-event-card {
-    border: 2px solid #007bff;
-    box-shadow: 0 4px 15px rgba(0,123,255,0.2);
-}
-
-.event-details p {
-    font-size: 0.9rem;
-    color: #666;
-}
-
-.card-header .badge {
-    font-size: 0.8rem;
-}
-
-@media (max-width: 768px) {
-    .event-filters .btn-group {
-        display: flex;
-        flex-wrap: wrap;
-    }
-    
-    .event-filters .btn-group .btn {
-        flex: 1;
-        margin-right: 0.25rem;
-        margin-bottom: 0.5rem;
-    }
-}
-</style>
 {% endblock %}

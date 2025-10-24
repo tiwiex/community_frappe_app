@@ -172,7 +172,7 @@ def generate_meeting_pdf_content(meeting):
     return pdf_content
 
 
-@frappe.whitelist(allow_guest=True, methods=["POST"])
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"])
 def submit_rsvp():
     """Submit RSVP for an event"""
     

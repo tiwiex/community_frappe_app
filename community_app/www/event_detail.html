@@ -576,10 +576,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 
                 // Make the request
-                const response = await fetch('/api/method/community_app.api.submit_rsvp', {
-                    method: 'POST',
+                const response = await fetch('/api/method/community_app.www.api.submit_rsvp?' + params.toString(), {
+                    method: 'GET',
                     headers: headers,
-                    body: params
+                    credentials: 'same-origin'
                 });
                 
                 if (response.ok) {

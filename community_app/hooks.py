@@ -245,7 +245,8 @@ app_license = "mit"
 # Website Routes
 # --------------
 website_route_rules = [
-	{"from_route": "/meetings/<name>", "to_route": "meeting_detail"}
+	{"from_route": "/meetings/<name>", "to_route": "meeting_detail"},
+	{"from_route": "/events/<name>", "to_route": "event_detail"}
 ]
 
 # API Whitelist
@@ -253,6 +254,7 @@ website_route_rules = [
 
 # Whitelisted API methods for external access
 api_whitelist = [
-    "community_app.www.api.download_meeting_pdf"
+    "community_app.www.api.download_meeting_pdf",
+    "community_app.www.api.submit_rsvp"
 ]
 

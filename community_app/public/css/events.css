@@ -261,6 +261,137 @@
     margin: 0;
 }
 
+/* Events Table Section */
+.events-table-section {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.table-professional {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.table-professional thead {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+.table-professional thead th {
+    border: none;
+    padding: 1.5rem 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.table-professional tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.table-professional tbody tr:hover {
+    background: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.table-professional tbody td {
+    padding: 1.5rem 1rem;
+    vertical-align: middle;
+    border: none;
+}
+
+.event-title strong {
+    color: #1e3c72;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.event-description {
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.event-date,
+.event-time,
+.event-location,
+.event-organizer {
+    display: flex;
+    align-items: center;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.event-date i,
+.event-time i,
+.event-location i,
+.event-organizer i {
+    color: #1e3c72;
+    margin-right: 0.5rem;
+    width: 16px;
+}
+
+.event-type-badge {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.event-status-upcoming {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.event-status-past {
+    background: linear-gradient(45deg, #6c757d, #adb5bd);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-sm.btn-professional {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    border: none;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-sm.btn-professional:hover {
+    background: linear-gradient(45deg, #2a5298, #1e3c72);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
 /* No Events Message */
 .no-events-professional {
     background: linear-gradient(45deg, #1e3c72, #2a5298);

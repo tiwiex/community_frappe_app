@@ -7,6 +7,32 @@ from frappe.model.document import Document
 
 
 class CommunityEventRSVP(Document):
+    def autoname(self):
+        """Generate a readable name for the RSVP"""
+        if self.event and self.full_name:
+            # Get the event title
+            try:
+                event_doc = frappe.get_doc("Community Event", self.event)
+                event_title = event_doc.event_title
+                
+                # Create a readable name: EventTitle-AttendeeName
+                # Clean the names for use in document names
+                clean_event_title = frappe.scrub(event_title).replace('-', '').replace('_', '')[:20]
+                clean_attendee_name = frappe.scrub(self.full_name).replace('-', '').replace('_', '')[:15]
+                
+                # Generate a unique suffix to avoid duplicates
+                import hashlib
+                unique_suffix = hashlib.md5(f"{self.event}-{self.full_name}-{self.email}".encode()).hexdigest()[:6]
+                
+                self.name = f"{clean_event_title}-{clean_attendee_name}-{unique_suffix}"
+                
+            except frappe.DoesNotExistError:
+                # Fallback to hash if event not found
+                super().autoname()
+        else:
+            # Fallback to hash if required fields not available
+            super().autoname()
+
     def validate(self):
         """Validate RSVP document"""
         

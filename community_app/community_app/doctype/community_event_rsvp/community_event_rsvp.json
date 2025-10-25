@@ -28,7 +28,7 @@
    "label": "Event",
    "options": "Community Event",
    "reqd": 1
-  },
+  },  
   {
    "fieldname": "full_name",
    "fieldtype": "Data",
